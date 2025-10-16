@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend;
 
 import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -11,6 +12,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class MainFx extends Application {
 
@@ -71,6 +74,22 @@ public class MainFx extends Application {
         this.editMenu = new Menu("Edit");
         this.editMenu.setId("editMenu");
         this.editMenu.getItems().add(preferencesMenuItem);
+
+        preferencesMenuItem.setOnAction(event -> {
+            try {
+                System.out.println("FUNZIONA");
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
+                Stage stage = new Stage();
+                stage.setScene(new Scene(loader.load()));
+                //TODO baseline per la lingua
+                //ResourceBundle bundle = getResourceBundle();
+                //String title = bundle.getString("preferences.title");
+                //stage.setTitle(title);
+                stage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
 
         // HELP MENU
         MenuItem helpMenuItem = new MenuItem("Help");
