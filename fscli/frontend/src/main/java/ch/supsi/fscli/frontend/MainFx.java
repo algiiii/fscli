@@ -1,5 +1,6 @@
 package ch.supsi.fscli.frontend;
 
+import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -12,6 +13,10 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class MainFx extends Application {
+
+    //È Sbagliato, ci deve essere l'interfaccia, così non è astratto
+    private MenuBarViewFxml menuBarView;
+
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_COMMAND_SPACER_WIDTH = 11;
     private static final int COMMAND_LINE_PREF_COLUMN_COUNT = 72;
@@ -61,6 +66,7 @@ public class MainFx extends Application {
         // EDIT MENU
         MenuItem preferencesMenuItem = new MenuItem("Preferences...");
         preferencesMenuItem.setId("preferencesMenuItem");
+
 
         this.editMenu = new Menu("Edit");
         this.editMenu.setId("editMenu");

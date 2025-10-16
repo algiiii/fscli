@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" minHeight="200" minWidth="300" spacing="20" xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
+
+    <Label fx:id="label" text="CIAO"/>
+
+    <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0"/>
+</VBox>
