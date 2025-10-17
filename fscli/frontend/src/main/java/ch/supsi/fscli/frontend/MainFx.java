@@ -77,7 +77,6 @@ public class MainFx extends Application {
 
         preferencesMenuItem.setOnAction(event -> {
             try {
-                System.out.println("FUNZIONA");
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));

@@ -16,11 +16,15 @@ public class PreferencesViewFxml {
     @FXML
     private Button saveButton;
 
+    @FXML
+    private Slider fontOutputSlider;
+
     private PreferencesController preferencesController;
 
     @FXML
     public void initialize() {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
+        fontOutputSlider.setValue(20);
     }
 
     @FXML

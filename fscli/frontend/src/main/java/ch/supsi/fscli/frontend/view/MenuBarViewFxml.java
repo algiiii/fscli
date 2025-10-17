@@ -27,6 +27,7 @@ public class MenuBarViewFxml {
     @FXML
     private Menu helpMenu;
 
+
     /*@FXML
     private MenuItem newMenuItem;
     @FXML
@@ -46,6 +47,7 @@ public class MenuBarViewFxml {
 
     private MenuBarViewFxml() {
     }
+
 
     public static MenuBarViewFxml getInstance() {
         if (myself == null) {

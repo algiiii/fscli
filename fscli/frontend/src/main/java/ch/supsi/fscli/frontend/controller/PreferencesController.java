@@ -1,5 +1,7 @@
 package ch.supsi.fscli.frontend.controller;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Slider;
 import presentation.PreferencesService;
 import presentation.PreferencesServiceImpl;
 
@@ -7,6 +9,7 @@ public class PreferencesController {
     private static PreferencesController myself;
 
     private final PreferencesService preferencesService;
+
 
     protected PreferencesController() {
         this.preferencesService = PreferencesServiceImpl.getInstance();
@@ -18,6 +21,7 @@ public class PreferencesController {
         }
         return myself;
     }
+
 
     public Object getPreference(String key) {
         return preferencesService.getPreference(key);
