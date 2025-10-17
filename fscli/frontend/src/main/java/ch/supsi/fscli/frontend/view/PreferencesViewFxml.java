@@ -10,21 +10,35 @@ import presentation.PreferencesService;
 import presentation.PreferencesServiceImpl;
 
 public class PreferencesViewFxml {
+
     @FXML
-    private Label label;
+    private Label cmdFontLabel;
+    @FXML
+    private Label outputFontLabel;
+
+    @FXML
+    private Label logFontLabel;
+
+    @FXML
+    private Slider cmdFontSlider;
+
+    @FXML
+    private Slider outputFontSlider;
+
+    @FXML
+    private Slider logFontSlider;
 
     @FXML
     private Button saveButton;
-
-    @FXML
-    private Slider fontOutputSlider;
 
     private PreferencesController preferencesController;
 
     @FXML
     public void initialize() {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
-        fontOutputSlider.setValue(20);
+        cmdFontSlider.setValue(69);
+        outputFontSlider.setValue(20);
+        logFontSlider.setValue(40);
     }
 
     @FXML

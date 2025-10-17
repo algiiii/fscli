@@ -6,9 +6,16 @@
 <VBox alignment="CENTER" minHeight="200" minWidth="300" spacing="20" xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
 
-    <Label fx:id="label" text="Set font value for output area:"/>
+    <Label fx:id="cmdFontLabel" text="Command line area font:"/>
+    <Slider fx:id="cmdFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
+            showTickMarks="true" snapToTicks="true" value="10"/>
 
-    <Slider fx:id="fontOutputSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
+    <Label fx:id="outputFontLabel" text="Output area font:"/>
+    <Slider fx:id="outputFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
+            showTickMarks="true" snapToTicks="true" value="10"/>
+
+    <Label fx:id="logFontLabel" text="Output area font:"/>
+    <Slider fx:id="logFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
             showTickMarks="true" snapToTicks="true" value="10"/>
 
     <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0"/>
