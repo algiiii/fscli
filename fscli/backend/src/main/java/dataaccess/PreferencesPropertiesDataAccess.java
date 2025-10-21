@@ -113,11 +113,30 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         if (userPreferences != null) {
             return userPreferences;
         }
+        //prova a caricare le preferenze utente dal file
         userPreferences = this.loadPreferences(this.getUserPreferencesDirectoryPath());
-        if (userPreferences != null)
-            return userPreferences;
-        //TODO creare le preferenze di default, e caricarle automaticamente nel caso in cui non sia possibile caricarle dal file specificato
+
+
+        if (!this.createUserPreferencesFile(this.loadDefaultPreferences()))
+            System.out.println("Impossibile caricare le preferenze utente, verranno caricate quelle di defualt");
+
+        userPreferences = loadDefaultPreferences();
+
         return userPreferences;
+    }
+
+    private Properties loadDefaultPreferences() {
+        Properties defaultPreferences = new Properties();
+        defaultPreferences.setProperty("language-tag", "it-IT");
+        defaultPreferences.setProperty("cmdLine-colums-num", "3");
+        //must be>=3
+        defaultPreferences.setProperty("outArea-visibleLines-num", "4");
+        //must be>=3
+        defaultPreferences.setProperty("logArea-visibleLines-num", "4");
+        defaultPreferences.setProperty("cmdLine-font", "Arial");
+        defaultPreferences.setProperty("outArea-font", "Arial");
+        defaultPreferences.setProperty("logArea-font", "Arial");
+        return defaultPreferences;
     }
 
     @Override

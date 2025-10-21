@@ -1,37 +1,43 @@
 package ch.supsi.fscli.frontend.controller;
 
+import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
+import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Slider;
-import presentation.PreferencesService;
-import presentation.PreferencesServiceImpl;
+
 
 public class PreferencesController {
     private static PreferencesController myself;
 
-    private final PreferencesService preferencesService;
+    IPreferencesModel model;
 
 
     protected PreferencesController() {
-        this.preferencesService = PreferencesServiceImpl.getInstance();
+
     }
 
     public static PreferencesController getInstance() {
         if (myself == null) {
             myself = new PreferencesController();
+            myself.initialize();
         }
         return myself;
     }
 
+    public void initialize() {
+        model = PreferencesModel.getInstance();
+    }
+
 
     public Object getPreference(String key) {
-        return preferencesService.getPreference(key);
+        return model.getPreferences(key);
     }
 
-    public void setPreference(String key, String value) {
-        preferencesService.setPreference(key, value);
+    public void setPreference(String key, Object value) {
+
+        model.setPreferences(key, value);
+
     }
 
-    public void savePreferences() {
-        preferencesService.savePreferences();
-    }
+
 }
