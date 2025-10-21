@@ -52,7 +52,7 @@ frontend:
   stage: frontend
   image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:maven3java17
   before_script:
-    - 'cd frontend'
+    - 'cd fscli/frontend'
     - 'Xvfb :99 -screen 0 1920x1080x16 &'
   script:
     - 'DISPLAY=:99 mvn $MAVEN_OPTS $MAVEN_CLI_OPTS -Dheadless clean package'
@@ -61,6 +61,6 @@ frontend:
     - cd ..
   artifacts:
     paths:
-#      - frontend/target/site/jacoco/*
+#      - fscli/frontend/target/site/jacoco/*
       - fscli/frontend/target/fscli-jar-with-dependencies.jar
     expire_in: 1 hour
