@@ -38,14 +38,14 @@ backend:
   stage: backend
   image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:maven3java17
   before_script:
-    - cd backend
+    - cd fscli/backend
   script:
     - 'mvn $MAVEN_OPTS $MAVEN_CLI_OPTS clean install'
   after_script:
     - cd ..
   artifacts:
     paths:
-      - backend/target/fscli-backend.jar
+      - fscli/backend/target/fscli-backend.jar
     expire_in: 1 hour
 
 frontend:
@@ -62,5 +62,5 @@ frontend:
   artifacts:
     paths:
 #      - frontend/target/site/jacoco/*
-      - frontend/target/fscli-jar-with-dependencies.jar
+      - fscli/frontend/target/fscli-jar-with-dependencies.jar
     expire_in: 1 hour
