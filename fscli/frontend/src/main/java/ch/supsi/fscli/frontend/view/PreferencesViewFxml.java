@@ -1,13 +1,12 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import presentation.PreferencesService;
-import presentation.PreferencesServiceImpl;
 
 public class PreferencesViewFxml {
 
@@ -32,6 +31,8 @@ public class PreferencesViewFxml {
     private Button saveButton;
 
     private PreferencesController preferencesController;
+
+    private PreferencesModel preferencesModel;
 
     @FXML
     public void initialize() {
