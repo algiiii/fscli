@@ -1,12 +1,10 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.PreferencesController;
-import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
+import javafx.scene.control.*;
+
+import java.rmi.ServerError;
 
 public class PreferencesViewFxml {
 
@@ -32,19 +30,35 @@ public class PreferencesViewFxml {
 
     private PreferencesController preferencesController;
 
-    private PreferencesModel preferencesModel;
-
     @FXML
     public void initialize() {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
-        cmdFontSlider.setValue(69);
-        outputFontSlider.setValue(20);
-        logFontSlider.setValue(40);
+        this.preferencesController = PreferencesController.getInstance();
+
+        cmdFontSlider.setValue(checkPreferencesSliderValues("cmdFont"));
+        outputFontSlider.setValue(checkPreferencesSliderValues("outputFont"));
+        logFontSlider.setValue(checkPreferencesSliderValues("logFont"));
+    }
+
+    private int checkPreferencesSliderValues(String key) {
+        Object cmdFontValue = preferencesController.getPreference(key);
+        //Default value
+        int valueToBeLoaded = 10;
+        try {
+            int parsedValue = Integer.parseInt(cmdFontValue.toString());
+            if (parsedValue >= 1 && parsedValue <= 99) {
+                valueToBeLoaded = parsedValue;
+            }
+        } catch (IllegalArgumentException e) {
+            System.err.println("Value stored in the preferences file NOT VALID!");
+        }
+        return valueToBeLoaded;
     }
 
     @FXML
     private void handleSave() {
         //TODO gestire salvataggio
+
     }
 
 }
