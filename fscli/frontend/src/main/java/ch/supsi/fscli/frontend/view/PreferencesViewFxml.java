@@ -3,8 +3,11 @@ package ch.supsi.fscli.frontend.view;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 
 import java.rmi.ServerError;
+import java.util.Arrays;
+import java.util.List;
 
 public class PreferencesViewFxml {
 
@@ -35,9 +38,11 @@ public class PreferencesViewFxml {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
         this.preferencesController = PreferencesController.getInstance();
 
-        cmdFontSlider.setValue(checkPreferencesSliderValues("cmdFont"));
-        outputFontSlider.setValue(checkPreferencesSliderValues("outputFont"));
-        logFontSlider.setValue(checkPreferencesSliderValues("logFont"));
+        cmdFontSlider.setValue(checkPreferencesSliderValues("cmd-font"));
+        outputFontSlider.setValue(checkPreferencesSliderValues("output-font"));
+        logFontSlider.setValue(checkPreferencesSliderValues("log-font"));
+
+        //TODO aggiungere altri valori come numeri colonne e altro
     }
 
     private int checkPreferencesSliderValues(String key) {
@@ -58,7 +63,17 @@ public class PreferencesViewFxml {
     @FXML
     private void handleSave() {
         //TODO gestire salvataggio
+        //check every available preference and override them
+        int cmdFont = (int) cmdFontSlider.getValue();
+        int outputFont = (int) outputFontSlider.getValue();
+        int logFont = (int) logFontSlider.getValue();
 
+        //TODO missing some preferences
+
+        //saving in the file
+        preferencesController.setPreference("cmd-font", cmdFont);
+        preferencesController.setPreference("output-font", outputFont);
+        preferencesController.setPreference("log-font", logFont);
     }
 
 }
