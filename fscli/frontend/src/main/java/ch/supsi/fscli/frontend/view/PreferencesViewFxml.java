@@ -87,6 +87,11 @@ public class PreferencesViewFxml {
         preferencesController.setPreference("cmdLine-font", cmdFont);
         preferencesController.setPreference("outArea-font", outputFont);
         preferencesController.setPreference("logArea-font", logFont);
+
+
+        // Close preferences window on save
+        Stage stage = (Stage) cmdFontLabel.getScene().getWindow();
+        stage.close();
     }
 
 }
