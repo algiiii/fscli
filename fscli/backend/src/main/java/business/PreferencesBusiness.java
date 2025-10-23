@@ -34,6 +34,7 @@ public class PreferencesBusiness implements PreferencesBusinessInterface {
 
         return preferencesDao.getUserPreference(key);
     }
+    //in this code when i set a preference, i save the preferences
 
     @Override
     public void setPreferences(String key, Object value) {

@@ -1,26 +1,25 @@
 package dataaccess;
 
-import com.sun.source.doctree.SystemPropertyTree;
-
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
+//TODO verificare l'uso corretto delle varie funzioni, ci sono molte funzioni che fanno la stessa cose e sono gestite in modo errato, implementare il test per verificare  che sono errate e correggerle
 public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInterface {
-    private static final String userHomeDirectory = System.getProperty("user.home");
-    private static final String preferencesDirectory = ".customFileSystem";
-    private static final String preferencesFile = "preferences.properties";
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String PREF_DIR_NAME = ".customFileSystem";
+    private static final String PREF_FILE_NAME = "preferences.properties";
 
 
     public static PreferencesPropertiesDataAccess mySelf;
     private static Properties userPreferences;
-
     //Protected default constructor to avoid new instace being requested from clients
+
     private PreferencesPropertiesDataAccess() {
+
     }
 
     public static PreferencesPropertiesDataAccess getInstance() {
@@ -29,35 +28,37 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         return mySelf;
     }
 
+    //PATH_UTILITIES
+
+    //returns the path of the file
+    private Path getUserPreferencesFilePath() {
+        return Path.of(USER_HOME, PREF_DIR_NAME, PREF_FILE_NAME);
+    }
+
+
     //return true if exist preferences directory
     private boolean userPreferencesDirectoryExists() {
-        return Files.exists(this.getUserPreferencesDirectoryPath());
+        //returns true if the directory doesn't exist
+        return Files.isDirectory(this.getUserPreferencesDirectoryPath());
     }
 
     //return true if exist a preferences file
     private boolean userPreferencesFileExists() {
-        return Files.exists(this.getUserPreferencesFilePath());
+        //returns true if the file exist
+        return Files.isRegularFile(this.getUserPreferencesFilePath());
     }
 
-    private Path getUserPreferencesFilePath() {
-        return Path.of(userHomeDirectory, preferencesDirectory, preferencesFile);
-    }
-
-    //this funcion create the directory for the preferences if dosen't exist
-    private Path createUserPreferencesDirectory() {
-        try {
-            return Files.createDirectories(this.getUserPreferencesDirectoryPath());
-        } catch (IOException e) {
-            System.err.println("Errore nella creazione della directory delle preferenze: " + e.getMessage());
-            throw new RuntimeException(e);
-        }
-    }
-
-    //this function is used to load the preferences from  the preferences file
-    private Properties loadPreferences(Path path) {
+    //CREATION
+    private Properties loadPreferences() {
         Properties preferences = new Properties();
+        if (!userPreferencesFileExists()) {
+
+            createUserPreferencesFile();
+        }
+
+        //Dopo aver creato la directory e il file con quelle di default provo le leggo, se invece esiste la directory leggo direttamente e returno.
         try {
-            try (FileInputStream fileInputStream = new FileInputStream(path.toFile())) {
+            try (FileInputStream fileInputStream = new FileInputStream(getUserPreferencesFilePath().toFile())) {
                 preferences.load(fileInputStream);
 
             }
@@ -65,64 +66,36 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
             throw new RuntimeException(e);
         }
         return preferences;
+
     }
 
-    //this function create a UserPreferences file with the default preferences
-    private boolean createUserPreferencesFile(Properties defaultPreferences) {
-        if (defaultPreferences == null)
-            return false;
+    private void createUserPreferencesFile() {
         if (!userPreferencesDirectoryExists()) {
-            if (this.createUserPreferencesDirectory() == null)
-                return false;
+            if (this.createUserPreferencesDirectory() == null) //perchè la funzione restituisce il path quando crea la cartellas
+                System.out.println("impossibile creare la directory");
         }
-        if (!userPreferencesFileExists()) {
+        userPreferences = this.loadDefaultPreferences();
 
-            try {
-                // create user preferences file (with default preferences)
-                try (FileOutputStream outputStream = new FileOutputStream(this.getUserPreferencesFilePath().toFile())) {
-                    defaultPreferences.store(outputStream, "User Preferences");
-                }
-                return true;
-            } catch (IOException e) {
-                System.err.println("Errore nella creazione del file delle preferenze: " + e.getMessage());
-                return false;
+        try {
+            // create user preferences file (with default preferences)
+            try (FileOutputStream outputStream = new FileOutputStream(this.getUserPreferencesFilePath().toFile())) {
+                userPreferences.store(outputStream, "User Preferences");
             }
-        }
-        return true;
 
-    }
-
-    private void savePreferences() {
-        if (userPreferences == null) {
-            return;
-        }
-
-        try (FileOutputStream fileOutputStream = new FileOutputStream(getUserPreferencesFilePath().toFile())) {
-            userPreferences.store(fileOutputStream, "User Preferences");
-            System.out.println("Preferences saved successfully");
         } catch (IOException e) {
-            System.err.println("Failed to save preferences: " + e.getMessage());
-            e.printStackTrace();
+            System.err.println("Errore nella creazione del file delle preferenze: " + e.getMessage());
+
         }
     }
 
+    private Path createUserPreferencesDirectory() {
 
-    //is a function to give the User preferences and to read them from the correct directory and file.
-    @Override
-    public Properties getPreferences() {
-        if (userPreferences != null) {
-            return userPreferences;
+        try {
+            return Files.createDirectories(this.getUserPreferencesDirectoryPath());
+        } catch (IOException e) {
+            System.err.println("Errore nella creazione della directory delle preferenze: " + e.getMessage());
+            throw new RuntimeException(e);
         }
-        //prova a caricare le preferenze utente dal file
-        userPreferences = this.loadPreferences(this.getUserPreferencesDirectoryPath());
-
-
-        if (!this.createUserPreferencesFile(this.loadDefaultPreferences()))
-            System.out.println("Impossibile caricare le preferenze utente, verranno caricate quelle di defualt");
-
-        userPreferences = loadDefaultPreferences();
-
-        return userPreferences;
     }
 
     private Properties loadDefaultPreferences() {
@@ -139,16 +112,46 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         return defaultPreferences;
     }
 
+
+    private void savePreferences() {
+        //quando voglio salvare,quindi settare delle preferenze che però non ho ancora creato il file,
+        if (!userPreferencesFileExists()) {
+            createUserPreferencesFile();
+            return;
+        }
+        try (FileOutputStream fileOutputStream = new FileOutputStream(getUserPreferencesFilePath().toFile())) {
+            userPreferences.store(fileOutputStream, "User Preferences");
+            System.out.println("Preferences saved successfully");
+        } catch (IOException e) {
+            System.err.println("Failed to save preferences: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+    }
+    //OVERRIDE METHODS
+
+    @Override
+    public Properties getPreferences() {
+        if (userPreferences != null)
+            return userPreferences;
+        else
+            userPreferences = loadPreferences();
+
+        return userPreferences;
+    }
+
     @Override
     public void setPreference(String key, String string) {
-        getPreferences().setProperty(key, string);
+        if (userPreferences == null)
+            userPreferences = loadPreferences();
+        userPreferences.setProperty(key, string);
         savePreferences();
     }
 
-
+    //returns the preferencesDirectoryPath
     @Override
     public Path getUserPreferencesDirectoryPath() {
-        return Path.of(userHomeDirectory, preferencesDirectory);
+        return Path.of(USER_HOME, PREF_DIR_NAME);
     }
 
     @Override
@@ -157,5 +160,4 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
             return null;
         return userPreferences.get(key);
     }
-
 }
