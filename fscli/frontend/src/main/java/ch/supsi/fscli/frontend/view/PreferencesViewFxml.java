@@ -20,13 +20,13 @@ public class PreferencesViewFxml {
     private Label logFontLabel;
 
     @FXML
-    private Slider cmdFontSlider;
+    private ComboBox<String> cmdFontCombobox;
 
     @FXML
-    private Slider outputFontSlider;
+    private ComboBox<String> outputFontCombobox;
 
     @FXML
-    private Slider logFontSlider;
+    private ComboBox<String> logFontCombobox;
 
     @FXML
     private Button saveButton;
@@ -64,9 +64,11 @@ public class PreferencesViewFxml {
     private void handleSave() {
         //TODO gestire salvataggio
         //check every available preference and override them
-        int cmdFont = (int) cmdFontSlider.getValue();
-        int outputFont = (int) outputFontSlider.getValue();
-        int logFont = (int) logFontSlider.getValue();
+
+        //TODO
+        String cmdFont = cmdFontCombobox.getValue();
+        String outputFont = cmdFontCombobox.getValue();
+        String logFont = cmdFontCombobox.getValue();
 
         //TODO missing some preferences
 
