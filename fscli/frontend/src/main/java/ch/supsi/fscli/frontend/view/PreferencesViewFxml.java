@@ -39,6 +39,10 @@ public class PreferencesViewFxml {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
         this.preferencesController = PreferencesController.getInstance();
 
+        cmdFontLabel.setText("Select desired font for Command Line: ");
+        outputFontLabel.setText("Select desired font for Output Area: ");
+        logFontLabel.setText("Select desired font for Log Area: ");
+
         //TODO use avaiable fonts --> per ora hard coded, quando serve una feature apposta visto che java supporta Fonts
         cmdFontCombobox.getItems().addAll(Font.getFontNames());
         outputFontCombobox.getItems().addAll(Font.getFontNames());

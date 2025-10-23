@@ -1,5 +1,7 @@
 package ch.supsi.fscli.frontend;
 
+import ch.supsi.fscli.frontend.controller.IPreferencesController;
+import ch.supsi.fscli.frontend.controller.PreferencesController;
 import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +13,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -18,7 +21,9 @@ import java.io.IOException;
 public class MainFx extends Application {
 
     //È Sbagliato, ci deve essere l'interfaccia, così non è astratto
-    private MenuBarViewFxml menuBarView;
+
+    //TODO per ora rimane qui, poi, allo smantellamento di MainFX va rimosso e gestito meglio
+    PreferencesController preferencesController;
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_COMMAND_SPACER_WIDTH = 11;
@@ -39,6 +44,8 @@ public class MainFx extends Application {
 
     public MainFx() {
         this.applicationTitle = "filesystem command interpreter simulator";
+
+        preferencesController = PreferencesController.getInstance();
 
         // FILE MENU
         MenuItem newMenuItem = new MenuItem("New");
@@ -112,14 +119,17 @@ public class MainFx extends Application {
 
         this.commandLineLabel = new Label("command");
         this.commandLine = new TextField();
+        this.commandLine.setFont(Font.font(preferencesController.getPreference("cmdLine-font").toString()));
 
         // OUTPUT VIEW (to be encapsulated properly)
         this.outputView = new TextArea();
+        this.outputView.setFont(Font.font(preferencesController.getPreference("outArea-font").toString()));
         this.outputView.setId("outputView");
         this.outputView.appendText("This is an example output text...\n");
 
         // LOG VIEW (to be encapsulated properly)
         this.logView = new TextArea();
+        this.logView.setFont(Font.font(preferencesController.getPreference("logArea-font").toString()));
         this.logView.setId("logView");
         this.logView.appendText("This is an example log text...\n");
     }
