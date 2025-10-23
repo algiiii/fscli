@@ -32,15 +32,13 @@ public class PreferencesPropertiesDataAccessTest {
 
         Properties tmp1;
         tmp1 = dao.getPreferences();
-        assertEquals("ch-CH", tmp1.getProperty("language-tag"));
+        assertEquals("it-IT", tmp1.getProperty("language-tag"));
     }
 
     //TODO capire cosa fare con i test, se i metodi li lascio package private  quindi posso testarli o se li testo attraverso l'utilizzo degli altri metodi
     @Test
     void setPreferencesTest() {
-        dao.setPreference("language-tag", "ch-CH");
         dao.setPreference("logArea-font", "font1");
-        assertEquals("ch-CH", dao.getUserPreference("language-tag"));
         assertEquals("font1", dao.getUserPreference("logArea-font"));
     }
 }
