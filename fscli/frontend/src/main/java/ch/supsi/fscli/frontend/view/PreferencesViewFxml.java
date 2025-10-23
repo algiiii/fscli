@@ -38,10 +38,15 @@ public class PreferencesViewFxml {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
         this.preferencesController = PreferencesController.getInstance();
 
-        //TODO use avaiable fonts
-        cmdFontCombobox.getItems().addAll("en-US", "it-CH");
-        outputFontCombobox.getItems().addAll("en-US", "it-CH");
-        logFontCombobox.getItems().addAll("en-US", "it-CH");
+        //TODO use avaiable fonts --> per ora hard coded, quando serve una feature apposta visto che java supporta Fonts
+        cmdFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
+        outputFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
+        logFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
+
+        // Precompila i valori salvati nel ComboBox per la lingua
+        cmdFontCombobox.setValue(preferencesController.getPreference("cmdLine-font").toString());
+        outputFontCombobox.setValue(preferencesController.getPreference("outArea-font").toString());
+        logFontCombobox.setValue(preferencesController.getPreference("logArea-font").toString());
 
         //TODO aggiungere altri valori come numeri colonne e altro
     }
@@ -68,15 +73,15 @@ public class PreferencesViewFxml {
 
         //TODO
         String cmdFont = cmdFontCombobox.getValue();
-        String outputFont = cmdFontCombobox.getValue();
-        String logFont = cmdFontCombobox.getValue();
+        String outputFont = outputFontCombobox.getValue();
+        String logFont = logFontCombobox.getValue();
 
         //TODO missing some preferences
 
         //saving in the file
-        preferencesController.setPreference("cmd-font", cmdFont);
-        preferencesController.setPreference("output-font", outputFont);
-        preferencesController.setPreference("log-font", logFont);
+        preferencesController.setPreference("cmdLine-font", cmdFont);
+        preferencesController.setPreference("outArea-font", outputFont);
+        preferencesController.setPreference("logArea-font", logFont);
     }
 
 }
