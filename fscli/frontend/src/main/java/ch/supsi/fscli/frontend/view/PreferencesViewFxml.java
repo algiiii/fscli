@@ -38,9 +38,10 @@ public class PreferencesViewFxml {
         //TODO implementare comportamento iniziale della finestra (valori di default...)
         this.preferencesController = PreferencesController.getInstance();
 
-        cmdFontSlider.setValue(checkPreferencesSliderValues("cmd-font"));
-        outputFontSlider.setValue(checkPreferencesSliderValues("output-font"));
-        logFontSlider.setValue(checkPreferencesSliderValues("log-font"));
+        //TODO use avaiable fonts
+        cmdFontCombobox.getItems().addAll("en-US", "it-CH");
+        outputFontCombobox.getItems().addAll("en-US", "it-CH");
+        logFontCombobox.getItems().addAll("en-US", "it-CH");
 
         //TODO aggiungere altri valori come numeri colonne e altro
     }
