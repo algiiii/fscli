@@ -158,6 +158,8 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
     public Object getUserPreference(String key) {
         if (key == null || key.isEmpty())
             return null;
+        if (userPreferences == null)
+            userPreferences = getPreferences();
         return userPreferences.get(key);
     }
 }

@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend.view;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.rmi.ServerError;
@@ -39,9 +40,9 @@ public class PreferencesViewFxml {
         this.preferencesController = PreferencesController.getInstance();
 
         //TODO use avaiable fonts --> per ora hard coded, quando serve una feature apposta visto che java supporta Fonts
-        cmdFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
-        outputFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
-        logFontCombobox.getItems().addAll("Arial", "SansSerif", "Monospaced", "Dialog", "DialogInput");
+        cmdFontCombobox.getItems().addAll(Font.getFontNames());
+        outputFontCombobox.getItems().addAll(Font.getFontNames());
+        logFontCombobox.getItems().addAll(Font.getFontNames());
 
         // Precompila i valori salvati nel ComboBox per la lingua
         cmdFontCombobox.setValue(preferencesController.getPreference("cmdLine-font").toString());
