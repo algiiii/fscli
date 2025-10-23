@@ -6,17 +6,14 @@
 <VBox alignment="CENTER" minHeight="200" minWidth="300" spacing="20" xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
 
-    <Label fx:id="cmdFontLabel" text="Command line area font:"/>
-    <Slider fx:id="cmdFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
-            showTickMarks="true" snapToTicks="true" value="10"/>
+    <Label fx:id="cmdFontLabel" text="Language:"/>
+    <ComboBox fx:id="cmdFontCombobox"/>
 
-    <Label fx:id="outputFontLabel" text="Output area font:"/>
-    <Slider fx:id="outputFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
-            showTickMarks="true" snapToTicks="true" value="10"/>
+    <Label fx:id="outputFontLabel" text="Language:"/>
+    <ComboBox fx:id="outputFontCombobox"/>
 
-    <Label fx:id="logFontLabel" text="Output area font:"/>
-    <Slider fx:id="logFontSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true"
-            showTickMarks="true" snapToTicks="true" value="10"/>
+    <Label fx:id="logFontLabel" text="Language:"/>
+    <ComboBox fx:id="logFontCombobox"/>
 
     <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0"/>
 </VBox>
