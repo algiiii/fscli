@@ -1,5 +1,6 @@
 package ch.supsi.fscli.frontend;
 
+import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -104,6 +105,7 @@ public class MainFx extends Application {
 
         MenuItem aboutMenuItem = new MenuItem("About");
         aboutMenuItem.setId("aboutMenuItem");
+        aboutMenuItem.setOnAction(event -> showAboutDialog());
 
         this.helpMenu = new Menu("Help");
         this.helpMenu.setId("helpMenu");
@@ -228,6 +230,27 @@ public class MainFx extends Application {
             alert.setContentText("Error loading help window. Please check the application resources.");
             alert.showAndWait();
         }
+    }
+
+    private void showAboutDialog() {
+        ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
+        
+        Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
+        aboutAlert.setTitle("About");
+        aboutAlert.setHeaderText("About " + appInfoController.getApplicationName());
+        
+        String content = String.format(
+            "version: %s\n\n" +
+            "build date: %s\n\n" +
+            "Developed by: %s",
+            appInfoController.getVersion(),
+            appInfoController.getBuildTimestamp(),
+            appInfoController.getDevelopersString()
+        );
+        
+        aboutAlert.setContentText(content);
+        aboutAlert.getButtonTypes().setAll(ButtonType.CLOSE);
+        aboutAlert.showAndWait();
     }
 
     private void handleExit(Stage stage) {
