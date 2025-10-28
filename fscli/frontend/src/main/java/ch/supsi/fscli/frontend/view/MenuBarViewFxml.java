@@ -5,9 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -27,8 +25,7 @@ public class MenuBarViewFxml {
     @FXML
     private Menu helpMenu;
 
-
-    /*@FXML
+    @FXML
     private MenuItem newMenuItem;
     @FXML
     private MenuItem openMenuItem;
@@ -37,7 +34,7 @@ public class MenuBarViewFxml {
     @FXML
     private MenuItem saveAsMenuItem;
     @FXML
-    private MenuItem quitMenuItem;*/
+    private MenuItem quitMenuItem;
     @FXML
     private MenuItem preferencesMenuItem;
     @FXML
@@ -85,7 +82,11 @@ public class MenuBarViewFxml {
         this.newMenuItem.setOnAction(event -> gameService.newGame());
         this.saveMenuItem.setOnAction(event -> gameService.saveGame(gameModel));
         this.saveAsMenuItem.setOnAction(event -> gameService.saveGameAs(gameModel, this.getNode().getScene().getWindow()));
-        this.openMenuItem.setOnAction(event -> gameService.openGame(this.getNode().getScene().getWindow()));*/
+        this.openMenuItem.setOnAction(event -> gameService.openGame(this.getNode().getScene().getWindow()));
+        */
+
+        // Quit/Exit
+        this.quitMenuItem.setOnAction(event -> handleExit());
 
         // Preferences
         this.preferencesMenuItem.setOnAction(event -> {
@@ -100,6 +101,26 @@ public class MenuBarViewFxml {
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
+            }
+        });
+    }
+
+    private void handleExit() {
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Exit Application");
+        confirmationAlert.setHeaderText("Are you sure you want to exit?");
+        confirmationAlert.setContentText("Any unsaved changes will be lost.");
+        
+        ButtonType exitButton = new ButtonType("Exit");
+        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        
+        confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
+        
+        confirmationAlert.showAndWait().ifPresent(response -> {
+            if (response == exitButton) {
+                System.out.println("Application is exiting...");
+                Stage stage = (Stage) menuBar.getScene().getWindow();
+                stage.close();
             }
         });
     }

@@ -1,8 +1,6 @@
 package ch.supsi.fscli.frontend;
 
-import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
-import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -41,6 +39,7 @@ public class MainFx extends Application {
     private final TextField commandLine;
     private final TextArea outputView;
     private final TextArea logView;
+    private Stage primaryStage;
 
     public MainFx() {
         this.applicationTitle = "filesystem command interpreter simulator";
@@ -60,8 +59,9 @@ public class MainFx extends Application {
         MenuItem saveAsMenuItem = new MenuItem("Save as...");
         saveAsMenuItem.setId("saveAsMenuItem");
 
-        MenuItem exitMenuItem = new MenuItem("Exit...");
+        MenuItem exitMenuItem = new MenuItem("Exit");
         exitMenuItem.setId("exitMenuItem");
+        exitMenuItem.setOnAction(event -> handleExit(primaryStage));
 
         this.fileMenu = new Menu("File");
         this.fileMenu.setId("fileMenu");
@@ -136,6 +136,8 @@ public class MainFx extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
+        this.primaryStage = primaryStage;
+        
         // command line
         this.commandLine.setPrefColumnCount(COMMAND_LINE_PREF_COLUMN_COUNT);
 
@@ -200,15 +202,33 @@ public class MainFx extends Application {
 
         // on close
         primaryStage.setOnCloseRequest(e -> {
-            // send a command to the ApplicationExitController
-            // to handle to exit process...
-            //
-            // for new we just close the app directly
-            primaryStage.close();
+            e.consume(); // Prevent default close behavior
+            handleExit(primaryStage);
         });
 
         // show the primary stage
         primaryStage.show();
+    }
+
+    private void handleExit(Stage stage) {
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Exit Application");
+        confirmationAlert.setHeaderText("Are you sure you want to exit?");
+        confirmationAlert.setContentText("Any unsaved changes will be lost.");
+        
+        ButtonType exitButton = new ButtonType("Exit");
+        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        
+        confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
+        
+        confirmationAlert.showAndWait().ifPresent(response -> {
+            if (response == exitButton) {
+
+                //save preferences--
+                System.out.println("Application is exiting...");
+                stage.close();
+            }
+        });
     }
 
     public static void main(String[] args) {
