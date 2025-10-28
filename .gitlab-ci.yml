@@ -52,7 +52,9 @@ frontend:
   stage: frontend
   image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:maven3java17
   before_script:
-    - 'cd fscli/frontend'
+    - 'cd fscli/backend'
+    - 'mvn $MAVEN_OPTS $MAVEN_CLI_OPTS clean install -DskipTests'
+    - 'cd ../frontend'
     - 'Xvfb :99 -screen 0 1920x1080x16 &'
   script:
     - 'DISPLAY=:99 mvn $MAVEN_OPTS $MAVEN_CLI_OPTS -Dheadless clean package'
