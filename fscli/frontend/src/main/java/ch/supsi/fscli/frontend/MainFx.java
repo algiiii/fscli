@@ -100,6 +100,7 @@ public class MainFx extends Application {
         // HELP MENU
         MenuItem helpMenuItem = new MenuItem("Help");
         helpMenuItem.setId("helpMenuItem");
+        helpMenuItem.setOnAction(event -> showHelpWindow());
 
         MenuItem aboutMenuItem = new MenuItem("About");
         aboutMenuItem.setId("aboutMenuItem");
@@ -208,6 +209,25 @@ public class MainFx extends Application {
 
         // show the primary stage
         primaryStage.show();
+    }
+
+    private void showHelpWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
+            Stage helpStage = new Stage();
+            helpStage.setTitle("Help - Filesystem Command Interpreter Simulator");
+            helpStage.setScene(new Scene(loader.load()));
+            helpStage.setResizable(true);
+            helpStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Fallback: show a simple alert if FXML cannot be loaded
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Help");
+            alert.setHeaderText("Help - Filesystem Command Interpreter Simulator");
+            alert.setContentText("Error loading help window. Please check the application resources.");
+            alert.showAndWait();
+        }
     }
 
     private void handleExit(Stage stage) {

@@ -103,6 +103,27 @@ public class MenuBarViewFxml {
                 e.printStackTrace();
             }
         });
+        
+        // Help
+        this.helpMenuItem.setOnAction(event -> showHelpWindow());
+    }
+
+    private void showHelpWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
+            Stage helpStage = new Stage();
+            helpStage.setTitle("Help - Filesystem Command Interpreter Simulator");
+            helpStage.setScene(new Scene(loader.load()));
+            helpStage.setResizable(true);
+            helpStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Help");
+            alert.setHeaderText("Help - Filesystem Command Interpreter Simulator");
+            alert.setContentText("Error loading help window. Please check the application resources.");
+            alert.showAndWait();
+        }
     }
 
     private void handleExit() {
