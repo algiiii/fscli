@@ -3,17 +3,38 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" minHeight="200" minWidth="300" spacing="20" xmlns="http://javafx.com/javafx/17.0.12"
+<VBox alignment="CENTER" minHeight="400" minWidth="400" spacing="15" xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
 
-    <Label fx:id="cmdFontLabel" text="Language:"/>
+    <!-- Command Line Preferences -->
+    <Label text="Command Line Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Separator/>
+    
+    <Label fx:id="cmdFontLabel" text="Font:"/>
     <ComboBox fx:id="cmdFontCombobox"/>
+    
+    <Label fx:id="cmdColumnsLabel" text="Number of Columns:"/>
+    <Spinner fx:id="cmdColumnsSpinner" editable="true" min="1" max="500" initialValue="80"/>
 
-    <Label fx:id="outputFontLabel" text="Language:"/>
+    <!-- Output Area Preferences -->
+    <Label text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Separator/>
+    
+    <Label fx:id="outputFontLabel" text="Font:"/>
     <ComboBox fx:id="outputFontCombobox"/>
+    
+    <Label fx:id="outAreaRowsLabel" text="Number of Visible Rows (min: 3):"/>
+    <Spinner fx:id="outAreaRowsSpinner" editable="true" min="3" max="100" initialValue="4"/>
 
-    <Label fx:id="logFontLabel" text="Language:"/>
+    <!-- Log Area Preferences -->
+    <Label text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Separator/>
+    
+    <Label fx:id="logFontLabel" text="Font:"/>
     <ComboBox fx:id="logFontCombobox"/>
+    
+    <Label fx:id="logAreaRowsLabel" text="Number of Visible Rows (min: 3):"/>
+    <Spinner fx:id="logAreaRowsSpinner" editable="true" min="3" max="100" initialValue="4"/>
 
-    <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0"/>
+    <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="10.0"/>
 </VBox>

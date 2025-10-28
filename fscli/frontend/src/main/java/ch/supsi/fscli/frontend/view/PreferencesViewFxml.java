@@ -6,19 +6,20 @@ import javafx.scene.control.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-import java.rmi.ServerError;
-import java.util.Arrays;
-import java.util.List;
-
 public class PreferencesViewFxml {
 
     @FXML
     private Label cmdFontLabel;
     @FXML
+    private Label cmdColumnsLabel;
+    @FXML
     private Label outputFontLabel;
-
+    @FXML
+    private Label outAreaRowsLabel;
     @FXML
     private Label logFontLabel;
+    @FXML
+    private Label logAreaRowsLabel;
 
     @FXML
     private ComboBox<String> cmdFontCombobox;
@@ -30,68 +31,159 @@ public class PreferencesViewFxml {
     private ComboBox<String> logFontCombobox;
 
     @FXML
+    private Spinner<Integer> cmdColumnsSpinner;
+
+    @FXML
+    private Spinner<Integer> outAreaRowsSpinner;
+
+    @FXML
+    private Spinner<Integer> logAreaRowsSpinner;
+
+    @FXML
     private Button saveButton;
 
     private PreferencesController preferencesController;
 
     @FXML
     public void initialize() {
-        //TODO implementare comportamento iniziale della finestra (valori di default...)
         this.preferencesController = PreferencesController.getInstance();
 
         cmdFontLabel.setText("Select desired font for Command Line: ");
         outputFontLabel.setText("Select desired font for Output Area: ");
         logFontLabel.setText("Select desired font for Log Area: ");
 
-        //TODO use avaiable fonts --> per ora hard coded, quando serve una feature apposta visto che java supporta Fonts
+        // Populate font comboboxes with available fonts
         cmdFontCombobox.getItems().addAll(Font.getFontNames());
         outputFontCombobox.getItems().addAll(Font.getFontNames());
         logFontCombobox.getItems().addAll(Font.getFontNames());
 
-        // Precompila i valori salvati nel ComboBox per la lingua
+        // Load saved font values
         cmdFontCombobox.setValue(preferencesController.getPreference("cmdLine-font").toString());
         outputFontCombobox.setValue(preferencesController.getPreference("outArea-font").toString());
         logFontCombobox.setValue(preferencesController.getPreference("logArea-font").toString());
 
-        //TODO aggiungere altri valori come numeri colonne e altro
+        // Initialize spinners with SpinnerValueFactory
+        initializeSpinners();
     }
 
-    private int checkPreferencesSliderValues(String key) {
-        Object cmdFontValue = preferencesController.getPreference(key);
-        //Default value
-        int valueToBeLoaded = 10;
+    private void initializeSpinners() {
+        // Command Line Columns Spinner (min: 1, max: 500)
+        SpinnerValueFactory<Integer> cmdColumnsFactory = 
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 80);
+        cmdColumnsSpinner.setValueFactory(cmdColumnsFactory);
+        
+        int cmdColumns = getIntPreference("cmdLine-columns-num", 80, 1, 500);
+        cmdColumnsSpinner.getValueFactory().setValue(cmdColumns);
+        
+        // Output Area Rows Spinner (min: 3, max: 100)
+        SpinnerValueFactory<Integer> outAreaRowsFactory = 
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
+        outAreaRowsSpinner.setValueFactory(outAreaRowsFactory);
+        
+        int outAreaRows = getIntPreference("outArea-visibleLines-num", 4, 3, 100);
+        outAreaRowsSpinner.getValueFactory().setValue(outAreaRows);
+        
+        // Log Area Rows Spinner (min: 3, max: 100)
+        SpinnerValueFactory<Integer> logAreaRowsFactory = 
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
+        logAreaRowsSpinner.setValueFactory(logAreaRowsFactory);
+        
+        int logAreaRows = getIntPreference("logArea-visibleLines-num", 4, 3, 100);
+        logAreaRowsSpinner.getValueFactory().setValue(logAreaRows);
+        
+        // Add input validation for editable spinners
+        addSpinnerValidation(cmdColumnsSpinner, 1, 500);
+        addSpinnerValidation(outAreaRowsSpinner, 3, 100);
+        addSpinnerValidation(logAreaRowsSpinner, 3, 100);
+    }
+
+    private int getIntPreference(String key, int defaultValue, int minValue, int maxValue) {
+        Object prefValue = preferencesController.getPreference(key);
+        int valueToBeLoaded = defaultValue;
+        
         try {
-            int parsedValue = Integer.parseInt(cmdFontValue.toString());
-            if (parsedValue >= 1 && parsedValue <= 99) {
+            int parsedValue = Integer.parseInt(prefValue.toString());
+            if (parsedValue >= minValue && parsedValue <= maxValue) {
                 valueToBeLoaded = parsedValue;
+            } else {
+                System.err.println("Value for " + key + " out of range. Using default: " + defaultValue);
             }
-        } catch (IllegalArgumentException e) {
-            System.err.println("Value stored in the preferences file NOT VALID!");
+        } catch (NumberFormatException e) {
+            System.err.println("Invalid value for " + key + ". Using default: " + defaultValue);
         }
+        
         return valueToBeLoaded;
+    }
+
+    private void addSpinnerValidation(Spinner<Integer> spinner, int minValue, int maxValue) {
+        spinner.getEditor().textProperty().addListener((obs, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                spinner.getEditor().setText(oldValue);
+            }
+        });
+        
+        spinner.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+            if (!isNowFocused) {
+                String text = spinner.getEditor().getText();
+                try {
+                    int value = Integer.parseInt(text);
+                    if (value < minValue) {
+                        spinner.getValueFactory().setValue(minValue);
+                    } else if (value > maxValue) {
+                        spinner.getValueFactory().setValue(maxValue);
+                    } else {
+                        spinner.getValueFactory().setValue(value);
+                    }
+                } catch (NumberFormatException e) {
+                    spinner.getValueFactory().setValue(spinner.getValue());
+                }
+            }
+        });
     }
 
     @FXML
     private void handleSave() {
-        //TODO gestire salvataggio
-        //check every available preference and override them
-
-        //TODO
+        // Get font values
         String cmdFont = cmdFontCombobox.getValue();
         String outputFont = outputFontCombobox.getValue();
         String logFont = logFontCombobox.getValue();
 
-        //TODO missing some preferences
+        // Get numeric values from spinners
+        int cmdColumns = cmdColumnsSpinner.getValue();
+        int outAreaRows = outAreaRowsSpinner.getValue();
+        int logAreaRows = logAreaRowsSpinner.getValue();
 
-        //saving in the file
+        // Validate minimum constraints
+        if (outAreaRows < 3) {
+            showAlert("Invalid Value", "Output Area rows must be at least 3");
+            return;
+        }
+        if (logAreaRows < 3) {
+            showAlert("Invalid Value", "Log Area rows must be at least 3");
+            return;
+        }
+
+        // Save all preferences
         preferencesController.setPreference("cmdLine-font", cmdFont);
         preferencesController.setPreference("outArea-font", outputFont);
         preferencesController.setPreference("logArea-font", logFont);
+        preferencesController.setPreference("cmdLine-columns-num", cmdColumns);
+        preferencesController.setPreference("outArea-visibleLines-num", outAreaRows);
+        preferencesController.setPreference("logArea-visibleLines-num", logAreaRows);
 
+        System.out.println("Preferences saved successfully");
 
         // Close preferences window on save
         Stage stage = (Stage) cmdFontLabel.getScene().getWindow();
         stage.close();
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }
