@@ -101,7 +101,7 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
     private Properties loadDefaultPreferences() {
         Properties defaultPreferences = new Properties();
         defaultPreferences.setProperty("language-tag", "it-IT");
-        defaultPreferences.setProperty("cmdLine-colums-num", "3");
+        defaultPreferences.setProperty("cmdLine-columns-num", "80");
         //must be>=3
         defaultPreferences.setProperty("outArea-visibleLines-num", "4");
         //must be>=3
