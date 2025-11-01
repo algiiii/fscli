@@ -1,2 +1,4 @@
-package ch.supsi.fscli.frontend.view;public class UncontrolledFxView {
+package ch.supsi.fscli.frontend.view;
+
+public interface UncontrolledFxView {
 }

@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -9,13 +10,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import javax.naming.ldap.Control;
 import java.io.IOException;
 import java.net.URL;
 
-public class MenuBarViewFxml {
+public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
-    private static final PreferencesController prefController = PreferencesController.getInstance();
-
     @FXML
     private MenuBar menuBar;
 
@@ -56,9 +56,8 @@ public class MenuBarViewFxml {
                 if (fxmlUrl != null) {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
-                    //TODO per la lingua
-                    //fxmlLoader.setResources(getResourceBundle());
                     fxmlLoader.load();
+                    //TODO per la lingua
                 }
 
             } catch (IOException e) {
@@ -69,9 +68,12 @@ public class MenuBarViewFxml {
         return myself;
     }
 
-    //@Override
+    @Override
     public void initialize() {
         //TODO da aggiungere tutta la logica di inizializzazione
+
+
+        //ultima chiamata da fare
         this.createBehaviour();
     }
 
@@ -104,10 +106,10 @@ public class MenuBarViewFxml {
                 e.printStackTrace();
             }
         });
-        
+
         // Help
         this.helpMenuItem.setOnAction(event -> showHelpWindow());
-        
+
         // About
         this.aboutMenuItem.setOnAction(event -> showAboutDialog());
     }
@@ -132,20 +134,20 @@ public class MenuBarViewFxml {
 
     private void showAboutDialog() {
         ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
-        
+
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle("About");
         aboutAlert.setHeaderText("About " + appInfoController.getApplicationName());
-        
+
         String content = String.format(
-            "version: %s\n\n" +
-            "build date: %s\n\n" +
-            "Developed by: %s",
-            appInfoController.getVersion(),
-            appInfoController.getBuildTimestamp(),
-            appInfoController.getDevelopersString()
+                "version: %s\n\n" +
+                        "build date: %s\n\n" +
+                        "Developed by: %s",
+                appInfoController.getVersion(),
+                appInfoController.getBuildTimestamp(),
+                appInfoController.getDevelopersString()
         );
-        
+
         aboutAlert.setContentText(content);
         aboutAlert.getButtonTypes().setAll(ButtonType.CLOSE);
         aboutAlert.showAndWait();
@@ -156,12 +158,12 @@ public class MenuBarViewFxml {
         confirmationAlert.setTitle("Exit Application");
         confirmationAlert.setHeaderText("Are you sure you want to exit?");
         confirmationAlert.setContentText("Any unsaved changes will be lost.");
-        
+
         ButtonType exitButton = new ButtonType("Exit");
         ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        
+
         confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
-        
+
         confirmationAlert.showAndWait().ifPresent(response -> {
             if (response == exitButton) {
                 System.out.println("Application is exiting...");

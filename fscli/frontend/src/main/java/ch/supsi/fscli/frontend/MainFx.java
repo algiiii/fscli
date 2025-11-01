@@ -1,7 +1,10 @@
 package ch.supsi.fscli.frontend;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
+import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.view.ControlledFxView;
+import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -42,10 +45,18 @@ public class MainFx extends Application {
     private final TextArea logView;
     private Stage primaryStage;
 
+    //TODO aggiungere real
+
+    private final ControlledFxView menuBarView;
+
     public MainFx() {
         this.applicationTitle = "filesystem command interpreter simulator";
 
-        preferencesController = PreferencesController.getInstance();
+        this.preferencesController = PreferencesController.getInstance();
+        this.menuBarView = MenuBarViewFxml.getInstance();
+
+
+        this.menuBarView.initialize();
 
         // FILE MENU
         MenuItem newMenuItem = new MenuItem("New");
@@ -140,7 +151,7 @@ public class MainFx extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         this.primaryStage = primaryStage;
-        
+
         // command line
         this.commandLine.setPrefColumnCount(COMMAND_LINE_PREF_COLUMN_COUNT);
 
@@ -234,20 +245,20 @@ public class MainFx extends Application {
 
     private void showAboutDialog() {
         ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
-        
+
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle("About");
         aboutAlert.setHeaderText("About " + appInfoController.getApplicationName());
-        
+
         String content = String.format(
-            "version: %s\n\n" +
-            "build date: %s\n\n" +
-            "Developed by: %s",
-            appInfoController.getVersion(),
-            appInfoController.getBuildTimestamp(),
-            appInfoController.getDevelopersString()
+                "version: %s\n\n" +
+                        "build date: %s\n\n" +
+                        "Developed by: %s",
+                appInfoController.getVersion(),
+                appInfoController.getBuildTimestamp(),
+                appInfoController.getDevelopersString()
         );
-        
+
         aboutAlert.setContentText(content);
         aboutAlert.getButtonTypes().setAll(ButtonType.CLOSE);
         aboutAlert.showAndWait();
@@ -258,12 +269,12 @@ public class MainFx extends Application {
         confirmationAlert.setTitle("Exit Application");
         confirmationAlert.setHeaderText("Are you sure you want to exit?");
         confirmationAlert.setContentText("Any unsaved changes will be lost.");
-        
+
         ButtonType exitButton = new ButtonType("Exit");
         ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        
+
         confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
-        
+
         confirmationAlert.showAndWait().ifPresent(response -> {
             if (response == exitButton) {
 
