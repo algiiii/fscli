@@ -174,6 +174,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
 
+    @Override
     public Node getNode() {
         return this.menuBar;
     }

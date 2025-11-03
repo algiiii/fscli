@@ -34,7 +34,7 @@ public class MainFx extends Application {
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
 
     private final String applicationTitle;
-    private final MenuBar menuBar;
+    private MenuBar menuBar;
     private final Menu fileMenu;
     private final Menu editMenu;
     private final Menu helpMenu;
@@ -123,9 +123,11 @@ public class MainFx extends Application {
         this.helpMenu.getItems().add(helpMenuItem);
         this.helpMenu.getItems().add(aboutMenuItem);
 
+        /*
         // MENU BAR
         this.menuBar = new MenuBar();
         this.menuBar.getMenus().addAll(fileMenu, editMenu, helpMenu);
+        */
 
         // COMMAND LINE
         this.enter = new Button("enter");
@@ -155,6 +157,9 @@ public class MainFx extends Application {
         // command line
         this.commandLine.setPrefColumnCount(COMMAND_LINE_PREF_COLUMN_COUNT);
 
+        BorderPane mainBorderPane = new BorderPane();
+        mainBorderPane.setTop(this.menuBarView.getNode());
+
         // horizontal box to hold the command line
         HBox commandLinePane = new HBox();
         commandLinePane.setAlignment(Pos.BASELINE_LEFT);
@@ -174,7 +179,7 @@ public class MainFx extends Application {
 
         // vertical pane to hold the menu bar and the command line
         VBox top = new VBox(
-                this.menuBar,
+                this.menuBarView.getNode(),
                 commandLinePane
         );
 
