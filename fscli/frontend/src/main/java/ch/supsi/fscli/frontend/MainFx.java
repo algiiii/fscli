@@ -80,7 +80,7 @@ public class MainFx extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         this.primaryStage = primaryStage;
-
+        
         BorderPane mainBorderPane = new BorderPane();
 
 
@@ -125,7 +125,7 @@ public class MainFx extends Application {
 
         // put the scene onto the primary stage
         primaryStage.setTitle(this.applicationTitle);
-        primaryStage.setResizable(true);
+        primaryStage.setResizable(false);
         primaryStage.setScene(mainScene);
 
         // on close
