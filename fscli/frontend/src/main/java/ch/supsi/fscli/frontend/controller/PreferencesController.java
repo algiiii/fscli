@@ -2,11 +2,9 @@ package ch.supsi.fscli.frontend.controller;
 
 import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
 import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
-import javafx.fxml.FXML;
-import javafx.scene.control.Slider;
 
 
-public class PreferencesController {
+public class PreferencesController implements IPreferencesController {
     private static PreferencesController myself;
 
     IPreferencesModel model;
@@ -29,13 +27,15 @@ public class PreferencesController {
     }
 
 
+    @Override
     public Object getPreference(String key) {
-        return model.getPreferences(key);
+        return model.getPreference(key);
     }
 
+    @Override
     public void setPreference(String key, Object value) {
 
-        model.setPreferences(key, value);
+        model.setPreference(key, value);
 
     }
 
