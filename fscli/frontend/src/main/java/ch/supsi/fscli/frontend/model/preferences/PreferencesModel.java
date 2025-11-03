@@ -23,12 +23,12 @@ public class PreferencesModel implements IPreferencesModel {
     }
 
     @Override
-    public void setPreferences(String value, Object obj) {
+    public void setPreference(String value, Object obj) {
         preferences.setPreference(value, obj);
     }
 
     @Override
-    public Object getPreferences(String key) {
+    public Object getPreference(String key) {
         return preferences.getPreference(key);
     }
 
