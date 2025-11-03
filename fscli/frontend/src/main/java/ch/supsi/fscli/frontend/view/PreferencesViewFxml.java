@@ -53,9 +53,9 @@ public class PreferencesViewFxml {
         logFontLabel.setText("Select desired font for Log Area: ");
 
         // Populate font comboboxes with available fonts
-        cmdFontCombobox.getItems().addAll(Font.getFontNames());
-        outputFontCombobox.getItems().addAll(Font.getFontNames());
-        logFontCombobox.getItems().addAll(Font.getFontNames());
+        cmdFontCombobox.getItems().addAll(Font.getFamilies());
+        outputFontCombobox.getItems().addAll(Font.getFamilies());
+        logFontCombobox.getItems().addAll(Font.getFamilies());
 
         // Load saved font values
         cmdFontCombobox.setValue(preferencesController.getPreference("cmdLine-font").toString());
@@ -68,29 +68,29 @@ public class PreferencesViewFxml {
 
     private void initializeSpinners() {
         // Command Line Columns Spinner (min: 1, max: 500)
-        SpinnerValueFactory<Integer> cmdColumnsFactory = 
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 80);
+        SpinnerValueFactory<Integer> cmdColumnsFactory =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 80);
         cmdColumnsSpinner.setValueFactory(cmdColumnsFactory);
-        
+
         int cmdColumns = getIntPreference("cmdLine-columns-num", 80, 1, 500);
         cmdColumnsSpinner.getValueFactory().setValue(cmdColumns);
-        
+
         // Output Area Rows Spinner (min: 3, max: 100)
-        SpinnerValueFactory<Integer> outAreaRowsFactory = 
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
+        SpinnerValueFactory<Integer> outAreaRowsFactory =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
         outAreaRowsSpinner.setValueFactory(outAreaRowsFactory);
-        
+
         int outAreaRows = getIntPreference("outArea-visibleLines-num", 4, 3, 100);
         outAreaRowsSpinner.getValueFactory().setValue(outAreaRows);
-        
+
         // Log Area Rows Spinner (min: 3, max: 100)
-        SpinnerValueFactory<Integer> logAreaRowsFactory = 
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
+        SpinnerValueFactory<Integer> logAreaRowsFactory =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
         logAreaRowsSpinner.setValueFactory(logAreaRowsFactory);
-        
+
         int logAreaRows = getIntPreference("logArea-visibleLines-num", 4, 3, 100);
         logAreaRowsSpinner.getValueFactory().setValue(logAreaRows);
-        
+
         // Add input validation for editable spinners
         addSpinnerValidation(cmdColumnsSpinner, 1, 500);
         addSpinnerValidation(outAreaRowsSpinner, 3, 100);
@@ -100,7 +100,7 @@ public class PreferencesViewFxml {
     private int getIntPreference(String key, int defaultValue, int minValue, int maxValue) {
         Object prefValue = preferencesController.getPreference(key);
         int valueToBeLoaded = defaultValue;
-        
+
         try {
             int parsedValue = Integer.parseInt(prefValue.toString());
             if (parsedValue >= minValue && parsedValue <= maxValue) {
@@ -111,7 +111,7 @@ public class PreferencesViewFxml {
         } catch (NumberFormatException e) {
             System.err.println("Invalid value for " + key + ". Using default: " + defaultValue);
         }
-        
+
         return valueToBeLoaded;
     }
 
@@ -121,7 +121,7 @@ public class PreferencesViewFxml {
                 spinner.getEditor().setText(oldValue);
             }
         });
-        
+
         spinner.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
             if (!isNowFocused) {
                 String text = spinner.getEditor().getText();
