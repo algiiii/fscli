@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend;
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.view.CommandLineViewFxml;
 import ch.supsi.fscli.frontend.view.ControlledFxView;
 import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import javafx.application.Application;
@@ -35,12 +36,12 @@ public class MainFx extends Application {
 
     private final String applicationTitle;
     private MenuBar menuBar;
-    private final Menu fileMenu;
-    private final Menu editMenu;
-    private final Menu helpMenu;
-    private final Label commandLineLabel;
-    private final Button enter;
-    private final TextField commandLine;
+    private Menu fileMenu;
+    private Menu editMenu;
+    private Menu helpMenu;
+    private Label commandLineLabel;
+    private Button enter;
+    private TextField commandLine;
     private final TextArea outputView;
     private final TextArea logView;
     private Stage primaryStage;
@@ -49,93 +50,19 @@ public class MainFx extends Application {
 
     private final ControlledFxView menuBarView;
 
+    private final ControlledFxView commandLineView;
+
     public MainFx() {
         this.applicationTitle = "filesystem command interpreter simulator";
 
         this.preferencesController = PreferencesController.getInstance();
         this.menuBarView = MenuBarViewFxml.getInstance();
+        this.commandLineView = CommandLineViewFxml.getInstance();
 
 
         this.menuBarView.initialize();
+        this.commandLineView.initialize();
 
-        // FILE MENU
-        MenuItem newMenuItem = new MenuItem("New");
-        newMenuItem.setId("newMenuItem");
-
-        MenuItem openMenuItem = new MenuItem("Open...");
-        openMenuItem.setId("openMenuItem");
-
-        MenuItem saveMenuItem = new MenuItem("Save");
-        saveMenuItem.setId("saveMenuItem");
-
-        MenuItem saveAsMenuItem = new MenuItem("Save as...");
-        saveAsMenuItem.setId("saveAsMenuItem");
-
-        MenuItem exitMenuItem = new MenuItem("Exit");
-        exitMenuItem.setId("exitMenuItem");
-        exitMenuItem.setOnAction(event -> handleExit(primaryStage));
-
-        this.fileMenu = new Menu("File");
-        this.fileMenu.setId("fileMenu");
-        this.fileMenu.getItems().add(newMenuItem);
-        this.fileMenu.getItems().add(new SeparatorMenuItem());
-        this.fileMenu.getItems().add(openMenuItem);
-        this.fileMenu.getItems().add(saveMenuItem);
-        this.fileMenu.getItems().add(saveAsMenuItem);
-        this.fileMenu.getItems().add(new SeparatorMenuItem());
-        this.fileMenu.getItems().add(exitMenuItem);
-
-        // EDIT MENU
-        MenuItem preferencesMenuItem = new MenuItem("Preferences...");
-        preferencesMenuItem.setId("preferencesMenuItem");
-
-
-        this.editMenu = new Menu("Edit");
-        this.editMenu.setId("editMenu");
-        this.editMenu.getItems().add(preferencesMenuItem);
-
-        preferencesMenuItem.setOnAction(event -> {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
-                Stage stage = new Stage();
-                stage.setScene(new Scene(loader.load()));
-                //TODO baseline per la lingua
-                //ResourceBundle bundle = getResourceBundle();
-                //String title = bundle.getString("preferences.title");
-                //stage.setTitle(title);
-                stage.show();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        });
-
-        // HELP MENU
-        MenuItem helpMenuItem = new MenuItem("Help");
-        helpMenuItem.setId("helpMenuItem");
-        helpMenuItem.setOnAction(event -> showHelpWindow());
-
-        MenuItem aboutMenuItem = new MenuItem("About");
-        aboutMenuItem.setId("aboutMenuItem");
-        aboutMenuItem.setOnAction(event -> showAboutDialog());
-
-        this.helpMenu = new Menu("Help");
-        this.helpMenu.setId("helpMenu");
-        this.helpMenu.getItems().add(helpMenuItem);
-        this.helpMenu.getItems().add(aboutMenuItem);
-
-        /*
-        // MENU BAR
-        this.menuBar = new MenuBar();
-        this.menuBar.getMenus().addAll(fileMenu, editMenu, helpMenu);
-        */
-
-        // COMMAND LINE
-        this.enter = new Button("enter");
-        this.enter.setId("enter");
-
-        this.commandLineLabel = new Label("command");
-        this.commandLine = new TextField();
-        this.commandLine.setFont(Font.font(preferencesController.getPreference("cmdLine-font").toString()));
 
         // OUTPUT VIEW (to be encapsulated properly)
         this.outputView = new TextArea();
@@ -154,34 +81,16 @@ public class MainFx extends Application {
     public void start(Stage primaryStage) throws Exception {
         this.primaryStage = primaryStage;
 
-        // command line
-        this.commandLine.setPrefColumnCount(COMMAND_LINE_PREF_COLUMN_COUNT);
-
         BorderPane mainBorderPane = new BorderPane();
-        mainBorderPane.setTop(this.menuBarView.getNode());
 
-        // horizontal box to hold the command line
-        HBox commandLinePane = new HBox();
-        commandLinePane.setAlignment(Pos.BASELINE_LEFT);
-        commandLinePane.setPadding(new Insets(PREF_INSETS_SIZE));
-
-        Region spacer1 = new Region();
-        spacer1.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
-
-        Region spacer2 = new Region();
-        spacer2.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
-
-        commandLinePane.getChildren().add(this.commandLineLabel);
-        commandLinePane.getChildren().add(spacer1);
-        commandLinePane.getChildren().add(this.commandLine);
-        commandLinePane.getChildren().add(spacer2);
-        commandLinePane.getChildren().add(this.enter);
 
         // vertical pane to hold the menu bar and the command line
         VBox top = new VBox(
                 this.menuBarView.getNode(),
-                commandLinePane
+                this.commandLineView.getNode()
         );
+
+        mainBorderPane.setTop(top);
 
         // output view
         this.outputView.setPrefRowCount(PREF_OUTPUT_VIEW_ROW_COUNT);
@@ -227,46 +136,6 @@ public class MainFx extends Application {
 
         // show the primary stage
         primaryStage.show();
-    }
-
-    private void showHelpWindow() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
-            Stage helpStage = new Stage();
-            helpStage.setTitle("Help - Filesystem Command Interpreter Simulator");
-            helpStage.setScene(new Scene(loader.load()));
-            helpStage.setResizable(true);
-            helpStage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            // Fallback: show a simple alert if FXML cannot be loaded
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Help");
-            alert.setHeaderText("Help - Filesystem Command Interpreter Simulator");
-            alert.setContentText("Error loading help window. Please check the application resources.");
-            alert.showAndWait();
-        }
-    }
-
-    private void showAboutDialog() {
-        ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
-
-        Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
-        aboutAlert.setTitle("About");
-        aboutAlert.setHeaderText("About " + appInfoController.getApplicationName());
-
-        String content = String.format(
-                "version: %s\n\n" +
-                        "build date: %s\n\n" +
-                        "Developed by: %s",
-                appInfoController.getVersion(),
-                appInfoController.getBuildTimestamp(),
-                appInfoController.getDevelopersString()
-        );
-
-        aboutAlert.setContentText(content);
-        aboutAlert.getButtonTypes().setAll(ButtonType.CLOSE);
-        aboutAlert.showAndWait();
     }
 
     private void handleExit(Stage stage) {
