@@ -5,7 +5,7 @@ import ch.supsi.fscli.frontend.model.commandLine.ICommandLineModel;
 import ch.supsi.fscli.frontend.view.CommandLineViewFxml;
 import javafx.fxml.FXML;
 
-public class CommandLineController {
+public class CommandLineController implements ICommandLineController {
     private static CommandLineController myself;
 
     ICommandLineModel model;
