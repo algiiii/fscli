@@ -23,47 +23,28 @@ public class MainFx extends Application {
 
     public static final String APP_TITLE = "Files System Command Line Interpreter Simulator";
 
-    //È Sbagliato, ci deve essere l'interfaccia, così non è astratto
-
-    //TODO per ora rimane qui, poi, allo smantellamento di MainFX va rimosso e gestito meglio
-    PreferencesController preferencesController;
-
-    private static final int PREF_INSETS_SIZE = 7;
-    private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
-    private final TextArea logView;
-
-    //TODO aggiungere real
-
     private final ControlledFxView menuBarView;
 
     private final ControlledFxView commandLineView;
 
     private final UncontrolledFxView outputAreaView;
+    private final UncontrolledFxView logAreaView;
 
     public MainFx() {
-
-        this.preferencesController = PreferencesController.getInstance();
         this.menuBarView = MenuBarViewFxml.getInstance();
         this.commandLineView = CommandLineViewFxml.getInstance();
         this.outputAreaView = OutputViewFxml.getInstance();
+        this.logAreaView = LogViewFxml.getInstance();
 
 
         this.menuBarView.initialize();
         this.commandLineView.initialize();
         this.outputAreaView.initialize();
-
-        // LOG VIEW (to be encapsulated properly)
-        this.logView = new TextArea();
-        this.logView.setFont(Font.font(preferencesController.getPreference("logArea-font").toString()));
-        this.logView.setId("logView");
-        this.logView.appendText("This is an example log text...\n");
+        this.logAreaView.initialize();
     }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-
-        BorderPane mainBorderPane = new BorderPane();
-
 
         // vertical pane to hold the menu bar and the command line
         VBox top = new VBox(
@@ -71,24 +52,11 @@ public class MainFx extends Application {
                 this.commandLineView.getNode()
         );
 
-        mainBorderPane.setTop(top);
-
-        // log view
-        this.logView.setPrefRowCount(PREF_LOG_VIEW_ROW_COUNT);
-        this.logView.setEditable(false);
-
-        // scroll pane to hold log view
-        ScrollPane bottomPane = new ScrollPane();
-        bottomPane.setFitToHeight(true);
-        bottomPane.setFitToWidth(true);
-        bottomPane.setPadding(new Insets(PREF_INSETS_SIZE));
-        bottomPane.setContent(this.logView);
-
         // root pane
         BorderPane rootPane = new BorderPane();
         rootPane.setTop(top);
         rootPane.setCenter(this.outputAreaView.getNode());
-        rootPane.setBottom(bottomPane);
+        rootPane.setBottom(this.logAreaView.getNode());
 
         // scene
         Scene mainScene = new Scene(rootPane);
