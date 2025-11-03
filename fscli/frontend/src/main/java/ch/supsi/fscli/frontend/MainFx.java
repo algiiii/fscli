@@ -3,9 +3,7 @@ package ch.supsi.fscli.frontend;
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
-import ch.supsi.fscli.frontend.view.CommandLineViewFxml;
-import ch.supsi.fscli.frontend.view.ControlledFxView;
-import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
+import ch.supsi.fscli.frontend.view.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -23,28 +21,16 @@ import java.io.IOException;
 
 public class MainFx extends Application {
 
+    public static final String APP_TITLE = "Files System Command Line Interpreter Simulator";
+
     //È Sbagliato, ci deve essere l'interfaccia, così non è astratto
 
     //TODO per ora rimane qui, poi, allo smantellamento di MainFX va rimosso e gestito meglio
     PreferencesController preferencesController;
 
     private static final int PREF_INSETS_SIZE = 7;
-    private static final int PREF_COMMAND_SPACER_WIDTH = 11;
-    private static final int COMMAND_LINE_PREF_COLUMN_COUNT = 72;
-    private static final int PREF_OUTPUT_VIEW_ROW_COUNT = 25;
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
-
-    private final String applicationTitle;
-    private MenuBar menuBar;
-    private Menu fileMenu;
-    private Menu editMenu;
-    private Menu helpMenu;
-    private Label commandLineLabel;
-    private Button enter;
-    private TextField commandLine;
-    private final TextArea outputView;
     private final TextArea logView;
-    private Stage primaryStage;
 
     //TODO aggiungere real
 
@@ -52,23 +38,19 @@ public class MainFx extends Application {
 
     private final ControlledFxView commandLineView;
 
+    private final UncontrolledFxView outputAreaView;
+
     public MainFx() {
-        this.applicationTitle = "filesystem command interpreter simulator";
 
         this.preferencesController = PreferencesController.getInstance();
         this.menuBarView = MenuBarViewFxml.getInstance();
         this.commandLineView = CommandLineViewFxml.getInstance();
+        this.outputAreaView = OutputViewFxml.getInstance();
 
 
         this.menuBarView.initialize();
         this.commandLineView.initialize();
-
-
-        // OUTPUT VIEW (to be encapsulated properly)
-        this.outputView = new TextArea();
-        this.outputView.setFont(Font.font(preferencesController.getPreference("outArea-font").toString()));
-        this.outputView.setId("outputView");
-        this.outputView.appendText("This is an example output text...\n");
+        this.outputAreaView.initialize();
 
         // LOG VIEW (to be encapsulated properly)
         this.logView = new TextArea();
@@ -79,8 +61,7 @@ public class MainFx extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        this.primaryStage = primaryStage;
-        
+
         BorderPane mainBorderPane = new BorderPane();
 
 
@@ -91,17 +72,6 @@ public class MainFx extends Application {
         );
 
         mainBorderPane.setTop(top);
-
-        // output view
-        this.outputView.setPrefRowCount(PREF_OUTPUT_VIEW_ROW_COUNT);
-        this.outputView.setEditable(false);
-
-        // scroll pane to hold the output view
-        ScrollPane centerPane = new ScrollPane();
-        centerPane.setFitToHeight(true);
-        centerPane.setFitToWidth(true);
-        centerPane.setPadding(new Insets(PREF_INSETS_SIZE));
-        centerPane.setContent(this.outputView);
 
         // log view
         this.logView.setPrefRowCount(PREF_LOG_VIEW_ROW_COUNT);
@@ -117,14 +87,14 @@ public class MainFx extends Application {
         // root pane
         BorderPane rootPane = new BorderPane();
         rootPane.setTop(top);
-        rootPane.setCenter(centerPane);
+        rootPane.setCenter(this.outputAreaView.getNode());
         rootPane.setBottom(bottomPane);
 
         // scene
         Scene mainScene = new Scene(rootPane);
 
         // put the scene onto the primary stage
-        primaryStage.setTitle(this.applicationTitle);
+        primaryStage.setTitle(MainFx.APP_TITLE);
         primaryStage.setResizable(false);
         primaryStage.setScene(mainScene);
 
