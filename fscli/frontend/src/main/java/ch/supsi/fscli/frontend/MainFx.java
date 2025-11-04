@@ -36,11 +36,7 @@ public class MainFx extends Application {
         this.outputAreaView = OutputViewFxml.getInstance();
         this.logAreaView = LogViewFxml.getInstance();
 
-
-        this.menuBarView.initialize();
-        this.commandLineView.initialize();
-        this.outputAreaView.initialize();
-        this.logAreaView.initialize();
+        //Initialize not necessary! JavaFx calls them automatically!!!
     }
 
     @Override
