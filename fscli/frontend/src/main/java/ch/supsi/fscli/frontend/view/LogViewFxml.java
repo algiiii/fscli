@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -13,7 +14,7 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
-public class LogViewFxml implements UncontrolledFxView, UpdatableFxView {
+public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser {
     private static LogViewFxml myself;
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
@@ -48,15 +49,13 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView {
 
     @Override
     public void initialize() {
-        this.logArea = new TextArea();
-        this.scrollPaneForLog = new ScrollPane();
-        this.logArea.setFont(Font.font(preferencesController.getPreference("logArea-font").toString()));
+        this.logArea.setFont(parseFont(preferencesController.getPreference("logArea-font"), Font.font("Arial")));
         this.logArea.appendText("This is an example log text...\n");
 
-        this.logArea.setPrefRowCount(PREF_LOG_VIEW_ROW_COUNT);
+        this.logArea.setPrefRowCount(parseInt(preferencesController.getPreference("logArea-visibleLines-num"), PREF_LOG_VIEW_ROW_COUNT));
         this.logArea.setEditable(false);
 
-        this.scrollPaneForLog.setFitToHeight(true);
+        this.scrollPaneForLog.setFitToHeight(false);
         this.scrollPaneForLog.setFitToWidth(true);
         this.scrollPaneForLog.setPadding(new Insets(PREF_INSETS_SIZE));
         this.scrollPaneForLog.setContent(this.logArea);

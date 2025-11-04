@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -17,7 +18,7 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
-public class CommandLineViewFxml implements ControlledFxView {
+public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     private static final int PREF_COMMAND_SPACER_WIDTH = 11;
     private static final int COMMAND_LINE_PREF_COLUMN_COUNT = 72;
@@ -71,12 +72,12 @@ public class CommandLineViewFxml implements ControlledFxView {
         this.HBox_cli.setAlignment(Pos.BASELINE_LEFT);
         this.HBox_cli.setPadding(new Insets(PREF_INSETS_SIZE));
         this.commandLineLabel.setText("Command:");
-        this.commandLine.setFont(Font.font(preferencesController.getPreference("cmdLine-font").toString()));
+        this.commandLine.setFont(parseFont(preferencesController.getPreference("cmdLine-font"), Font.font("Arial")));
         this.enterButton.setText("Enter");
         this.spacer1.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
         this.spacer2.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
 
-        this.commandLine.setPrefColumnCount(COMMAND_LINE_PREF_COLUMN_COUNT);
+        this.commandLine.setPrefColumnCount(parseInt(preferencesController.getPreference("cmdLine-columns-num"), COMMAND_LINE_PREF_COLUMN_COUNT));
     }
 
     @FXML

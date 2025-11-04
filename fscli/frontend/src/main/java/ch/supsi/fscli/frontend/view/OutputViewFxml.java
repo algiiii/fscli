@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -13,7 +14,7 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
-public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView {
+public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser {
 
     private static OutputViewFxml myself;
 
@@ -49,15 +50,13 @@ public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView {
 
     @Override
     public void initialize() {
-        this.outputArea = new TextArea();
-        this.scrollPaneForOutput = new ScrollPane();
-        this.outputArea.setFont(Font.font(preferencesController.getPreference("outArea-font").toString()));
+        this.outputArea.setFont(parseFont(preferencesController.getPreference("outArea-font"), Font.font("Arial")));
         this.outputArea.appendText("This is an example output text...\n");
 
-        this.outputArea.setPrefRowCount(PREF_OUTPUT_VIEW_ROW_COUNT);
+        this.outputArea.setPrefRowCount(parseInt(preferencesController.getPreference("outArea-visibleLines-num"), PREF_OUTPUT_VIEW_ROW_COUNT));
         this.outputArea.setEditable(false);
 
-        this.scrollPaneForOutput.setFitToHeight(true);
+        this.scrollPaneForOutput.setFitToHeight(false);
         this.scrollPaneForOutput.setFitToWidth(true);
         this.scrollPaneForOutput.setPadding(new Insets(PREF_INSETS_SIZE));
         this.scrollPaneForOutput.setContent(this.outputArea);
