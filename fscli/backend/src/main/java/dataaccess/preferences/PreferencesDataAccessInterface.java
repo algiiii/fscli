@@ -1,4 +1,4 @@
-package dataaccess;
+package dataaccess.preferences;
 
 import java.nio.file.Path;
 import java.util.Properties;

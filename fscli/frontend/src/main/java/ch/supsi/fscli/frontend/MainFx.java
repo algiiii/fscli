@@ -1,23 +1,12 @@
 package ch.supsi.fscli.frontend;
 
-import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
-import ch.supsi.fscli.frontend.controller.IPreferencesController;
-import ch.supsi.fscli.frontend.controller.PreferencesController;
 import ch.supsi.fscli.frontend.view.*;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class MainFx extends Application {
 

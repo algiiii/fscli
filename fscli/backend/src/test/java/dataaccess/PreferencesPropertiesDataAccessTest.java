@@ -1,5 +1,6 @@
 package dataaccess;
 
+import dataaccess.preferences.PreferencesPropertiesDataAccess;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -41,4 +42,5 @@ public class PreferencesPropertiesDataAccessTest {
         dao.setPreference("logArea-font", "font1");
         assertEquals("font1", dao.getUserPreference("logArea-font"));
     }
+
 }

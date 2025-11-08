@@ -1,4 +1,4 @@
-package dataaccess;
+package dataaccess.preferences;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;

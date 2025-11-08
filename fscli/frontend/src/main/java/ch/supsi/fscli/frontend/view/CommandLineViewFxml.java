@@ -1,7 +1,7 @@
 package ch.supsi.fscli.frontend.view;
 
-import ch.supsi.fscli.frontend.controller.IPreferencesController;
-import ch.supsi.fscli.frontend.controller.PreferencesController;
+import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
+import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

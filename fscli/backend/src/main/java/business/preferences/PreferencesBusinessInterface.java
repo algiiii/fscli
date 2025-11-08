@@ -1,4 +1,4 @@
-package business;
+package business.preferences;
 
 import java.nio.file.Path;
 

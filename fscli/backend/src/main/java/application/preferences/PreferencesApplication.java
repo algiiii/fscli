@@ -1,8 +1,7 @@
 package application.preferences;
 
-import business.PreferencesBusiness;
-import business.PreferencesBusinessInterface;
-import dataaccess.PreferencesDataAccessInterface;
+import business.preferences.PreferencesBusiness;
+import business.preferences.PreferencesBusinessInterface;
 
 import java.nio.file.Path;
 

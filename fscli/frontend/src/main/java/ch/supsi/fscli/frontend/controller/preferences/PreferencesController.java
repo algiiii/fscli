@@ -1,4 +1,4 @@
-package ch.supsi.fscli.frontend.controller;
+package ch.supsi.fscli.frontend.controller.preferences;
 
 import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
 import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
