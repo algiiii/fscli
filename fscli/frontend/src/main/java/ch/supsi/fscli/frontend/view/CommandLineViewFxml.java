@@ -1,5 +1,8 @@
 package ch.supsi.fscli.frontend.view;
 
+import business.interpreter.CommandLineInterpreter;
+import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
+import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
@@ -27,6 +30,8 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     private static CommandLineViewFxml myself;
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
+
+    private final ICommandLineController commandLineController = CommandLineController.getInstance();
 
     @FXML
     private HBox HBox_cli;
@@ -83,6 +88,7 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     @FXML
     public void enterPressed() {
         //TODO comportamento
+        commandLineController.sendCommand(commandLine.getText());
     }
 
 
