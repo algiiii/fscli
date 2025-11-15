@@ -1,6 +1,6 @@
 package business.commands;
 
-import business.commands.commandpool.LsCommand;
+import business.commands.commandpool.*;
 import exceptions.CommandNotFoundException;
 
 import java.util.HashMap;
@@ -20,6 +20,23 @@ public class CommandRepository {
 
     private CommandRepository() {
         this.commands = new HashMap<>();
+        loadCommands();
+    }
+
+    /**
+     * Temporary method to load the commands map
+     */
+    private void loadCommands() {
+        commands.put("cd", new CdCommand());
+        commands.put("clear", new ClearCommand());
+        commands.put("help", new HelpCommand());
+        commands.put("ln", new LnCommand());
+        commands.put("ls", new LsCommand());
+        commands.put("mv", new MvCommand());
+        commands.put("pwd", new PwdCommand());
+        commands.put("rm", new RmCommand());
+        commands.put("rmdir", new RmdirCommand());
+        commands.put("touch", new TouchCommand());
     }
 
     public boolean addCommand(String key, ICommand command) {
