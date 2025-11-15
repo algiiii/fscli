@@ -2,6 +2,7 @@ package business.interpreter;
 
 import business.commands.CommandRepository;
 import business.commands.ICommand;
+import exceptions.CommandNotFoundException;
 
 public class CommandLineInterpreter {
     public static CommandLineInterpreter myself;
@@ -20,7 +21,13 @@ public class CommandLineInterpreter {
     }
 
     public void execute(String key) {
-        ICommand c = repo.getCommand(key);
-        c.execute();
+
+        ICommand c = null;
+        try {
+            c = repo.getCommand(key);
+            c.execute();
+        } catch (CommandNotFoundException e) {
+            //something clever to do with this exception
+        }
     }
 }
