@@ -1,6 +1,6 @@
 package business.fileSystemStructure;
 
-public class Permissions {
+public class Permissions implements PermissionInterface {
     private boolean read;
     private boolean write;
     private boolean execute;
@@ -28,4 +28,37 @@ public class Permissions {
     public void setExecute(boolean execute) {
         this.execute = execute;
     }
+
+    @Override
+    public boolean getReadPermission() {
+        return this.isRead();
+
+    }
+
+    @Override
+    public boolean getWritePermission() {
+        return this.isWrite();
+    }
+
+    @Override
+    public boolean getExecutionPermission() {
+        return this.isExecute();
+    }
+
+    @Override
+    public void setReadPermission(boolean newPermission) {
+        this.read = newPermission;
+    }
+
+    @Override
+    public void setWritePermission(boolean newPermission) {
+        this.write = newPermission;
+    }
+
+    @Override
+    public void setExecutePermission(boolean newPermission) {
+        this.execute = newPermission;
+    }
+
+
 }

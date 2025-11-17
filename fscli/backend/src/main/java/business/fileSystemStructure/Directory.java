@@ -1,4 +1,9 @@
 package business.fileSystemStructure;
 
-public class Directory {
+import java.util.List;
+
+public class Directory extends FSObject {
+    private List<FSObject> children;
+
+
 }
