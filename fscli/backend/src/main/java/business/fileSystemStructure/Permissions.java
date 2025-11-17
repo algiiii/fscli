@@ -1,6 +1,8 @@
 package business.fileSystemStructure;
 
 public class Permissions implements PermissionInterface {
+    //TODO capire se ci sono le categorie, quindi owner, group etc
+
     private boolean read;
     private boolean write;
     private boolean execute;
