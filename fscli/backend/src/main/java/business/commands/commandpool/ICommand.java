@@ -1,4 +1,4 @@
-package business.commands;
+package business.commands.commandpool;
 
 public interface ICommand {
     /**

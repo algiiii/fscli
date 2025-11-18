@@ -1,7 +1,7 @@
 package business.interpreter;
 
 import business.commands.CommandRepository;
-import business.commands.ICommand;
+import business.commands.commandpool.ICommand;
 import exceptions.CommandNotFoundException;
 
 public class CommandLineInterpreter {
