@@ -1,12 +1,29 @@
 
 package business.fileSystemStructure;
 
-import java.time.LocalDateTime;
 
 public abstract class FSObject {
     private String name;
-    private Directory parent;
+    private DirectoryInterface parent;
     private INodeInterface inode;
+
+    public FSObject(final String name, final Directory parent) {
+        this.name = name;
+        this.parent = parent;
+        inode = new INode();
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String newName) {
+        this.name = newName;
+    }
+
+    public DirectoryInterface getParent() {
+        return this.parent;
+    }
 
 
 }

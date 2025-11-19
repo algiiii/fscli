@@ -3,32 +3,47 @@ package business.fileSystemStructure;
 
 import java.time.LocalDateTime;
 
-//TODO Capire se vogliamo gestire i blocchi di dati per i file, i permessi, quindi se abbiamo un utente.
-public class INode extends FSObject implements INodeInterface {
+public class INode implements INodeInterface {
+    private static int generalId = 0;
     private int id;
-    private long size;
-    private LocalDateTime creationDate;
+    //   private long size;
+    private final LocalDateTime creationDate;
     private LocalDateTime modificationDate;
-    private String owner;
-    private String group;
+    //    private String owner;
+    //  private String group;
     private int linkCount;
-    private PermissionInterface permissions;
+    //private PermissionInterface permissions;
 
-    public INode(int id, long size, PermissionInterface permissions) {
-        this.id = id;
-        this.size = size;
+    public INode() {
+        id = generalId;
+        generalId++;
+        creationDate = LocalDateTime.now();
+    }
 
+
+    @Override
+    public void setModificationDate(LocalDateTime newDate) {
+        this.modificationDate = newDate;
     }
 
     @Override
-    public void setPermissions(boolean read, boolean write, boolean execution) {
-        permissions.setReadPermission(read);
-        permissions.setWritePermission(write);
-        permissions.setExecutePermission(execution);
+    public LocalDateTime getModificationDate() {
+        return this.modificationDate;
+    }
+
+    @Override
+    public LocalDateTime getCreationDate() {
+        return this.creationDate;
+    }
+
+    @Override
+    public void incrementLinkCount() {
+        this.linkCount++;
     }
 
 
 }
+
 
 
 

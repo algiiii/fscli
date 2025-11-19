@@ -1,7 +1,15 @@
 package business.fileSystemStructure;
 
+import java.time.LocalDateTime;
+
 public interface INodeInterface {
-    void setPermissions(boolean read, boolean write, boolean execution);
+    void setModificationDate(final LocalDateTime newDate);
+
+    LocalDateTime getModificationDate();
+
+    LocalDateTime getCreationDate();
+
+    void incrementLinkCount();
 
 
 }
