@@ -1,6 +1,6 @@
 package business.fileSystemStructure;
 
-public class File extends FSObject implements FileInterface {
+public class File extends FSObject {
     //estensione
 
     private String extension;
@@ -12,24 +12,11 @@ public class File extends FSObject implements FileInterface {
 
     }
 
-
-    @Override
-    public String getFileName() {
-        return super.getName();
-    }
-
-    @Override
-    public void setFileName(String newName) {
-        super.setName(newName);
-    }
-
-    @Override
-    public void setExtension(String newExtension) {
-        this.extension = newExtension;
-    }
-
-    @Override
-    public String getExtension() {
+    String getExtension() {
         return this.extension;
+    }
+
+    public void setExtension(String extension) {
+        this.extension = extension;
     }
 }

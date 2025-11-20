@@ -2,7 +2,7 @@ package business.fileSystemStructure;
 
 import java.util.Map;
 
-public class Directory extends FSObject implements DirectoryInterface {
+public class Directory extends FSObject {
     private Map<String, FSObject> children;
 
     public Directory(final String name, Directory parent) {
@@ -10,37 +10,12 @@ public class Directory extends FSObject implements DirectoryInterface {
 
     }
 
-    //pensato due metodi diversi perchè cosi in base ai vari comandi chiamo il comando corretto
-    @Override
-    public void addNewFile(String name, File file) {
-        children.put(name, file);
-
+    public Map<String, FSObject> getChildren() {
+        return children;
     }
 
-    @Override
-    public void addNewDirectory(String name, Directory directory) {
-        children.put(name, directory);
+    public void setChildren(Map<String, FSObject> children) {
+        this.children = children;
     }
-
-    @Override
-    public String getDirectoryName() {
-        return super.getName();
-    }
-
-    @Override
-    public void setDirectoryName(String newName) {
-        super.setName(newName);
-    }
-
-    @Override
-    public DirectoryInterface getParentDirectory() {
-        return super.getParent();
-    }
-
-    @Override
-    public Map<String, FSObject> getStructure() {
-        return this.children;
-    }
-
 }
 
