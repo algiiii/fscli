@@ -17,5 +17,20 @@ public class Directory extends FSObject {
     public void setChildren(Map<String, FSObject> children) {
         this.children = children;
     }
+
+    public void addEntry(String name, FSObject object) {
+        children.put(name, object);
+    }
+
+    public FSObject getEntry(String name) {
+        return children.get(name);
+    }
+
+    public void removeEntry(String name) {
+        children.remove(name);
+    }
+//TODO CAPire dove mettere la creazione dell'hardLink
+
+
 }
 

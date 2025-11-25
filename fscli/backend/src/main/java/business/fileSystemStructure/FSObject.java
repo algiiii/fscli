@@ -4,7 +4,7 @@ package business.fileSystemStructure;
 
 public abstract class FSObject {
     private String name;
-    private DirectoryInterface parent;
+    private Directory parent;
     private INodeInterface inode;
 
     public FSObject(final String name, final Directory parent) {
@@ -21,7 +21,7 @@ public abstract class FSObject {
         this.name = newName;
     }
 
-    public DirectoryInterface getParent() {
+    public Directory getParent() {
         return this.parent;
     }
 
