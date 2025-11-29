@@ -5,20 +5,20 @@ import java.util.Map;
 
 //ha il ruolo di contenere tutti gli inode del FS, questo per poi poterli risolvere ed utilizzare
 public class InodeTable {
-    private final Map<Integer, INode> iNodeMap = new HashMap<>();
+    private final Map<Integer, INode> inodeMap;
 
-    public void addInode(int id, INode inode) {
-        iNodeMap.put(id, inode);
+    public InodeTable() {
+        this.inodeMap = new HashMap<>();
+
     }
 
-    public INode getInode(int id) {
-        return iNodeMap.get(id);
+    public void addINode(int id, INode inode) {
+        inodeMap.put(id, inode);
     }
 
 
-    public void remove(int id) {
-        iNodeMap.remove(id);
-
+    public void removeInode(int id) {
+        inodeMap.remove(id);
     }
 
 }

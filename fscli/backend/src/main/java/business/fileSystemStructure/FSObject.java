@@ -6,25 +6,14 @@ package business.fileSystemStructure;
 
 
 public abstract class FSObject {
-    private final String name;
-    private final INode inode;
+    private String name;
 
-    FSObject(String name, FSType type) {
+    public FSObject(String name) {
         this.name = name;
-        inode = new INode(type);
     }
 
     public String getName() {
-        return name;
-    }
-
-    public int getInodeId() {
-        return inode.getId();
-
-    }
-
-    public INode getInode() {
-        return this.inode;
+        return this.name;
     }
 
 }

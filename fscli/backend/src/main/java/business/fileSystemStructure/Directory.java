@@ -1,39 +1,34 @@
 package business.fileSystemStructure;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Directory extends FSObject {
-    private final Map<String, DirectoryEntry> entries;
-
+    List<DirectoryEntry> entries;
 
     public Directory(String name) {
-        super(name, FSType.DIRECTORY);
-        entries = new HashMap<>();
-        entries.put(".", new DirectoryEntry(".", getInodeId()));
+        super(name);
+
     }
 
-    public void addEntry(String name, int inodeId) {
-        entries.put(name, new DirectoryEntry(name, inodeId));
+    public void addNewEntry(String name, int id) {
+        entries.add(new DirectoryEntry(id, name));
     }
 
     public void removeEntry(String name) {
-        entries.remove(name);
+        entries.removeIf(c -> c.getName().equals(name));
     }
 
-    public DirectoryEntry getEntry(String name) {
-        return entries.get(name);
 
-    }
+    //metodo usato per poter cercare L'inode in inode table nel file system
+    public int getIdByName(String name) {
+        for (DirectoryEntry c : entries) {
 
-    public int getInodeIdByname(String name) {
-        DirectoryEntry tmp = entries.get(name);
-        return tmp.getId();
-    }
+            if (c.getName().equals(name))
+                return c.getInodeId();
 
-    public Map<String, DirectoryEntry> getEntries() {
-        return Collections.unmodifiableMap(entries);
+        }
+        //TODO ricordarsi che se id <0 errore
+        return -1;
     }
 
 }

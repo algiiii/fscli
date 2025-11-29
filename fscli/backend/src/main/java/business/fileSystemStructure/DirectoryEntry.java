@@ -3,19 +3,21 @@ package business.fileSystemStructure;
 
 
 public class DirectoryEntry {
+    private final int inodeId;
     private final String name;
-    private final int id;
 
-    public DirectoryEntry(String name, int id) {
+    public DirectoryEntry(int inodeId, String name) {
+        this.inodeId = inodeId;
         this.name = name;
-        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
-    public int getId() {
-        return id;
+    public int getInodeId() {
+        return inodeId;
     }
+
+
 }

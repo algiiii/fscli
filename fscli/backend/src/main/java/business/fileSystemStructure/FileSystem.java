@@ -9,22 +9,26 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class FileSystem {
-    InodeTable inodeTable = new InodeTable();
-
-    Map<Integer, FSObject> fileSystemTree = new HashMap<>();
-    private final Directory root;
-    private final int actualptr;
+    private final InodeTable inodeTable;
+    private final Map<Integer, FSObject> dataStore;
+    private int rootInodeNumber;
 
     public FileSystem() {
-        root = new Directory("..");
-        root.addEntry("..", root.getInodeId());
-        actualptr = root.getInodeId();
-        inodeTable.addInode(root.getInodeId(), root.getInode());
+        this.inodeTable = new InodeTable();
+        this.dataStore = new HashMap<>();
+        inizializeFileSystem();
     }
 
-    public void addDirectory(String name) {
-        
-    }
+    private void inizializeFileSystem() {
+        INode rootInode = new INode(FSType.DIRECTORY);
+        rootInodeNumber = rootInode.getId();
+        Directory root = new Directory("..");
+        root.addNewEntry(".", rootInode.getId());
+        root.addNewEntry("..", rootInode.getId());
+        inodeTable.addINode(rootInode.getId(), rootInode);
+        dataStore.put(rootInodeNumber, root);
 
+    }
+    
 
 }
