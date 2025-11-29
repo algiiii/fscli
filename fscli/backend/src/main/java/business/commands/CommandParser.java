@@ -21,7 +21,7 @@ public class CommandParser implements ICommandParser {
 
         String[] divided = entireCommand.split(" ");
 
-        //TODO smt clever with the tokens
+        //logic of separations delegated to 'application' --> TO BE VERIFIED
 
         return Arrays.asList(divided);
     }
