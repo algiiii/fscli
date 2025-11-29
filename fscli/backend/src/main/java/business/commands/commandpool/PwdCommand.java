@@ -1,8 +1,10 @@
 package business.commands.commandpool;
 
+import java.util.List;
+
 public class PwdCommand implements ICommand {
     @Override
-    public void execute() {
+    public void execute(List<String> args) {
 
     }
 }
