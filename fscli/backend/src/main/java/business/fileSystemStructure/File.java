@@ -1,22 +1,10 @@
 package business.fileSystemStructure;
 
 public class File extends FSObject {
-
-
     private String extension;
 
-
-    public File(String name, Directory parent, String extension) {
-        super(name, parent);
-        this.extension = extension;
-
-    }
-
-    String getExtension() {
-        return this.extension;
-    }
-
-    public void setExtension(String extension) {
+    public File(String name, String extension) {
+        super(name, FSType.FILE);
         this.extension = extension;
     }
 }

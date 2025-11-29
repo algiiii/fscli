@@ -1,29 +1,31 @@
-
 package business.fileSystemStructure;
+/*
+ *oggetto astratto che uso per mettere in relazione un Inode e il nome della directory/file.
+ *
+ */
 
 
 public abstract class FSObject {
-    private String name;
-    private Directory parent;
-    private INodeInterface inode;
+    private final String name;
+    private final INode inode;
 
-    public FSObject(final String name, final Directory parent) {
+    FSObject(String name, FSType type) {
         this.name = name;
-        this.parent = parent;
-        inode = new INode();
+        inode = new INode(type);
     }
 
     public String getName() {
-        return this.name;
+        return name;
     }
 
-    public void setName(String newName) {
-        this.name = newName;
+    public int getInodeId() {
+        return inode.getId();
+
     }
 
-    public Directory getParent() {
-        return this.parent;
+    public INode getInode() {
+        return this.inode;
     }
-
 
 }
+

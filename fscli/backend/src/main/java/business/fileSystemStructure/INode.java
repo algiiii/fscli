@@ -1,44 +1,38 @@
 package business.fileSystemStructure;
 
 
-import java.time.LocalDateTime;
-
-public class INode implements INodeInterface {
+public class INode {
     private static int generalId = 0;
-    private int id;
-    //   private long size;
-    private final LocalDateTime creationDate;
-    private LocalDateTime modificationDate;
-    //    private String owner;
-    //  private String group;
+    private final int id;
     private int linkCount;
-    //private PermissionInterface permissions;
+    private final FSType type;
 
-    public INode() {
-        id = generalId;
+    public INode(FSType type) {
+        this.id = generalId;
+        this.linkCount = 0;
+        this.type = type;
         generalId++;
-        creationDate = LocalDateTime.now();
     }
 
-
-    @Override
-    public void setModificationDate(LocalDateTime newDate) {
-        this.modificationDate = newDate;
+    public int getId() {
+        return id;
     }
 
-    @Override
-    public LocalDateTime getModificationDate() {
-        return this.modificationDate;
+    public int getLinkCount() {
+        return linkCount;
     }
 
-    @Override
-    public LocalDateTime getCreationDate() {
-        return this.creationDate;
+    public void increaseLinkCount() {
+        linkCount++;
+
     }
 
-    @Override
-    public void incrementLinkCount() {
-        this.linkCount++;
+    public void decreaseLinkCount() {
+        linkCount--;
+    }
+
+    public FSType getType() {
+        return type;
     }
 
 
