@@ -4,7 +4,7 @@ public class File extends FSObject {
     private String extension;
 
     public File(String name, String extension) {
-        super(name, FSType.FILE);
+        super(name);
         this.extension = extension;
     }
 }
