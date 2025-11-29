@@ -7,7 +7,7 @@ import java.util.List;
 public interface ICommand {
 
     //placing FS in common part between commands
-    FileSystem fs = FileSystem.getInstance();
+
 
     /**
      * Method in common with every file system command
