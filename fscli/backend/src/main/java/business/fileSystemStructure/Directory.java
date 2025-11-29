@@ -15,7 +15,7 @@ public class Directory extends FSObject {
     }
 
     public void removeEntry(String name) {
-        entries.removeIf(c -> c.getName().equals(name));
+        entries.removeIf(c -> c.name().equals(name));
     }
 
 
@@ -23,12 +23,20 @@ public class Directory extends FSObject {
     public int getIdByName(String name) {
         for (DirectoryEntry c : entries) {
 
-            if (c.getName().equals(name))
-                return c.getInodeId();
+            if (c.name().equals(name))
+                return c.inodeId();
 
         }
         //TODO ricordarsi che se id <0 errore
         return -1;
+    }
+
+    public DirectoryEntry getEntryByName(String name) {
+        for (DirectoryEntry d : entries)
+            if (d.name().equals(name))
+                return d;
+
+        return null;
     }
 
 }

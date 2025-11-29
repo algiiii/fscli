@@ -21,4 +21,8 @@ public class InodeTable {
         inodeMap.remove(id);
     }
 
+    public INode getInodeById(int id) {
+        return inodeMap.get(id);
+    }
+
 }
