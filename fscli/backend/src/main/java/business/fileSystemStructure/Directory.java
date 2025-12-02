@@ -7,7 +7,7 @@ public class Directory extends FSObject {
 
     public Directory(String name) {
         super(name);
-
+        entries = new ArrayList<>();
     }
 
     public void addNewEntry(String name, int id) {
