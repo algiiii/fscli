@@ -13,8 +13,10 @@ public class FileSystem {
     private final InodeTable inodeTable;
     private final Map<Integer, FSObject> dataStore;
     private int rootInodeId;
-    private int currentNodeId;
+    private int cwd;
 
+    //path Resolver
+    private PathResolver pathResolver;
 
     public FileSystem(final InodeTable inodeTable, final HashMap<Integer, FSObject> datastore) {
         this.inodeTable = inodeTable;
@@ -34,52 +36,25 @@ public class FileSystem {
         root.addNewEntry("..", rootInode.getId());
         inodeTable.addINode(rootInode.getId(), rootInode);
         dataStore.put(rootInodeId, root);
-        currentNodeId = rootInodeId;
+        cwd = rootInodeId;
+        this.pathResolver = new PathResolver(inodeTable, dataStore, rootInodeId);
     }
 
-
-    public INode resolvePath(String path) {
-        int cwdId;
-        if (path.equals("/"))
-            return inodeTable.getInodeById(rootInodeId);
-
-
-        String[] components = path.split("/");
-        if (path.startsWith("/")) {
-            cwdId = rootInodeId;
-        }
-
-        int currentInodeId = rootInodeId;
-        for (String c : components) {
-            if (c.isEmpty()) continue;
-            INode currentInode = inodeTable.getInodeById(currentInodeId);
-            if (currentInode.getType() != FSType.DIRECTORY)
-                //TODO throware exception
-                return null;
-            Directory currentDir = (Directory) dataStore.get(currentInodeId);
-            DirectoryEntry currentEntry = currentDir.getEntryByName(c);
-            if (currentEntry == null) {
-                //TODO throware exception
-                return null;
-            }
-            currentInodeId = currentEntry.inodeId();
-
-        }
-        return inodeTable.getInodeById(currentInodeId);
-    }
 
     public void createDirectory(String path) {
         // Da rivedere questa parte per la gestione dei path
         String parentPath = getParentPath(path);
         String dirName = getFileName(path);
 
-        INode parentDir = resolvePath(parentPath);
+        INode parentDir = pathResolver.resolvePath(path, cwd);
 
         while (parentDir == null) {
 
-            createDirectory(parentPath);
-            parentDir = resolvePath(parentPath);
-            parentPath = getParentPath(parentPath);
+//            createDirectory(parentPath);
+//            parentDir = pathResolver.resolvePath(path, cwd);
+//            parentPath = getParentPath(parentPath);
+            System.out.println("parent non esiste ");
+            return;
         }
 
         if (parentDir.getType() != FSType.DIRECTORY) {
@@ -106,12 +81,12 @@ public class FileSystem {
     public void createFile(String path) {
         String parentPath = getParentPath(path);
         String fileName = getFileName(path);
-        INode parentDir = resolvePath(parentPath);
+        INode parentDir = pathResolver.resolvePath(parentPath, cwd);
 
         while (parentDir == null) {
 
             createDirectory(parentPath);
-            parentDir = resolvePath(parentPath);
+            parentDir = pathResolver.resolvePath(parentPath, cwd);
             parentPath = getParentPath(parentPath);
         }
 
@@ -134,7 +109,7 @@ public class FileSystem {
 
     public void createHardLink(String sourcePath, String linkPath) {
 
-        INode sourceInode = resolvePath(sourcePath);
+        INode sourceInode = pathResolver.resolvePath(sourcePath, cwd);
         if (sourceInode.getType() == FSType.DIRECTORY) {
 
             //TODO THROWare exception, non si può creare hardLink con directory
@@ -143,7 +118,7 @@ public class FileSystem {
         String parentPath = getParentPath(linkPath);
         String linkName = getFileName(linkPath);
 
-        INode parentDir = resolvePath(parentPath);
+        INode parentDir = pathResolver.resolvePath(parentPath, cwd);
         if (parentDir == null) {
             //TODO THroware che non trova nulla perchè vuoto
             return;
@@ -159,7 +134,7 @@ public class FileSystem {
     public void createSoftLink(String targetPath, String linkPath) {
         String parentPath = getParentPath(linkPath);
         String linkName = getFileName(linkPath);
-        INode parentInode = resolvePath(parentPath);
+        INode parentInode = pathResolver.resolvePath(parentPath, cwd);
         if (parentInode == null) {
             //TODO devo throware exceptions
             return;
@@ -184,5 +159,25 @@ public class FileSystem {
     private String getFileName(String path) {
         int tmp = path.lastIndexOf('/');
         return path.substring(tmp + 1);
+    }
+
+
+    public void cd(String path) {
+        INode targetInode = pathResolver.resolvePath(path, cwd);
+
+        if (targetInode == null) {
+            throw new RuntimeException("cd: percorso non valido: " + path);
+        }
+
+        if (targetInode.getType() != FSType.DIRECTORY) {
+            throw new RuntimeException("cd: non è una directory: " + path);
+        }
+
+
+        cwd = targetInode.getId();
+    }
+
+    public INode resolvePath(String path) {
+        return pathResolver.resolvePath(path, cwd);
     }
 }
