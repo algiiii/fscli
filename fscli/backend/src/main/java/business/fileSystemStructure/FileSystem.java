@@ -46,20 +46,24 @@ public class FileSystem {
         String parentPath = getParentPath(path);
         String dirName = getFileName(path);
 
-        INode parentDir = pathResolver.resolvePath(path, cwd);
 
-        while (parentDir == null) {
+        // 1. Cerco il parent
+        INode parentDirInode = pathResolver.resolvePath(parentPath, cwd);
 
-//            createDirectory(parentPath);
-//            parentDir = pathResolver.resolvePath(path, cwd);
-//            parentPath = getParentPath(parentPath);
-            System.out.println("parent non esiste ");
-            return;
+        // 2. Se il parent non esiste, lo creo ricorsivamente
+        if (parentDirInode == null) {
+            createDirectory(parentPath);
+            // Ora che la chiamata ricorsiva è finita, il parent deve esistere
+            parentDirInode = pathResolver.resolvePath(parentPath, cwd);
         }
 
-        if (parentDir.getType() != FSType.DIRECTORY) {
-            return;
-            //TODO Throware una exception
+
+        if (parentDirInode == null) {
+            throw new RuntimeException("Errore critico: impossibile creare il parent path " + parentPath);
+        }
+
+        if (parentDirInode.getType() != FSType.DIRECTORY) {
+            throw new RuntimeException("Errore: il parent non è una directory");
         }
         //L'inode della nuova directory
         INode dirInode = new INode(FSType.DIRECTORY);
@@ -68,12 +72,12 @@ public class FileSystem {
         //Creo la directory
         Directory currentDir = new Directory(dirName);
         currentDir.addNewEntry(".", dirInode.getId());
-        currentDir.addNewEntry("..", parentDir.getId());
+        currentDir.addNewEntry("..", parentDirInode.getId());
         dataStore.put(dirInode.getId(), currentDir);
 
 
         //Aggiungo alla directory parent
-        Directory parentDirectory = (Directory) dataStore.get(parentDir.getId());
+        Directory parentDirectory = (Directory) dataStore.get(parentDirInode.getId());
         parentDirectory.addNewEntry(dirName, dirInode.getId());
 
     }
@@ -152,8 +156,26 @@ public class FileSystem {
     }
 
     private String getParentPath(String path) {
-        int tmp = path.lastIndexOf('/');
-        return tmp == 0 ? "/" : path.substring(0, tmp);
+        if (path == null || path.isEmpty()) {
+            return ".";
+        }
+
+        // Normalizzo eventuali slash finali
+        path = path.replaceAll("/$", "");
+
+        // Se il path non contiene '/' → parent = cwd (.)
+        int lastSlash = path.lastIndexOf('/');
+        if (lastSlash == -1) {
+            return "."; // la directory corrente
+        }
+
+        // Se il path è della forma "/nome" → parent = root "/"
+        if (lastSlash == 0) {
+            return "/";
+        }
+
+        // Altrimenti prendo la parte prima dell’ultimo slash
+        return path.substring(0, lastSlash);
     }
 
     private String getFileName(String path) {
@@ -163,10 +185,14 @@ public class FileSystem {
 
 
     public void cd(String path) {
+
         INode targetInode = pathResolver.resolvePath(path, cwd);
+        String parentPath = getParentPath(path);
 
         if (targetInode == null) {
-            throw new RuntimeException("cd: percorso non valido: " + path);
+            createDirectory(parentPath);
+            // Ora che la chiamata ricorsiva è finita, il parent deve esistere
+            targetInode = pathResolver.resolvePath(parentPath, cwd);
         }
 
         if (targetInode.getType() != FSType.DIRECTORY) {

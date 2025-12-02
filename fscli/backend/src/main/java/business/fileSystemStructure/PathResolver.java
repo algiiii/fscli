@@ -16,11 +16,11 @@ public class PathResolver {
     }
 
     public INode resolvePath(String path, int startingInodeId) {
-        if (!path.startsWith("/")) {
-            return resolveRelativePath(path, startingInodeId);
+        if (path.startsWith("/")) {
+            return resolveAbsolutePath(path);
         }
 
-        return resolveAbsolutePath(path);
+        return resolveRelativePath(path, startingInodeId);
     }
 
     private INode resolveRelativePath(String path, int startingInodeId) {
@@ -36,7 +36,8 @@ public class PathResolver {
             currentInodeId = resolvePathComponent(currentInodeId, component);
 
             if (currentInodeId == -1) {
-                throw new RuntimeException("Percorso relativo non valido: componente '" + component + "'");
+                return null;
+
             }
         }
 
@@ -67,26 +68,40 @@ public class PathResolver {
         return inodeTable.getInodeById(currentINodeId);
     }
 
-
     private int resolvePathComponent(int currentInodeId, String component) {
         INode currentInode = inodeTable.getInodeById(currentInodeId);
         if (currentInode.getType() != FSType.DIRECTORY) {
-            //TODO deve dare eccezione
-            return -1;
+            throw new RuntimeException("Non è una directory");
         }
+
         Directory directory = (Directory) dataStore.get(currentInodeId);
-        DirectoryEntry entry = null;
-        if (component.equals("."))
+        if (directory == null) {
+            throw new RuntimeException("Directory inesistente");
+        }
+
+        // "." resta nella directory corrente
+        if (component.equals(".")) {
             return currentInodeId;
-        else if (component.equals("..")) {
-            entry = directory.getEntryByName(component);
-        } else
-            entry = directory.getEntryByName(component);
-        if (entry == null)
-            return -1;
+        }
+
+        // ".." → vai alla parent directory
+        if (component.equals("..")) {
+            DirectoryEntry parentEntry = directory.getEntryByName("..");
+            if (parentEntry == null) {
+                return -1; // root o errore
+            }
+            //returno l'id del parent
+            return parentEntry.inodeId();
+        }
+
+        // Nome normale
+        DirectoryEntry entry = directory.getEntryByName(component);
+        if (entry == null) {
+            return -1; // componente non trovato
+        }
+
         return entry.inodeId();
     }
-
 
     private String normalizePath(String path) {
         if (path == null || path.isEmpty())
