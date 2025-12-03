@@ -17,8 +17,6 @@ public class CommandLineInterpreterApplicationInterface {
 
     private final ICommandParser parser = CommandParser.getInstance();
 
-    private final CommandRepository repo = CommandRepository.getInstance();
-
     public static CommandLineInterpreterApplicationInterface getInstance() {
         if (myself == null)
             myself = new CommandLineInterpreterApplicationInterface();
@@ -36,8 +34,7 @@ public class CommandLineInterpreterApplicationInterface {
 
         //getting actual command from repo
         try {
-            ICommand c = repo.getCommand(command);
-            c.execute(args);
+            interpreter.execute(command, args);
         } catch (CommandNotFoundException e) {
             //TODO refactor usando l'observer così che "comando non trovato" venga stampato nel feedback/output
             System.out.println("Comando non trovato");

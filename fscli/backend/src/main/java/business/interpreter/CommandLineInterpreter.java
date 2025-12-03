@@ -4,6 +4,8 @@ import business.commands.CommandRepository;
 import business.commands.commandpool.ICommand;
 import exceptions.CommandNotFoundException;
 
+import java.util.List;
+
 public class CommandLineInterpreter {
     public static CommandLineInterpreter myself;
 
@@ -20,14 +22,10 @@ public class CommandLineInterpreter {
         this.repo = CommandRepository.getInstance();
     }
 
-    public void execute(String key) {
+    public void execute(String key, List<String> args) throws CommandNotFoundException {
 
         ICommand c = null;
-        try {
-            c = repo.getCommand(key);
-            c.execute();
-        } catch (CommandNotFoundException e) {
-            //something clever to do with this exception
-        }
+        c = repo.getCommand(key);
+        c.execute(args);
     }
 }
