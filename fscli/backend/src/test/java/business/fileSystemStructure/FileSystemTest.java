@@ -3,16 +3,21 @@ package business.fileSystemStructure;
 import static org.junit.jupiter.api.Assertions.*;
 
 
+import com.google.inject.Guice;
+import com.google.inject.Injector;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class FileSystemTest {
 
-    private static FileSystem fileSystem;
+    private FileSystem fileSystem;
+    private Injector injector;
 
-    @BeforeAll
-    static void setUp() {
-        fileSystem = new FileSystem();
+    @BeforeEach
+    void setUp() {
+        injector = Guice.createInjector(new FSModule());
+        fileSystem = injector.getInstance(FileSystem.class);
 
     }
 
@@ -22,7 +27,7 @@ public class FileSystemTest {
         fileSystem.createDirectory("/home");
         INode homeInode = fileSystem.resolvePath("/home");
         assertEquals(FSType.DIRECTORY, homeInode.getType());
-
+        fileSystem.createDirectory("/home/lorenzo");
         fileSystem.createDirectory("/home/lorenzo/test");
         INode testInode = fileSystem.resolvePath("/home/lorenzo/test");
         assertEquals(FSType.DIRECTORY, testInode.getType());
@@ -31,28 +36,25 @@ public class FileSystemTest {
         INode bhoInode = fileSystem.resolvePath("/home/lorenzo/bho");
         assertEquals(FSType.DIRECTORY, bhoInode.getType());
 
-        fileSystem.createDirectory("/home/figatti/test/prova/bho");
-        INode lastInode = fileSystem.resolvePath("/home/figatti/test/prova/bho");
-        assertEquals(FSType.DIRECTORY, lastInode.getType());
     }
 
     @Test
     void createFileAbsolutePathTest() {
         // Creazione file assoluti
+        fileSystem.createDirectory("/home");
         fileSystem.createFile("/home/text.txt");
         INode firstInode = fileSystem.resolvePath("/home/text.txt");
         assertEquals(FSType.FILE, firstInode.getType());
 
-        fileSystem.createFile("/home/lorenzo/test/prova/bho/test.txt");
-        INode secondInode = fileSystem.resolvePath("/home/lorenzo/test/prova/bho/test.txt");
-        assertEquals(FSType.FILE, secondInode.getType());
+
     }
 
     @Test
     void createDirectoryRelativePathTest() {
+        fileSystem.createDirectory("home"); //mkdir home
         // Imposto la cwd su /home
         fileSystem.cd("/home");
-
+        fileSystem.createDirectory("lorenzo");
         // Creazione directory relative
         fileSystem.createDirectory("lorenzo/relTest");
         INode relTestInode = fileSystem.resolvePath("lorenzo/relTest");
@@ -62,11 +64,20 @@ public class FileSystemTest {
         fileSystem.createDirectory("./lorenzo/../lorenzo/relTest2");
         INode relTest2Inode = fileSystem.resolvePath("lorenzo/relTest2");
         assertEquals(FSType.DIRECTORY, relTest2Inode.getType());
+        fileSystem.cd("/home/lorenzo");
+        fileSystem.createDirectory("bho");
+        INode testInode = fileSystem.resolvePath("/home/lorenzo/bho");
+        assertEquals(FSType.DIRECTORY, testInode.getType());
+
+
     }
 
     @Test
     void createFileRelativePathTest() {
         // Imposto la cwd su /home/lorenzo
+        fileSystem.createDirectory("/home");
+        fileSystem.cd("/home");
+        fileSystem.createDirectory("./lorenzo");
         fileSystem.cd("/home/lorenzo");
 
         // Creazione file relativo
@@ -74,7 +85,7 @@ public class FileSystemTest {
         INode fileInode = fileSystem.resolvePath("testfile.txt");
         assertEquals(FSType.FILE, fileInode.getType());
 
-        // Creazione file con percorso relativo che risale alla directory padre
+        fileSystem.createDirectory("/home/bho");
         fileSystem.createFile("../bho/testfile2.txt");
         INode file2Inode = fileSystem.resolvePath("../bho/testfile2.txt");
         assertEquals(FSType.FILE, file2Inode.getType());
@@ -83,6 +94,8 @@ public class FileSystemTest {
     @Test
     void mixedAbsoluteRelativeTest() {
         // Creazione directory assoluta
+        fileSystem.createDirectory("/var");
+
         fileSystem.createDirectory("/var/logs");
         INode logsInode = fileSystem.resolvePath("/var/logs");
         assertEquals(FSType.DIRECTORY, logsInode.getType());

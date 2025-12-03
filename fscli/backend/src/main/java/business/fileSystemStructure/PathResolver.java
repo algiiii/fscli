@@ -1,18 +1,27 @@
 package business.fileSystemStructure;
 
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+
 import java.util.Map;
 import java.util.StringTokenizer;
 
+@Singleton
 public class PathResolver {
     private final InodeTable inodeTable;
     private final Map<Integer, FSObject> dataStore;
-    private final int rootInodeId;
+    private int rootInodeId;
 
-    public PathResolver(final InodeTable inodeTable, final Map<Integer, FSObject> dataStore, final int rootInodeId) {
+    @Inject
+    public PathResolver(final InodeTable inodeTable, final Map<Integer, FSObject> dataStore) {
         this.inodeTable = inodeTable;
         this.dataStore = dataStore;
-        this.rootInodeId = rootInodeId;
 
+
+    }
+
+    public void setRootInodeId(int rootInodeId) {
+        this.rootInodeId = rootInodeId;
     }
 
     public INode resolvePath(String path, int startingInodeId) {
@@ -76,7 +85,7 @@ public class PathResolver {
 
         Directory directory = (Directory) dataStore.get(currentInodeId);
         if (directory == null) {
-            throw new RuntimeException("Directory inesistente");
+            throw new RuntimeException("Directory inesistente,PathResolver");
         }
 
         // "." resta nella directory corrente
@@ -103,6 +112,7 @@ public class PathResolver {
         return entry.inodeId();
     }
 
+
     private String normalizePath(String path) {
         if (path == null || path.isEmpty())
             return "";
@@ -112,6 +122,18 @@ public class PathResolver {
         if (normalized.length() > 1 && normalized.endsWith("/"))
             normalized = normalized.substring(0, normalized.length() - 1);
         return normalized;
+    }
+
+
+    public INode resolveOrThrow(String path, int cwd) {
+        INode inode = resolvePath(path, cwd);
+        if (inode == null) {
+            throw new RuntimeException("Percorso non trovato : " + path);
+        }
+        if (inode.getType() != FSType.DIRECTORY) {
+            throw new RuntimeException("Cerchi di creare in non in una directory " + path);
+        }
+        return inode;
     }
 
 
