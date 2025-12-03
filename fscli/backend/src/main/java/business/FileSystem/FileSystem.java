@@ -1,74 +1,82 @@
-package business.fileSystemStructure;
+package business.FileSystem;
 /*
  * potrebbe essere fatto tutto senza utilizzare le classi directory e file,
  * basterebbe che quando chiamo la funzione add Directory, o add File il tipo dell'inode
  * diventi del tipo che voglio creare.
  * */
 
+import business.FileSystem.model.*;
+import dataaccess.fileSystem.DataStore;
+import dataaccess.fileSystem.DataStoreInterface;
+import dataaccess.fileSystem.InodeRepository;
+import dataaccess.fileSystem.InodeRepositoryInterface;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import java.nio.file.Path;
-import java.util.HashMap;
+import javax.xml.crypto.Data;
 import java.util.Map;
 
 @Singleton
-public class FileSystem {
-    private final InodeTable inodeTable;
-    private final Map<Integer, FSObject> dataStore;
+public class FileSystem implements FileSystemService {
+
+    private final InodeRepositoryInterface inodeRepo;
+    private final DataStoreInterface dataStore;
+    private final PathResolverService pathResolver;
     private int rootInodeId;
     private int cwd;
 
     //path Resolver
-    private PathResolver pathResolver;
+
 
     @Inject
-    public FileSystem(InodeTable inodeTable,
-                      Map<Integer, FSObject> datastore,
-                      PathResolver pathResolver) {
-        this.inodeTable = inodeTable;
-        this.dataStore = datastore;
+    public FileSystem(InodeRepositoryInterface inodeRepo,
+                      DataStoreInterface dataStore,
+                      PathResolverService pathResolver) {
+        this.inodeRepo = inodeRepo;
+        this.dataStore = dataStore;
         this.pathResolver = pathResolver;
         initializeFileSystem();
     }
 
 
     private void initializeFileSystem() {
-        INode rootInode = new INode(FSType.DIRECTORY);
+        Inode rootInode = new Inode(FSType.DIRECTORY);
         rootInodeId = rootInode.getId();
         Directory root = new Directory("/");
         root.addNewEntry(".", rootInode.getId());
         root.addNewEntry("..", rootInode.getId());
-        inodeTable.addINode(rootInode.getId(), rootInode);
-        dataStore.put(rootInodeId, root);
+        inodeRepo.add(rootInode);
+        dataStore.add(rootInodeId, root);
         cwd = rootInodeId;
         pathResolver.setRootInodeId(rootInodeId);
     }
 
+    @Override
     public void createDirectory(String path) {
         // Da rivedere questa parte per la gestione dei path
         String parentPath = getParentPath(path);
         String dirName = getFileName(path);
         // 1. Cerco il parent
-        INode parentDirInode = pathResolver.resolveOrThrow(parentPath, cwd);
+        Inode parentDirInode = pathResolver.resolveOrThrow(parentPath, cwd);
         //L'inode della nuova directory
-        INode dirInode = new INode(FSType.DIRECTORY);
-        inodeTable.addINode(dirInode.getId(), dirInode);
+        Inode dirInode = new Inode(FSType.DIRECTORY);
+        inodeRepo.add(dirInode);
         //Creo la directory
         Directory currentDir = new Directory(dirName);
         currentDir.addNewEntry(".", dirInode.getId());
         currentDir.addNewEntry("..", parentDirInode.getId());
-        dataStore.put(dirInode.getId(), currentDir);
+        dataStore.add(dirInode.getId(), currentDir);
         //Aggiungo alla directory parent
         Directory parentDirectory = (Directory) dataStore.get(parentDirInode.getId());
         parentDirectory.addNewEntry(dirName, dirInode.getId());
 
     }
 
+    @Override
     public void createFile(String path) {
         String parentPath = getParentPath(path);
         String fileName = getFileName(path);
-        INode parentDir = pathResolver.resolveOrThrow(parentPath, cwd);
+        Inode parentDir = pathResolver.resolveOrThrow(parentPath, cwd);
 
         if (parentDir.getType() != FSType.DIRECTORY) {
             //TODO deve throware un exception
@@ -77,9 +85,9 @@ public class FileSystem {
         }
         String[] split = fileName.split("\\.");
         File currentFile = new File(split[0], split[1]);
-        INode fileInode = new INode(FSType.FILE);
-        inodeTable.addINode(fileInode.getId(), fileInode);
-        dataStore.put(fileInode.getId(), currentFile);
+        Inode fileInode = new Inode(FSType.FILE);
+        inodeRepo.add(fileInode);
+        dataStore.add(fileInode.getId(), currentFile);
 
         Directory parentNode = (Directory) dataStore.get(parentDir.getId());
         parentNode.addNewEntry(fileName, fileInode.getId());
@@ -111,9 +119,9 @@ public class FileSystem {
         return path.substring(tmp + 1);
     }
 
-
+    @Override
     public void cd(String path) {
-        INode targetInode = pathResolver.resolveOrThrow(path, cwd);
+        Inode targetInode = pathResolver.resolveOrThrow(path, cwd);
         if (targetInode.getType() != FSType.DIRECTORY) {
             throw new RuntimeException("cd: non è una directory: " + path);
         }
@@ -121,7 +129,7 @@ public class FileSystem {
     }
 
 
-    public INode resolvePath(String path) {
+    public Inode resolvePath(String path) {
         return pathResolver.resolvePath(path, cwd);
     }
 

@@ -1,11 +1,12 @@
-package business.fileSystemStructure;
+package business.FileSystem;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 
+import business.FileSystem.model.FSType;
+import business.FileSystem.model.Inode;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,15 +26,15 @@ public class FileSystemTest {
     void createDirectoryAbsolutePathTest() {
         // Creazione directory assolute
         fileSystem.createDirectory("/home");
-        INode homeInode = fileSystem.resolvePath("/home");
+        Inode homeInode = fileSystem.resolvePath("/home");
         assertEquals(FSType.DIRECTORY, homeInode.getType());
         fileSystem.createDirectory("/home/lorenzo");
         fileSystem.createDirectory("/home/lorenzo/test");
-        INode testInode = fileSystem.resolvePath("/home/lorenzo/test");
+        Inode testInode = fileSystem.resolvePath("/home/lorenzo/test");
         assertEquals(FSType.DIRECTORY, testInode.getType());
 
         fileSystem.createDirectory("/home/lorenzo/bho");
-        INode bhoInode = fileSystem.resolvePath("/home/lorenzo/bho");
+        Inode bhoInode = fileSystem.resolvePath("/home/lorenzo/bho");
         assertEquals(FSType.DIRECTORY, bhoInode.getType());
 
     }
@@ -43,7 +44,7 @@ public class FileSystemTest {
         // Creazione file assoluti
         fileSystem.createDirectory("/home");
         fileSystem.createFile("/home/text.txt");
-        INode firstInode = fileSystem.resolvePath("/home/text.txt");
+        Inode firstInode = fileSystem.resolvePath("/home/text.txt");
         assertEquals(FSType.FILE, firstInode.getType());
 
 
@@ -57,16 +58,16 @@ public class FileSystemTest {
         fileSystem.createDirectory("lorenzo");
         // Creazione directory relative
         fileSystem.createDirectory("lorenzo/relTest");
-        INode relTestInode = fileSystem.resolvePath("lorenzo/relTest");
+        Inode relTestInode = fileSystem.resolvePath("lorenzo/relTest");
         assertEquals(FSType.DIRECTORY, relTestInode.getType());
 
         // Creazione directory con percorso misto "." e ".."
         fileSystem.createDirectory("./lorenzo/../lorenzo/relTest2");
-        INode relTest2Inode = fileSystem.resolvePath("lorenzo/relTest2");
+        Inode relTest2Inode = fileSystem.resolvePath("lorenzo/relTest2");
         assertEquals(FSType.DIRECTORY, relTest2Inode.getType());
         fileSystem.cd("/home/lorenzo");
         fileSystem.createDirectory("bho");
-        INode testInode = fileSystem.resolvePath("/home/lorenzo/bho");
+        Inode testInode = fileSystem.resolvePath("/home/lorenzo/bho");
         assertEquals(FSType.DIRECTORY, testInode.getType());
 
 
@@ -82,12 +83,12 @@ public class FileSystemTest {
 
         // Creazione file relativo
         fileSystem.createFile("testfile.txt");
-        INode fileInode = fileSystem.resolvePath("testfile.txt");
+        Inode fileInode = fileSystem.resolvePath("testfile.txt");
         assertEquals(FSType.FILE, fileInode.getType());
 
         fileSystem.createDirectory("/home/bho");
         fileSystem.createFile("../bho/testfile2.txt");
-        INode file2Inode = fileSystem.resolvePath("../bho/testfile2.txt");
+        Inode file2Inode = fileSystem.resolvePath("../bho/testfile2.txt");
         assertEquals(FSType.FILE, file2Inode.getType());
     }
 
@@ -97,18 +98,18 @@ public class FileSystemTest {
         fileSystem.createDirectory("/var");
 
         fileSystem.createDirectory("/var/logs");
-        INode logsInode = fileSystem.resolvePath("/var/logs");
+        Inode logsInode = fileSystem.resolvePath("/var/logs");
         assertEquals(FSType.DIRECTORY, logsInode.getType());
 
         // Cambio cwd e creo directory relativa
         fileSystem.cd("/var");
         fileSystem.createDirectory("tmp");
-        INode tmpInode = fileSystem.resolvePath("tmp");
+        Inode tmpInode = fileSystem.resolvePath("tmp");
         assertEquals(FSType.DIRECTORY, tmpInode.getType());
 
         // Creo file relativo alla cwd corrente
         fileSystem.createFile("tmp/log1.txt");
-        INode log1Inode = fileSystem.resolvePath("tmp/log1.txt");
+        Inode log1Inode = fileSystem.resolvePath("tmp/log1.txt");
         assertEquals(FSType.FILE, log1Inode.getType());
     }
 }

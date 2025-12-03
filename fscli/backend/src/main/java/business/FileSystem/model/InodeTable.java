@@ -1,18 +1,18 @@
-package business.fileSystemStructure;
+package business.FileSystem.model;
 
 import java.util.HashMap;
 import java.util.Map;
 
 //ha il ruolo di contenere tutti gli inode del FS, questo per poi poterli risolvere ed utilizzare
 public class InodeTable {
-    private final Map<Integer, INode> inodeMap;
+    private final Map<Integer, Inode> inodeMap;
 
     public InodeTable() {
         this.inodeMap = new HashMap<>();
 
     }
 
-    public void addINode(int id, INode inode) {
+    public void addINode(int id, Inode inode) {
         inodeMap.put(id, inode);
     }
 
@@ -21,7 +21,7 @@ public class InodeTable {
         inodeMap.remove(id);
     }
 
-    public INode getInodeById(int id) {
+    public Inode getInodeById(int id) {
         return inodeMap.get(id);
     }
 

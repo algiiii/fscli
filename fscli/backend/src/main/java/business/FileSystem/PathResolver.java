@@ -1,5 +1,9 @@
-package business.fileSystemStructure;
+package business.FileSystem;
 
+import business.FileSystem.model.*;
+import dataaccess.fileSystem.DataStore;
+import dataaccess.fileSystem.DataStoreInterface;
+import dataaccess.fileSystem.InodeRepositoryInterface;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -7,24 +11,26 @@ import java.util.Map;
 import java.util.StringTokenizer;
 
 @Singleton
-public class PathResolver {
-    private final InodeTable inodeTable;
-    private final Map<Integer, FSObject> dataStore;
+public class PathResolver implements PathResolverService {
+    private final InodeRepositoryInterface inodeTable;
+    private final DataStoreInterface dataStore;
     private int rootInodeId;
 
     @Inject
-    public PathResolver(final InodeTable inodeTable, final Map<Integer, FSObject> dataStore) {
+    public PathResolver(final InodeRepositoryInterface inodeTable, final DataStoreInterface dataStore) {
         this.inodeTable = inodeTable;
         this.dataStore = dataStore;
 
 
     }
 
+    @Override
     public void setRootInodeId(int rootInodeId) {
         this.rootInodeId = rootInodeId;
     }
 
-    public INode resolvePath(String path, int startingInodeId) {
+    @Override
+    public Inode resolvePath(String path, int startingInodeId) {
         if (path.startsWith("/")) {
             return resolveAbsolutePath(path);
         }
@@ -32,7 +38,7 @@ public class PathResolver {
         return resolveRelativePath(path, startingInodeId);
     }
 
-    private INode resolveRelativePath(String path, int startingInodeId) {
+    private Inode resolveRelativePath(String path, int startingInodeId) {
 
         String normalized = normalizePath(path);
         StringTokenizer tokenizer = new StringTokenizer(normalized, "/");
@@ -50,13 +56,13 @@ public class PathResolver {
             }
         }
 
-        return inodeTable.getInodeById(currentInodeId);
+        return inodeTable.get(currentInodeId);
     }
 
 
-    private INode resolveAbsolutePath(String path) {
+    private Inode resolveAbsolutePath(String path) {
         if (path.equals("/"))
-            return inodeTable.getInodeById(rootInodeId);
+            return inodeTable.get(rootInodeId);
 
         String normalizedPath = normalizePath(path);
         StringTokenizer tokenizer = new StringTokenizer(normalizedPath, "/");
@@ -74,11 +80,11 @@ public class PathResolver {
             }
         }
 
-        return inodeTable.getInodeById(currentINodeId);
+        return inodeTable.get(currentINodeId);
     }
 
     private int resolvePathComponent(int currentInodeId, String component) {
-        INode currentInode = inodeTable.getInodeById(currentInodeId);
+        Inode currentInode = inodeTable.get(currentInodeId);
         if (currentInode.getType() != FSType.DIRECTORY) {
             throw new RuntimeException("Non è una directory");
         }
@@ -124,9 +130,9 @@ public class PathResolver {
         return normalized;
     }
 
-
-    public INode resolveOrThrow(String path, int cwd) {
-        INode inode = resolvePath(path, cwd);
+    @Override
+    public Inode resolveOrThrow(String path, int cwd) {
+        Inode inode = resolvePath(path, cwd);
         if (inode == null) {
             throw new RuntimeException("Percorso non trovato : " + path);
         }

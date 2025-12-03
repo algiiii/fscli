@@ -1,4 +1,4 @@
-package business.fileSystemStructure;
+package business.FileSystem.model;
 /*
  *oggetto astratto che uso per mettere in relazione un Inode e il nome della directory/file.
  *

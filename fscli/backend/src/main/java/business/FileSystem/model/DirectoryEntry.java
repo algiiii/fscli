@@ -1,5 +1,5 @@
 
-package business.fileSystemStructure;
+package business.FileSystem.model;
 
 
 public record DirectoryEntry(int inodeId, String name) {

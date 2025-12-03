@@ -1,13 +1,13 @@
-package business.fileSystemStructure;
+package business.FileSystem.model;
 
 
-public class INode {
+public class Inode {
     private static int generalId = 0;
     private final int id;
     private final FSType type;
     private int linkCount;
 
-    public INode(FSType type) {
+    public Inode(FSType type) {
         this.id = generalId;
         this.type = type;
         linkCount = 0;

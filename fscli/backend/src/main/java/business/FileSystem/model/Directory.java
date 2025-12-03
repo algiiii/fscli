@@ -1,4 +1,4 @@
-package business.fileSystemStructure;
+package business.FileSystem.model;
 
 import java.util.*;
 
@@ -18,18 +18,6 @@ public class Directory extends FSObject {
         entries.removeIf(c -> c.name().equals(name));
     }
 
-
-    //metodo usato per poter cercare L'inode in inode table nel file system
-    public int getIdByName(String name) {
-        for (DirectoryEntry c : entries) {
-
-            if (c.name().equals(name))
-                return c.inodeId();
-
-        }
-        //TODO ricordarsi che se id <0 errore
-        return -1;
-    }
 
     public DirectoryEntry getEntryByName(String name) {
         for (DirectoryEntry d : entries)

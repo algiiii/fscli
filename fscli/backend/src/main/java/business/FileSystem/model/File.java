@@ -1,4 +1,4 @@
-package business.fileSystemStructure;
+package business.FileSystem.model;
 
 public class File extends FSObject {
     private String extension;
