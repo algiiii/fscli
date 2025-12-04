@@ -19,7 +19,7 @@ public class MkdirCommand extends ICommand {
         //for now, we have to build our string with path + name
 
         for (String newDir : args) {
-            fs.createDirectory(newDir);
+
         }
     }
 }

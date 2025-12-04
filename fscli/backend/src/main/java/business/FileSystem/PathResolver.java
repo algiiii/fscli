@@ -28,6 +28,41 @@ public class PathResolver implements PathResolverService {
     }
 
     @Override
+    public String getParentPath(String path) {
+        if (path == null || path.isEmpty()) {
+            return ".";
+        }
+        // Normalizzo eventuali slash finali
+        path = path.replaceAll("/$", "");
+        // Se il path non contiene '/' → parent = cwd (.)
+        int lastSlash = path.lastIndexOf('/');
+        if (lastSlash == -1) {
+            return "."; // la directory corrente
+        }
+        // Se il path è della forma "/nome" → parent = root "/"
+        if (lastSlash == 0) {
+            return "/";
+        }
+        // Altrimenti prendo la parte prima dell’ultimo slash
+        return path.substring(0, lastSlash);
+    }
+
+    @Override
+    public String getFileName(String path) {
+
+        int tmp = path.lastIndexOf('/');
+        return path.substring(tmp + 1);
+
+    }
+
+    @Override
+    public String[] splitFileName(String fileName) {
+        String[] split;
+        split = fileName.split("\\.");
+        return split;
+    }
+
+    @Override
     public Inode resolvePath(String path, int startingInodeId) {
         if (path.startsWith("/")) {
             return resolveAbsolutePath(path);

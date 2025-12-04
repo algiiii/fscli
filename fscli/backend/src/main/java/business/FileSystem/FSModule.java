@@ -1,5 +1,10 @@
 package business.FileSystem;
 
+import business.FileSystem.commands.*;
+import business.FileSystem.core.CommandRegistry;
+import business.FileSystem.core.CommandRegistryInterface;
+import business.FileSystem.core.FileSystemContext;
+import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.model.FSObject;
 import business.FileSystem.model.InodeTable;
 import business.commands.CommandParser;
@@ -11,6 +16,7 @@ import business.interpreter.CommandLineInterpreter;
 import business.interpreter.ICommandLineInterpreter;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
+import com.google.inject.Singleton;
 import com.google.inject.TypeLiteral;
 import dataaccess.fileSystem.DataStore;
 import dataaccess.fileSystem.DataStoreInterface;
@@ -24,37 +30,25 @@ public class FSModule extends AbstractModule {
     @Override
     protected void configure() {
 
-        bind(InodeRepositoryInterface.class)
-                .to(InodeRepository.class)
-                .in(Scopes.SINGLETON);
+        //DATA ACCESS and SERVICES
+        bind(InodeRepositoryInterface.class).to(InodeRepository.class).in(Singleton.class);
+        bind(DataStoreInterface.class).to(DataStore.class).in(Singleton.class);
+        bind(PathResolverService.class).to(PathResolver.class).in(Singleton.class);
 
-        bind(DataStoreInterface.class)
-                .to(DataStore.class)
-                .in(Scopes.SINGLETON);
+        //CORE
+        bind(FileSystemContextInterface.class).to(FileSystemContext.class).in(Singleton.class);
+        bind(CommandRegistryInterface.class).to(CommandRegistry.class).in(Singleton.class);
 
-        bind(PathResolverService.class)
-                .to(PathResolver.class)
-                .in(Scopes.SINGLETON);
+        //COMANDI
+        bind(ChangeDirectoryInterface.class).to(ChangeDirectory.class).in(Singleton.class);
+        bind(CreateDirectoryInterface.class).to(CreateDirectory.class).in(Singleton.class);
+        bind(CreateFileInterface.class).to(CreateFile.class).in(Singleton.class);
+        bind(PWDInterface.class).to(PWD.class).in(Singleton.class);
 
-        bind(FileSystemService.class)
-                .to(FileSystem.class)
-                .in(Scopes.SINGLETON);
-
-        bind(ICommandParser.class)
-                .to(CommandParser.class)
-                .in(Scopes.SINGLETON);
-
-        bind(ICommandLineInterpreter.class)
-                .to(CommandLineInterpreter.class)
-                .in(Scopes.SINGLETON);
-
-        bind(ICommandRepository.class)
-                .to(CommandRepository.class)
-                .in(Scopes.SINGLETON);
-
-        bind(ICommandRepository.class)
-                .to(CommandRepository.class)
-                .in(Scopes.SINGLETON);
+        bind(RemoveDirectoryInterface.class).to(RemoveDirectory.class).in(Singleton.class);
+        bind(RemoveFileInterface.class).to(RemoveFile.class).in(Singleton.class);
+        //MAIN
+        bind(FileSystemService.class).to(FileSystem.class).in(Singleton.class);
 
         //all commands
         bind(CdCommand.class).in(Scopes.SINGLETON);
