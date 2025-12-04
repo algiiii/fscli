@@ -1,42 +1,39 @@
 package application.interpreter;
 
+import business.FileSystem.FSModule;
 import business.commands.CommandParser;
-import business.commands.CommandRepository;
 import business.commands.ICommandParser;
-import business.commands.commandpool.ICommand;
 import business.interpreter.CommandLineInterpreter;
+import com.google.inject.Guice;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
+import com.google.inject.Singleton;
 import exceptions.CommandNotFoundException;
 
 import java.util.List;
 
+@Singleton
 public class CommandLineInterpreterApplicationInterface {
 
-    public static CommandLineInterpreterApplicationInterface myself;
+    private final CommandLineInterpreter interpreter;
+    private final ICommandParser commandParser;
 
-    private final CommandLineInterpreter interpreter = CommandLineInterpreter.getInstance();
-
-    private final ICommandParser parser = CommandParser.getInstance();
-
-    public static CommandLineInterpreterApplicationInterface getInstance() {
-        if (myself == null)
-            myself = new CommandLineInterpreterApplicationInterface();
-        return myself;
+    @Inject
+    public CommandLineInterpreterApplicationInterface(CommandLineInterpreter interpreter, ICommandParser commandParser) {
+        this.interpreter = interpreter;
+        this.commandParser = commandParser;
     }
 
     public void execute(String entireCommand) {
-        //asking parser to split the command
-        List<String> tokens = parser.tokenize(entireCommand);
+        List<String> tokens = commandParser.tokenize(entireCommand);
         if (tokens.isEmpty()) return;
 
-        //separating first part with the rest
         String command = tokens.get(0);
         List<String> args = tokens.subList(1, tokens.size());
 
-        //getting actual command from repo
         try {
             interpreter.execute(command, args);
         } catch (CommandNotFoundException e) {
-            //TODO refactor usando l'observer così che "comando non trovato" venga stampato nel feedback/output
             System.out.println("Comando non trovato");
         }
     }

@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 public class CommandLineController implements ICommandLineController {
     private static CommandLineController myself;
 
-    private final ICommandLineModel model = CommandLineModel.getInstance();
+    private final ICommandLineModel model = new CommandLineModel();
 
     protected CommandLineController() {
 

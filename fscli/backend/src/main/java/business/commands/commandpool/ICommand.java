@@ -1,13 +1,25 @@
 package business.commands.commandpool;
 
-import business.fileSystemStructure.FileSystem;
+
+import business.FileSystem.FSModule;
+import business.FileSystem.FileSystem;
+import com.google.inject.Guice;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
 
 import java.util.List;
 
 public abstract class ICommand {
 
-    //placing FS in common part between commands
-    FileSystem fs = new FileSystem();
+    private Injector injector;
+
+    @Inject
+    protected FileSystem fs;
+
+    @Inject
+    public ICommand(FileSystem fs) {
+        this.fs = fs;
+    }
 
     /**
      * Method in common with every file system command

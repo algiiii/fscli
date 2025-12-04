@@ -1,42 +1,46 @@
 package business.commands;
 
+import business.FileSystem.FSModule;
 import business.commands.commandpool.*;
+import com.google.inject.Guice;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
 import exceptions.CommandNotFoundException;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class CommandRepository {
-    private static CommandRepository myself;
+public class CommandRepository implements ICommandRepository {
 
-    private final Map<String, ICommand> commands;
+    private Injector injector;
 
-    public static CommandRepository getInstance() {
-        if (myself == null) {
-            myself = new CommandRepository();
-        }
-        return myself;
-    }
+    private final Map<String, ICommand> commands = new HashMap<>();
 
-    private CommandRepository() {
-        this.commands = new HashMap<>();
-        loadCommands();
-    }
-
-    /**
-     * Temporary method to load the commands map
-     */
-    private void loadCommands() {
-        commands.put("cd", new CdCommand());
-        commands.put("clear", new ClearCommand());
-        commands.put("help", new HelpCommand());
-        commands.put("ln", new LnCommand());
-        commands.put("ls", new LsCommand());
-        commands.put("mv", new MvCommand());
-        commands.put("pwd", new PwdCommand());
-        commands.put("rm", new RmCommand());
-        commands.put("rmdir", new RmdirCommand());
-        commands.put("touch", new TouchCommand());
+    @Inject
+    public CommandRepository(
+            CdCommand cd,
+            ClearCommand clear,
+            HelpCommand help,
+            LnCommand ln,
+            LsCommand ls,
+            MvCommand mv,
+            PwdCommand pwd,
+            RmCommand rm,
+            RmdirCommand rmdir,
+            TouchCommand touch,
+            MkdirCommand mkdir
+    ) {
+        commands.put("cd", cd);
+        commands.put("clear", clear);
+        commands.put("help", help);
+        commands.put("ln", ln);
+        commands.put("ls", ls);
+        commands.put("mv", mv);
+        commands.put("pwd", pwd);
+        commands.put("rm", rm);
+        commands.put("rmdir", rmdir);
+        commands.put("touch", touch);
+        commands.put("mkdir", mkdir);
     }
 
     public boolean addCommand(String key, ICommand command) {
