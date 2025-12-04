@@ -58,6 +58,9 @@ public class FileSystem implements FileSystemService {
         String dirName = getFileName(path);
         // 1. Cerco il parent
         Inode parentDirInode = pathResolver.resolveOrThrow(parentPath, cwd);
+        if (parentDirInode.getType() != FSType.DIRECTORY)
+            throw new RuntimeException("mkdir: stai cercando di creare un directory in una non directory");
+
         //L'inode della nuova directory
         Inode dirInode = new Inode(FSType.DIRECTORY);
         inodeRepo.add(dirInode);
@@ -77,13 +80,10 @@ public class FileSystem implements FileSystemService {
         String parentPath = getParentPath(path);
         String fileName = getFileName(path);
         Inode parentDir = pathResolver.resolveOrThrow(parentPath, cwd);
+        if (parentDir.getType() != FSType.DIRECTORY)
+            throw new RuntimeException("touch: stai cercando di creare un file in una non directory");
 
-        if (parentDir.getType() != FSType.DIRECTORY) {
-            //TODO deve throware un exception
-
-            return;
-        }
-        String[] split = fileName.split("\\.");
+        String[] split = splitFileName(fileName);
         File currentFile = new File(split[0], split[1]);
         Inode fileInode = new Inode(FSType.FILE);
         inodeRepo.add(fileInode);
@@ -93,7 +93,117 @@ public class FileSystem implements FileSystemService {
         parentNode.addNewEntry(fileName, fileInode.getId());
     }
 
+
+    @Override
+    public void cd(String path) {
+        Inode targetInode = pathResolver.resolveOrThrow(path, cwd);
+        if (targetInode.getType() != FSType.DIRECTORY) {
+            throw new RuntimeException("cd: non è una directory: " + path);
+        }
+        cwd = targetInode.getId();
+    }
+
+    /*
+     *
+     * Funziona perchè quando risolvo il percorso mi prende anche le
+     * */
+
+    @Override
+    public void rm(String path) {
+        if (path.equals("."))
+            throw new RuntimeException("invalid argouments");
+        String parenthPath = getParentPath(path);
+        String fileToRemove = getFileName(path);
+        Inode fileInode = pathResolver.resolveOrThrow(path, cwd);
+        if (fileInode.getType() != FSType.FILE) {
+            throw new RuntimeException("Il tipo  specificato dal path non è un file : impossibile rimuovere");
+        }
+        inodeRepo.remove(fileInode.getId());
+        dataStore.remove(fileInode.getId());
+
+        Inode parentInode = pathResolver.resolveOrThrow(parenthPath, cwd);
+        Directory parentDirectory = (Directory) dataStore.get(parentInode.getId());
+        parentDirectory.removeEntry(fileToRemove);
+
+    }
+
+    @Override
+    public void rmdir(String path) {
+        String parentPath = getParentPath(path);
+        String dirToRemoveName = getFileName(path);
+
+        Inode parentInode = pathResolver.resolveOrThrow(parentPath, cwd);
+        Directory parentDirectory = (Directory) dataStore.get(parentInode.getId());
+
+        DirectoryEntry entryToRemove = parentDirectory.getEntryByName(dirToRemoveName);
+
+        if (entryToRemove == null) {
+            throw new RuntimeException("Directory non trovata: " + dirToRemoveName);
+        }
+
+        if (entryToRemove.inodeId() == cwd) {
+            throw new RuntimeException("Impossibile rimuovere la directory corrente.");
+        }
+
+        Inode inodeToRemove = inodeRepo.get(entryToRemove.inodeId());
+
+        if (inodeToRemove.getType() != FSType.DIRECTORY) {
+            throw new RuntimeException("Il path specificato non è una directory");
+        }
+
+
+        dataStore.remove(inodeToRemove.getId());
+        inodeRepo.remove(inodeToRemove.getId());
+
+        parentDirectory.removeEntry(dirToRemoveName);
+    }
+
+    @Override
+    public String pwd() {
+
+        if (rootInodeId == cwd) {
+            return "/";
+        }
+
+        StringBuilder pathBuilder = new StringBuilder();
+        int currentId = cwd;
+
+        while (currentId != rootInodeId) {
+            Directory currentDir = (Directory) dataStore.get(currentId);
+            if (currentDir == null) throw new RuntimeException("Errore critico: Inode orfano " + currentId);
+            DirectoryEntry parentEntry = currentDir.getEntryByName("..");
+            if (parentEntry == null) throw new RuntimeException("Corruzione FS: Manca entry '..' in " + currentId);
+            int parentId = parentEntry.inodeId();
+            //TODO da vedere  è giusto cosi o bisogna cambiare, potrebbe essere necessario guardare nelle entity del padre e non in tutto il datastore
+            String directoryName = dataStore.getNameByInodeId(currentId);
+
+            if (directoryName == null) {
+                throw new RuntimeException("Errore: Impossibile trovare il nome della directory nell'inode padre");
+            }
+
+
+            pathBuilder.insert(0, "/" + directoryName);
+
+
+            currentId = parentId;
+
+        }
+        return pathBuilder.toString();
+
+    }
+
+
+    public Inode resolvePath(String path) {
+        return pathResolver.resolvePath(path, cwd);
+    }
+
     //UTILITIES METHODS
+    private String[] splitFileName(String fileName) {
+        String[] split;
+        split = fileName.split("\\.");
+        return split;
+    }
+
     private String getParentPath(String path) {
         if (path == null || path.isEmpty()) {
             return ".";
@@ -118,19 +228,4 @@ public class FileSystem implements FileSystemService {
         int tmp = path.lastIndexOf('/');
         return path.substring(tmp + 1);
     }
-
-    @Override
-    public void cd(String path) {
-        Inode targetInode = pathResolver.resolveOrThrow(path, cwd);
-        if (targetInode.getType() != FSType.DIRECTORY) {
-            throw new RuntimeException("cd: non è una directory: " + path);
-        }
-        cwd = targetInode.getId();
-    }
-
-
-    public Inode resolvePath(String path) {
-        return pathResolver.resolvePath(path, cwd);
-    }
-
 }

@@ -29,4 +29,10 @@ public class DataStore implements DataStoreInterface {
     public void remove(int inodeId) {
         datastore.remove(inodeId);
     }
+
+    @Override
+    public String getNameByInodeId(int inode) {
+        FSObject object = datastore.get(inode);
+        return object.getName();
+    }
 }

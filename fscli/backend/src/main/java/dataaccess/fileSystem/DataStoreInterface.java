@@ -9,4 +9,5 @@ public interface DataStoreInterface {
 
     void remove(int inodeId);
 
+    String getNameByInodeId(int inode);
 }

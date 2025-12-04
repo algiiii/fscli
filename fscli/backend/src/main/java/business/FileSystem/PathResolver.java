@@ -20,8 +20,6 @@ public class PathResolver implements PathResolverService {
     public PathResolver(final InodeRepositoryInterface inodeTable, final DataStoreInterface dataStore) {
         this.inodeTable = inodeTable;
         this.dataStore = dataStore;
-
-
     }
 
     @Override
@@ -39,9 +37,9 @@ public class PathResolver implements PathResolverService {
     }
 
     private Inode resolveRelativePath(String path, int startingInodeId) {
-
         String normalized = normalizePath(path);
         StringTokenizer tokenizer = new StringTokenizer(normalized, "/");
+
 
         int currentInodeId = startingInodeId;
 
@@ -51,11 +49,10 @@ public class PathResolver implements PathResolverService {
             currentInodeId = resolvePathComponent(currentInodeId, component);
 
             if (currentInodeId == -1) {
-                return null;
+                throw new RuntimeException("non esiste l'inode");
 
             }
         }
-
         return inodeTable.get(currentInodeId);
     }
 
@@ -75,7 +72,6 @@ public class PathResolver implements PathResolverService {
             currentINodeId = resolvePathComponent(currentINodeId, c);
 
             if (currentINodeId == -1) {
-                // TODO deve lanciare eccezione
                 return null;
             }
         }
@@ -118,7 +114,6 @@ public class PathResolver implements PathResolverService {
         return entry.inodeId();
     }
 
-
     private String normalizePath(String path) {
         if (path == null || path.isEmpty())
             return "";
@@ -135,9 +130,6 @@ public class PathResolver implements PathResolverService {
         Inode inode = resolvePath(path, cwd);
         if (inode == null) {
             throw new RuntimeException("Percorso non trovato : " + path);
-        }
-        if (inode.getType() != FSType.DIRECTORY) {
-            throw new RuntimeException("Cerchi di creare in non in una directory " + path);
         }
         return inode;
     }

@@ -112,4 +112,43 @@ public class FileSystemTest {
         Inode log1Inode = fileSystem.resolvePath("tmp/log1.txt");
         assertEquals(FSType.FILE, log1Inode.getType());
     }
+
+    @Test
+    void removeFileTest() {
+
+        fileSystem.createDirectory("/home");
+        fileSystem.createDirectory("/home/test");
+        fileSystem.createFile("/home/file.txt");
+        fileSystem.rm("/home/file.txt");
+        assertNull(fileSystem.resolvePath("/home/file.txt"));
+
+    }
+
+    @Test
+    void removeDirectory() {
+        fileSystem.createDirectory("/home");
+        fileSystem.createDirectory("/home/test");
+        fileSystem.rmdir("/home/test");
+        assertNull(fileSystem.resolvePath("/home/test"));
+        fileSystem.cd("/home");
+        fileSystem.createDirectory("prova");
+        fileSystem.cd("prova");
+        fileSystem.createDirectory("bho");
+        fileSystem.rmdir("bho");
+        assertNull(fileSystem.resolvePath("/home/prova/bho"));
+
+
+    }
+
+    @Test
+    void pwdTest() {
+        fileSystem.createDirectory("/home");
+        fileSystem.cd("home");
+        assertEquals("/home", fileSystem.pwd());
+        fileSystem.createDirectory("ciao");
+        fileSystem.cd("ciao");
+        assertEquals("/home/ciao", fileSystem.pwd());
+    }
+
+
 }

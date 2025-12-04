@@ -23,4 +23,9 @@ public class InodeRepository implements InodeRepositoryInterface {
     public Inode get(int id) {
         return inodeTable.getInodeById(id);
     }
+
+    @Override
+    public void remove(int id) {
+        inodeTable.removeInode(id);
+    }
 }

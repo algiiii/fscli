@@ -7,4 +7,7 @@ public interface InodeRepositoryInterface {
 
     Inode get(int id);
 
+    void remove(int id);
+
+
 }
