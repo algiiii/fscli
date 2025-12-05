@@ -1,6 +1,6 @@
-package business.FileSystem;
+package business.FileSystem.commandsTest;
 
-import business.FileSystem.commands.CreateDirectory;
+import business.FileSystem.PathResolverService;
 import business.FileSystem.commands.CreateFile;
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.model.Directory;
@@ -15,7 +15,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.configuration.IMockitoConfiguration;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;

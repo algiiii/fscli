@@ -27,6 +27,10 @@ public class Directory extends FSObject {
         return null;
     }
 
+    public List<DirectoryEntry> getEntries() {
+        return Collections.unmodifiableList(entries);
+    }
+
 }
 
 

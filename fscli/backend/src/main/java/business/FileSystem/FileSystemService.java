@@ -1,7 +1,7 @@
 package business.FileSystem;
 
 public interface FileSystemService {
-    
+
 
     void mkdir(String path);
 
@@ -14,4 +14,12 @@ public interface FileSystemService {
     void rmdir(String path);
 
     String pwd();
+
+    void createHardLink(String sourcePath, String destPath);
+
+    String ls(String path);
+
+    void mv(String source, String dest);
+
+    void createSoftLink(String sourcePath, String destPath);
 }

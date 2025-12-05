@@ -84,7 +84,8 @@ public class PathResolver implements PathResolverService {
             currentInodeId = resolvePathComponent(currentInodeId, component);
 
             if (currentInodeId == -1) {
-                throw new RuntimeException("non esiste l'inode");
+                return null;
+                // throw new RuntimeException("non esiste l'inode");
 
             }
         }
@@ -130,7 +131,7 @@ public class PathResolver implements PathResolverService {
             return currentInodeId;
         }
 
-        // ".." → vai alla parent directory
+        // ".."  ->  vai alla parent directory
         if (component.equals("..")) {
             DirectoryEntry parentEntry = directory.getEntryByName("..");
             if (parentEntry == null) {

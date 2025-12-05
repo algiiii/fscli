@@ -82,4 +82,24 @@ public class FileSystem implements FileSystemService {
     public String pwd() {
         return commands.pwd(null);
     }
+
+    @Override
+    public void createHardLink(String sourcePath, String destPath) {
+        commands.createHardLink(sourcePath, destPath);
+    }
+
+    @Override
+    public String ls(String path) {
+        return commands.ls(path);
+    }
+
+    @Override
+    public void mv(String source, String dest) {
+        commands.mv(source, dest);
+    }
+
+    @Override
+    public void createSoftLink(String sourcePath, String destPath) {
+        commands.createSoftLink(sourcePath, destPath);
+    }
 }

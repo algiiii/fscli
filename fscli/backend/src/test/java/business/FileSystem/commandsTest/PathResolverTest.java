@@ -1,5 +1,6 @@
-package business.FileSystem;
+package business.FileSystem.commandsTest;
 
+import business.FileSystem.PathResolver;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
@@ -37,8 +38,7 @@ public class PathResolverTest {
 
         Inode rootInodeMock = mock(Inode.class);
         //setto io cosa deve returnare quando faccio get Id e le varie funzioni
-        when(rootInodeMock.getId()).thenReturn(0);
-        when(rootInodeMock.getType()).thenReturn(FSType.DIRECTORY);
+        //when(rootInodeMock.getId()).thenReturn(0);
         when(rootInodeMock.getType()).thenReturn(FSType.DIRECTORY);
 
         Inode homeInodeMock = mock(Inode.class);

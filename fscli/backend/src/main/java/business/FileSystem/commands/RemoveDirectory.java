@@ -4,7 +4,9 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.DirectoryEntry;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
+import jakarta.inject.Singleton;
 
+@Singleton
 public class RemoveDirectory extends AbstractCommand implements RemoveDirectoryInterface {
     @Override
     public void execute(String path) {
