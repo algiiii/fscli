@@ -1,6 +1,7 @@
 package business.commands;
 
 import business.commands.commandpool.ICommand;
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import exceptions.CommandNotFoundException;
 
@@ -10,6 +11,7 @@ import java.util.List;
 public class CommandExecutor implements CommandExecutorInterface {
     private final ICommandRepository repository;
 
+    @Inject
     public CommandExecutor(ICommandRepository repository) {
         this.repository = repository;
     }

@@ -1,11 +1,22 @@
 package business.FileSystem;
 
+import application.interpreter.Interpreter;
+import application.interpreter.InterpreterInterface;
+import application.parser.CommandParser;
+import application.parser.CommandParserInterface;
+import application.wildCards.WildCardExpander;
+import application.wildCards.WildCardExpanderInterface;
 import business.FileSystem.commands.*;
 import business.FileSystem.core.CommandRegistry;
 import business.FileSystem.core.CommandRegistryInterface;
 import business.FileSystem.core.FileSystemContext;
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.model.FSObject;
+import business.FileSystem.model.SoftLink;
+import business.commands.CommandExecutor;
+import business.commands.CommandExecutorInterface;
+import business.commands.CommandRepository;
+import business.commands.ICommandRepository;
 import business.commands.commandpool.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
@@ -27,6 +38,11 @@ public class FSModule extends AbstractModule {
         bind(InodeRepositoryInterface.class).to(InodeRepository.class).in(Singleton.class);
         bind(DataStoreInterface.class).to(DataStore.class).in(Singleton.class);
         bind(PathResolverService.class).to(PathResolver.class).in(Singleton.class);
+        bind(InterpreterInterface.class).to(Interpreter.class).in(Singleton.class);
+        bind(CommandExecutorInterface.class).to(CommandExecutor.class).in(Singleton.class);
+        bind(CommandParserInterface.class).to(CommandParser.class).in(Singleton.class);
+        bind(ICommandRepository.class).to(CommandRepository.class).in(Singleton.class);
+        bind(WildCardExpanderInterface.class).to(WildCardExpander.class).in(Singleton.class);
 
         //CORE
         bind(FileSystemContextInterface.class).to(FileSystemContext.class).in(Singleton.class);
@@ -37,7 +53,11 @@ public class FSModule extends AbstractModule {
         bind(CreateDirectoryInterface.class).to(CreateDirectory.class).in(Singleton.class);
         bind(CreateFileInterface.class).to(CreateFile.class).in(Singleton.class);
         bind(PWDInterface.class).to(PWD.class).in(Singleton.class);
-
+        bind(CreateHardLinkInterface.class).to(CreateHardLink.class).in(Singleton.class);
+        bind(CreateSoftLinkInterface.class).to(CreateSoftLink.class).in(Singleton.class);
+        bind(ListContentInterface.class).to(ListContent.class).in(Singleton.class);
+        bind(MoveInterface.class).to(Move.class).in(Singleton.class);
+        bind(PWDInterface.class).to(PWD.class).in(Singleton.class);
         bind(RemoveDirectoryInterface.class).to(RemoveDirectory.class).in(Singleton.class);
         bind(RemoveFileInterface.class).to(RemoveFile.class).in(Singleton.class);
         //MAIN
@@ -60,5 +80,9 @@ public class FSModule extends AbstractModule {
         bind(new TypeLiteral<Map<Integer, FSObject>>() {
         })
                 .toInstance(new HashMap<>());
+        bind(new TypeLiteral<Map<String, ICommand>>() {
+        })
+                .toInstance(new HashMap<>());
+
     }
 }
