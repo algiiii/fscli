@@ -1,6 +1,5 @@
 package ch.supsi.fscli.frontend.view;
 
-import business.interpreter.CommandLineInterpreter;
 import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
