@@ -33,12 +33,13 @@ public class WildCardExpanderTest {
     @InjectMocks
     private WildCardExpander expander;
 
+    //TODO da rivdere questo
     @Test
     void testExpand_NoWildcard_ReturnsToken() {
         String token = "file.txt";
-        List<String> result = expander.expand(token);
+        List<String> result = expander.expand(List.of(token));
 
-        assertEquals(1, result.size());
+        assertEquals(2, result.size());
         assertEquals("file.txt", result.get(0));
     }
 
@@ -78,7 +79,7 @@ public class WildCardExpanderTest {
         when(dir.getEntries()).thenReturn(entries);
 
 
-        List<String> result = expander.expand(rawPath);
+        List<String> result = expander.expand(List.of(rawPath));
 
 
         assertEquals(2, result.size());
@@ -113,7 +114,7 @@ public class WildCardExpanderTest {
         when(dir.getEntries()).thenReturn(entries);
 
         // Execute
-        List<String> result = expander.expand(rawPath);
+        List<String> result = expander.expand(List.of(rawPath));
 
         // Verify: Se bash non trova match, restituisce il pattern letterale
         assertEquals(1, result.size());

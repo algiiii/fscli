@@ -1,6 +1,6 @@
 package ch.supsi.fscli.frontend.model.commandLine;
 
-import application.interpreter.CommandLineInterpreterApplicationInterface;
+import application.interpreter.InterpreterInterface;
 import business.FileSystem.FSModule;
 import com.google.inject.Guice;
 import com.google.inject.Inject;
@@ -11,12 +11,12 @@ public class CommandLineModel implements ICommandLineModel {
     private Injector injector;
 
     @Inject
-    private final CommandLineInterpreterApplicationInterface commandLineApplication;
+    private final InterpreterInterface commandLineApplication;
 
     //TODO
     public CommandLineModel() {
         injector = Guice.createInjector(new FSModule());
-        commandLineApplication = injector.getInstance(CommandLineInterpreterApplicationInterface.class);
+        commandLineApplication = injector.getInstance(InterpreterInterface.class);
     }
 
     private void initialize() {
@@ -27,6 +27,6 @@ public class CommandLineModel implements ICommandLineModel {
 
     @Override
     public void sendCommand(String entireCommand) {
-        commandLineApplication.execute(entireCommand);
+        commandLineApplication.exectuteRequest(entireCommand);
     }
 }
