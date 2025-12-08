@@ -1,19 +1,20 @@
 package business.commands.commandpool;
 
 import business.FileSystem.FileSystem;
+import business.commands.CommandArguments;
 import com.google.inject.Inject;
 
 import java.util.List;
 
 public class CdCommand extends ICommand {
 
-    @Inject
-    public CdCommand(FileSystem fs) {
-        super(fs);
-    }
 
     @Override
-    public void execute(List<String> args) {
-        fs.cd(args.get(0));
+    void execute(CommandArguments arguments) {
+        String path = arguments.getOperand(0);
+        if (path.isBlank())
+            return;
+
+        fs.cd(path);
     }
 }

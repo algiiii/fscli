@@ -1,25 +1,18 @@
 package business.commands.commandpool;
 
 import business.FileSystem.FileSystem;
+import business.commands.CommandArguments;
 import com.google.inject.Inject;
 
 import java.util.List;
 
 public class MkdirCommand extends ICommand {
-    @Inject
-    public MkdirCommand(FileSystem fs) {
-        super(fs);
-    }
 
     @Override
-    public void execute(List<String> args) {
-        //pseudo-code for now
-
-
-        //for now, we have to build our string with path + name
-
-        for (String newDir : args) {
-
+    void execute(CommandArguments arguments) {
+        for (String c : arguments.getOperands()) {
+            if (c != null)
+                fs.mkdir(c);
         }
     }
 }

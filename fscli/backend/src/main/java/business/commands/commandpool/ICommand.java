@@ -3,28 +3,20 @@ package business.commands.commandpool;
 
 import business.FileSystem.FSModule;
 import business.FileSystem.FileSystem;
+import business.FileSystem.FileSystemService;
+import business.commands.CommandArguments;
 import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
+import com.google.inject.Singleton;
 
 import java.util.List;
 
+@Singleton
 public abstract class ICommand {
-
-    private Injector injector;
-
     @Inject
-    protected FileSystem fs;
+    protected FileSystemService fs;
 
-    @Inject
-    public ICommand(FileSystem fs) {
-        this.fs = fs;
-    }
 
-    /**
-     * Method in common with every file system command
-     *
-     * @param args: list of additional options sent via command line.
-     */
-    public abstract void execute(List<String> args);
+    abstract void execute(CommandArguments arguments);
 }

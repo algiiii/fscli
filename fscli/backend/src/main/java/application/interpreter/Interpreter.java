@@ -1,0 +1,34 @@
+package application.interpreter;
+
+import application.parser.CommandParserInterface;
+import application.wildCards.WildCardExpanderInterface;
+import business.commands.CommandExecutorInterface;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Singleton
+public class Interpreter implements InterpreterInterface {
+
+    private final CommandParserInterface parser;
+    private final WildCardExpanderInterface wildCard;
+    private final CommandExecutorInterface executor;
+
+    @Inject
+    public Interpreter(CommandParserInterface parser, WildCardExpanderInterface wildCard, CommandExecutorInterface excutor) {
+        this.parser = parser;
+        this.wildCard = wildCard;
+        this.executor = excutor;
+    }
+
+    @Override
+    public void exectuteRequest(String rawCommand) {
+        List<String> rawTokens = parser.parse(rawCommand);
+        //TODO capire come gestire se vuoto
+        List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
+        executor.execute(readyTokens);
+
+    }
+}

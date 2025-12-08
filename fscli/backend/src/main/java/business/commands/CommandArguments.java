@@ -1,0 +1,50 @@
+package business.commands;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class CommandArguments {
+    private final Set<Character> flags = new HashSet<>();
+    private final List<String> operands = new ArrayList<>();
+
+    public CommandArguments(List<String> rawArgs) {
+        parse(rawArgs);
+    }
+
+    private void parse(List<String> rawArgs) {
+        boolean stopParsingFlags = false;
+        for (String arg : rawArgs) {
+            if (!stopParsingFlags && arg.startsWith("-") && !arg.equals("-")) {
+                if (arg.equals("--")) {
+                    stopParsingFlags = true;
+                } else {
+                    // Parsa i flag (es. -la -> 'l', 'a')
+                    for (int i = 1; i < arg.length(); i++) {
+                        flags.add(arg.charAt(i));
+                    }
+                }
+            } else {
+                operands.add(arg);
+            }
+        }
+    }
+
+
+    public boolean hasFlag(char flag) {
+        return false;
+    }
+
+
+    public List<String> getOperands() {
+        return List.of();
+    }
+
+    public String getOperand(int index) {
+        if (index >= 0 && index < operands.size()) {
+            return operands.get(index);
+        }
+        return null;
+    }
+}

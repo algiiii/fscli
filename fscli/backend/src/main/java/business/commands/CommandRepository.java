@@ -62,4 +62,9 @@ public class CommandRepository implements ICommandRepository {
             throw new CommandNotFoundException();
         return result;
     }
+
+    @Override
+    public boolean hasCommand(String command) {
+        return commands.containsKey(command);
+    }
 }
