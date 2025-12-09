@@ -1,8 +1,11 @@
 package application.persistence;
 
+import com.google.inject.ImplementedBy;
+
 import java.io.File;
 import java.io.IOException;
 
+@ImplementedBy(FileSystemPersistence.class)
 public interface FileSystemPersistenceInterface {
 
     void saveToFile(File file) throws IOException;
