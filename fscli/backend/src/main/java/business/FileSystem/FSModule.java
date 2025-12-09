@@ -19,6 +19,7 @@ import business.commands.CommandExecutorInterface;
 import business.commands.CommandRepository;
 import business.commands.ICommandRepository;
 import business.commands.commandpool.*;
+import business.JsonSerializerBusiness;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
 import com.google.inject.Singleton;
@@ -66,6 +67,9 @@ public class FSModule extends AbstractModule {
 
         //PERSISTENCE
         bind(FileSystemPersistenceInterface.class).to(FileSystemPersistence.class).in(Singleton.class);
+
+        //JSON SERIALIZER
+        bind(JsonSerializerBusiness.class).in(Singleton.class);
 
         //all commands
         bind(CdCommand.class).in(Scopes.SINGLETON);
