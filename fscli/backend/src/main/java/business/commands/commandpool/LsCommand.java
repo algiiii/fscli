@@ -13,6 +13,6 @@ public class LsCommand extends ICommand {
 
     @Override
     public void execute(CommandArguments arguments) {
-
+       
     }
 }

@@ -1,21 +1,29 @@
 package dataaccess;
 
+import business.FileSystem.FSModule;
+import com.google.inject.Guice;
+import com.google.inject.Inject;
 import dataaccess.preferences.PreferencesPropertiesDataAccess;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
 import java.util.Properties;
 
+@ExtendWith(MockitoExtension.class)
 public class PreferencesPropertiesDataAccessTest {
     private Path tempFile;
-    private PreferencesPropertiesDataAccess dao;
+
+    @Inject
+    PreferencesPropertiesDataAccess dao;
 
     @BeforeEach
     void setUp() {
-        dao = PreferencesPropertiesDataAccess.getInstance();
+        Guice.createInjector(new FSModule()).injectMembers(this);
     }
 
     @Test

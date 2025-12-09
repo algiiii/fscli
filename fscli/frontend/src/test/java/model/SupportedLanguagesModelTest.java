@@ -5,12 +5,15 @@ import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModel;
 import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModelInterface;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(MockitoExtension.class)
 public class SupportedLanguagesModelTest {
 
     private SupportedLanguagesModelInterface model;
@@ -18,12 +21,12 @@ public class SupportedLanguagesModelTest {
 
     @BeforeEach
     void setUp() {
-
+      
         supportedLanguages.add("en-EN");
         supportedLanguages.add("it-IT");
         supportedLanguages.add("de-DE");
 
-        model = SupportedLanguagesModel.getInstance();
+
     }
 
     //fareMeglio

@@ -5,19 +5,17 @@ import business.I18n.TranslationBusiness;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(MockitoExtension.class)
 public class TranslationBusinessTest {
     static private TranslationBusiness business;
-
-    @BeforeAll
-    static void setUp() {
-        business = TranslationBusiness.getInstance();
-    }
 
     @Test
     void insertNewMapMerge() {
