@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend.view;
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
 import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +22,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private final IPersistenceController persistenceController = PersistenceController.getInstance();
     private final LogService logService = LogService.getInstance();
+    private final I18nService i18n = I18nService.getInstance();
 
     @FXML
     private MenuBar menuBar;
@@ -75,7 +77,24 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void initialize() {
+        applyTranslations();
         this.createBehaviour();
+    }
+
+    private void applyTranslations() {
+        fileMenu.setText(i18n.get("menu.file"));
+        newMenuItem.setText(i18n.get("menu.file.new"));
+        openMenuItem.setText(i18n.get("menu.file.open"));
+        saveMenuItem.setText(i18n.get("menu.file.save"));
+        saveAsMenuItem.setText(i18n.get("menu.file.saveAs"));
+        quitMenuItem.setText(i18n.get("menu.file.quit"));
+
+        editMenu.setText(i18n.get("menu.edit"));
+        preferencesMenuItem.setText(i18n.get("menu.edit.preferences"));
+
+        helpMenu.setText(i18n.get("menu.help"));
+        aboutMenuItem.setText(i18n.get("menu.help.about"));
+        helpMenuItem.setText(i18n.get("menu.help.help"));
     }
 
     private void createBehaviour() {
@@ -95,6 +114,7 @@ public class MenuBarViewFxml implements ControlledFxView {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
+                stage.setTitle(i18n.get("preferences.title"));
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -128,17 +148,12 @@ public class MenuBarViewFxml implements ControlledFxView {
         ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
 
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
-        aboutAlert.setTitle("About");
-        aboutAlert.setHeaderText("About " + appInfoController.getApplicationName());
+        aboutAlert.setTitle(i18n.get("dialog.about.title"));
+        aboutAlert.setHeaderText(appInfoController.getApplicationName());
 
-        String content = String.format(
-                "version: %s\n\n" +
-                        "build date: %s\n\n" +
-                        "Developed by: %s",
-                appInfoController.getVersion(),
-                appInfoController.getBuildTimestamp(),
-                appInfoController.getDevelopersString()
-        );
+        String content = i18n.get("dialog.about.version", appInfoController.getVersion()) + "\n\n" +
+                i18n.get("dialog.about.buildDate", appInfoController.getBuildTimestamp()) + "\n\n" +
+                i18n.get("dialog.about.developers", appInfoController.getDevelopersString());
 
         aboutAlert.setContentText(content);
         aboutAlert.getButtonTypes().setAll(ButtonType.CLOSE);
@@ -147,18 +162,17 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private void handleExit() {
         Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmationAlert.setTitle("Exit Application");
-        confirmationAlert.setHeaderText("Are you sure you want to exit?");
-        confirmationAlert.setContentText("Any unsaved changes will be lost.");
+        confirmationAlert.setTitle(i18n.get("dialog.exit.title"));
+        confirmationAlert.setHeaderText(i18n.get("dialog.exit.header"));
+        confirmationAlert.setContentText(i18n.get("dialog.exit.content"));
 
-        ButtonType exitButton = new ButtonType("Exit");
-        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType exitButton = new ButtonType(i18n.get("dialog.exit.button.exit"));
+        ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
 
         confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
 
         confirmationAlert.showAndWait().ifPresent(response -> {
             if (response == exitButton) {
-                System.out.println("Application is exiting...");
                 Stage stage = (Stage) menuBar.getScene().getWindow();
                 stage.close();
             }
@@ -167,7 +181,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private void handleOpen() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open Filesystem");
+        fileChooser.setTitle(i18n.get("dialog.open.title"));
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("JSON Files", "*.json"),
                 new FileChooser.ExtensionFilter("All Files", "*.*")
@@ -179,11 +193,11 @@ public class MenuBarViewFxml implements ControlledFxView {
         if (file != null) {
             boolean success = persistenceController.loadFromFile(file);
             if (success) {
-                logService.log("Filesystem loaded from: " + file.getName());
-                showInfoAlert("Open Successful", "Filesystem loaded from:\n" + file.getAbsolutePath());
+                logService.log(i18n.get("log.fileLoaded", file.getName()));
+                showInfoAlert(i18n.get("dialog.open.success.title"), i18n.get("dialog.open.success.message", file.getAbsolutePath()));
             } else {
-                logService.log("Failed to load filesystem from: " + file.getName());
-                showErrorAlert("Open Failed", "Failed to load filesystem. The file may be corrupted or invalid.");
+                logService.log(i18n.get("log.fileLoadFailed", file.getName()));
+                showErrorAlert(i18n.get("dialog.open.error.title"), i18n.get("dialog.open.error.message"));
             }
         }
     }
@@ -192,11 +206,11 @@ public class MenuBarViewFxml implements ControlledFxView {
         if (persistenceController.hasCurrentFile()) {
             boolean success = persistenceController.save();
             if (success) {
-                logService.log("Filesystem saved to: " + persistenceController.getCurrentFile().getName());
-                showInfoAlert("Save Successful", "Filesystem saved successfully.");
+                logService.log(i18n.get("log.fileSaved", persistenceController.getCurrentFile().getName()));
+                showInfoAlert(i18n.get("dialog.save.success.title"), i18n.get("dialog.save.success.message", persistenceController.getCurrentFile().getAbsolutePath()));
             } else {
-                logService.log("Failed to save filesystem");
-                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+                logService.log(i18n.get("log.fileSaveFailed"));
+                showErrorAlert(i18n.get("dialog.save.error.title"), i18n.get("dialog.save.error.message"));
             }
         } else {
             handleSaveAs();
@@ -205,7 +219,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private void handleSaveAs() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Save Filesystem As");
+        fileChooser.setTitle(i18n.get("dialog.save.title"));
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("JSON Files", "*.json"),
                 new FileChooser.ExtensionFilter("All Files", "*.*")
@@ -222,11 +236,11 @@ public class MenuBarViewFxml implements ControlledFxView {
 
             boolean success = persistenceController.saveToFile(file);
             if (success) {
-                logService.log("Filesystem saved to: " + file.getName());
-                showInfoAlert("Save Successful", "Filesystem saved to:\n" + file.getAbsolutePath());
+                logService.log(i18n.get("log.fileSaved", file.getName()));
+                showInfoAlert(i18n.get("dialog.save.success.title"), i18n.get("dialog.save.success.message", file.getAbsolutePath()));
             } else {
-                logService.log("Failed to save filesystem to: " + file.getName());
-                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+                logService.log(i18n.get("log.fileSaveFailed"));
+                showErrorAlert(i18n.get("dialog.save.error.title"), i18n.get("dialog.save.error.message"));
             }
         }
     }
