@@ -2,6 +2,7 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogObserver;
 import ch.supsi.fscli.frontend.service.LogService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
@@ -22,6 +23,7 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
     private final LogService logService = LogService.getInstance();
+    private final I18nService i18n = I18nService.getInstance();
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
@@ -62,7 +64,7 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
         this.scrollPaneForLog.setContent(this.logArea);
 
         logService.addObserver(this);
-        logService.log("Application started");
+        logService.log(i18n.get("log.appStarted"));
     }
 
     @Override

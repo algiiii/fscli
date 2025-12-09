@@ -4,6 +4,7 @@ import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -29,8 +30,8 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     private static CommandLineViewFxml myself;
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
-
     private final ICommandLineController commandLineController = CommandLineController.getInstance();
+    private final I18nService i18n = I18nService.getInstance();
 
     @FXML
     private HBox HBox_cli;
@@ -72,12 +73,11 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     @Override
     public void initialize() {
-        //da aggiornare con controller per traduzioni
         this.HBox_cli.setAlignment(Pos.BASELINE_LEFT);
         this.HBox_cli.setPadding(new Insets(PREF_INSETS_SIZE));
-        this.commandLineLabel.setText("Command:");
+        this.commandLineLabel.setText(i18n.get("commandLine.label"));
         this.commandLine.setFont(parseFont(preferencesController.getPreference("cmdLine-font"), Font.font("Arial")));
-        this.enterButton.setText("Enter");
+        this.enterButton.setText(i18n.get("commandLine.button"));
         this.spacer1.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
         this.spacer2.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
 
