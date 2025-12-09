@@ -130,7 +130,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
             Stage helpStage = new Stage();
-            helpStage.setTitle("Help - Filesystem Command Interpreter Simulator");
+            helpStage.setTitle(i18n.get("help.title"));
             helpStage.setScene(new Scene(loader.load()));
             helpStage.setResizable(true);
             helpStage.show();
