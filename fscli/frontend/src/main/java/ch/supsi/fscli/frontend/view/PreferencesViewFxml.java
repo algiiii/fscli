@@ -31,9 +31,13 @@ public class PreferencesViewFxml {
     @FXML
     private Label cmdColumnsLabel;
     @FXML
+    private Label outAreaSectionLabel;
+    @FXML
     private Label outputFontLabel;
     @FXML
     private Label outAreaRowsLabel;
+    @FXML
+    private Label logAreaSectionLabel;
     @FXML
     private Label logFontLabel;
     @FXML
@@ -96,8 +100,13 @@ public class PreferencesViewFxml {
         languageLabel.setText(i18n.get("preferences.language") + ":");
         cmdLineSectionLabel.setText(i18n.get("preferences.cmdLine.title"));
         cmdFontLabel.setText(i18n.get("preferences.cmdLine.font"));
+        cmdColumnsLabel.setText(i18n.get("preferences.cmdLine.columns"));
+        outAreaSectionLabel.setText(i18n.get("preferences.outArea.title"));
         outputFontLabel.setText(i18n.get("preferences.outArea.font"));
+        outAreaRowsLabel.setText(i18n.get("preferences.outArea.rows"));
+        logAreaSectionLabel.setText(i18n.get("preferences.logArea.title"));
         logFontLabel.setText(i18n.get("preferences.logArea.font"));
+        logAreaRowsLabel.setText(i18n.get("preferences.logArea.rows"));
         saveButton.setText(i18n.get("preferences.save"));
     }
 
@@ -187,11 +196,11 @@ public class PreferencesViewFxml {
         int logAreaRows = logAreaRowsSpinner.getValue();
 
         if (outAreaRows < 3) {
-            showAlert("Invalid Value", i18n.get("preferences.error.outAreaRows"));
+            showAlert(i18n.get("preferences.error.title"), i18n.get("preferences.error.outAreaRows"));
             return;
         }
         if (logAreaRows < 3) {
-            showAlert("Invalid Value", i18n.get("preferences.error.logAreaRows"));
+            showAlert(i18n.get("preferences.error.title"), i18n.get("preferences.error.logAreaRows"));
             return;
         }
 

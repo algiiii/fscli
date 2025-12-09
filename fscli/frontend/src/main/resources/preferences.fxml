@@ -21,8 +21,7 @@
     <Label fx:id="cmdColumnsLabel" text="Number of Columns:"/>
     <Spinner fx:id="cmdColumnsSpinner" editable="true" min="1" max="500" initialValue="80"/>
 
-    <!-- Output Area Preferences -->
-    <Label text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Label fx:id="outAreaSectionLabel" text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
     <Separator/>
     
     <Label fx:id="outputFontLabel" text="Font:"/>
@@ -31,8 +30,7 @@
     <Label fx:id="outAreaRowsLabel" text="Number of Visible Rows (min: 3):"/>
     <Spinner fx:id="outAreaRowsSpinner" editable="true" min="3" max="100" initialValue="4"/>
 
-    <!-- Log Area Preferences -->
-    <Label text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Label fx:id="logAreaSectionLabel" text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
     <Separator/>
     
     <Label fx:id="logFontLabel" text="Font:"/>
