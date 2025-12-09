@@ -1,11 +1,12 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
-import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogObserver;
 import ch.supsi.fscli.frontend.service.LogService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,12 +19,12 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
+@Singleton
 public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser, LogObserver {
-    private static LogViewFxml myself;
 
-    private final IPreferencesController preferencesController = PreferencesController.getInstance();
-    private final LogService logService = LogService.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final IPreferencesController preferencesController;
+    private final LogService logService;
+    private final I18nService i18n;
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
@@ -34,22 +35,25 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
     @FXML
     private TextArea logArea;
 
-    public static LogViewFxml getInstance() {
-        if (myself == null) {
-            myself = new LogViewFxml();
+    @Inject
+    public LogViewFxml(IPreferencesController preferencesController, LogService logService, I18nService i18n) {
+        this.preferencesController = preferencesController;
+        this.logService = logService;
+        this.i18n = i18n;
+        loadFxml();
+    }
 
-            try {
-                URL fxmlUrl = OutputViewFxml.class.getResource("/log.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+    private void loadFxml() {
+        try {
+            URL fxmlUrl = LogViewFxml.class.getResource("/log.fxml");
+            if (fxmlUrl != null) {
+                FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                fxmlLoader.setController(this);
+                fxmlLoader.load();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        return myself;
     }
 
     @Override

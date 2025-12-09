@@ -1,6 +1,7 @@
 package ch.supsi.fscli.frontend.view;
 
-import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.InjectorProvider;
+import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
@@ -13,8 +14,9 @@ import java.util.Map;
 
 public class PreferencesViewFxml {
 
-    private final LogService logService = LogService.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private LogService logService;
+    private I18nService i18n;
+    private IPreferencesController preferencesController;
 
     private final Map<String, String> availableLanguages = new LinkedHashMap<>();
 
@@ -64,11 +66,11 @@ public class PreferencesViewFxml {
     @FXML
     private Button saveButton;
 
-    private PreferencesController preferencesController;
-
     @FXML
     public void initialize() {
-        this.preferencesController = PreferencesController.getInstance();
+        this.preferencesController = InjectorProvider.get(IPreferencesController.class);
+        this.logService = InjectorProvider.get(LogService.class);
+        this.i18n = InjectorProvider.get(I18nService.class);
 
         initializeLanguages();
         applyTranslations();
@@ -111,7 +113,6 @@ public class PreferencesViewFxml {
     }
 
     private void initializeSpinners() {
-        // Command Line Columns Spinner (min: 1, max: 500)
         SpinnerValueFactory<Integer> cmdColumnsFactory =
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 80);
         cmdColumnsSpinner.setValueFactory(cmdColumnsFactory);
@@ -119,7 +120,6 @@ public class PreferencesViewFxml {
         int cmdColumns = getIntPreference("cmdLine-columns-num", 80, 1, 500);
         cmdColumnsSpinner.getValueFactory().setValue(cmdColumns);
 
-        // Output Area Rows Spinner (min: 3, max: 100)
         SpinnerValueFactory<Integer> outAreaRowsFactory =
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
         outAreaRowsSpinner.setValueFactory(outAreaRowsFactory);
@@ -127,7 +127,6 @@ public class PreferencesViewFxml {
         int outAreaRows = getIntPreference("outArea-visibleLines-num", 4, 3, 100);
         outAreaRowsSpinner.getValueFactory().setValue(outAreaRows);
 
-        // Log Area Rows Spinner (min: 3, max: 100)
         SpinnerValueFactory<Integer> logAreaRowsFactory =
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 100, 4);
         logAreaRowsSpinner.setValueFactory(logAreaRowsFactory);
@@ -135,7 +134,6 @@ public class PreferencesViewFxml {
         int logAreaRows = getIntPreference("logArea-visibleLines-num", 4, 3, 100);
         logAreaRowsSpinner.getValueFactory().setValue(logAreaRows);
 
-        // Add input validation for editable spinners
         addSpinnerValidation(cmdColumnsSpinner, 1, 500);
         addSpinnerValidation(outAreaRowsSpinner, 3, 100);
         addSpinnerValidation(logAreaRowsSpinner, 3, 100);
@@ -149,11 +147,8 @@ public class PreferencesViewFxml {
             int parsedValue = Integer.parseInt(prefValue.toString());
             if (parsedValue >= minValue && parsedValue <= maxValue) {
                 valueToBeLoaded = parsedValue;
-            } else {
-                System.err.println("Value for " + key + " out of range. Using default: " + defaultValue);
             }
         } catch (NumberFormatException e) {
-            System.err.println("Invalid value for " + key + ". Using default: " + defaultValue);
         }
 
         return valueToBeLoaded;
@@ -238,5 +233,4 @@ public class PreferencesViewFxml {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
 }

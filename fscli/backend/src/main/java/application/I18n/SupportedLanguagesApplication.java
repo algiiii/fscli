@@ -1,29 +1,20 @@
 package application.I18n;
 
-import business.I18n.SupportedLanguagesBusiness;
 import business.I18n.SupportedLanguagesBusinessInterface;
-
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.List;
 
+@Singleton
 public class SupportedLanguagesApplication implements SupportedLanguagesApplicationInterface {
-    private SupportedLanguagesBusinessInterface model;
-    public static SupportedLanguagesApplication mySelf;
 
-    public static SupportedLanguagesApplication getInstance() {
-        if (mySelf == null) {
+    private final SupportedLanguagesBusinessInterface model;
 
-            mySelf = new SupportedLanguagesApplication();
-            mySelf.initialize();
-
-        }
-        return mySelf;
+    @Inject
+    public SupportedLanguagesApplication(SupportedLanguagesBusinessInterface model) {
+        this.model = model;
     }
-
-    private void initialize() {
-        model = SupportedLanguagesBusiness.getInstance();
-    }
-
 
     @Override
     public void updateSupportedLanguages(List<String> listFromFrontEnd) {
@@ -34,6 +25,4 @@ public class SupportedLanguagesApplication implements SupportedLanguagesApplicat
     public List<String> getSupportedLanguages() {
         return model.getSupportedLanguages();
     }
-
-
 }

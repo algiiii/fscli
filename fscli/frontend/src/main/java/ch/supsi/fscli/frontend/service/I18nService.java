@@ -1,26 +1,24 @@
 package ch.supsi.fscli.frontend.service;
 
-import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
+@Singleton
 public class I18nService {
 
-    private static I18nService instance;
+    private final IPreferencesController preferencesController;
     private ResourceBundle bundle;
     private Locale currentLocale;
 
-    private I18nService() {
+    @Inject
+    public I18nService(IPreferencesController preferencesController) {
+        this.preferencesController = preferencesController;
         loadLanguage();
-    }
-
-    public static I18nService getInstance() {
-        if (instance == null) {
-            instance = new I18nService();
-        }
-        return instance;
     }
 
     private void loadLanguage() {
@@ -41,12 +39,11 @@ public class I18nService {
 
     private String getLanguageTagFromPreferences() {
         try {
-            Object pref = PreferencesController.getInstance().getPreference("language-tag");
+            Object pref = preferencesController.getPreference("language-tag");
             if (pref != null) {
                 return pref.toString();
             }
         } catch (Exception e) {
-            // ignore
         }
         return "en-EN";
     }
@@ -72,4 +69,3 @@ public class I18nService {
         return currentLocale.toLanguageTag().replace("-", "_");
     }
 }
-

@@ -1,6 +1,9 @@
 package application;
 
 import application.I18n.TranslationApplication;
+import business.I18n.SupportedLanguagesBusiness;
+import business.I18n.TranslationBusiness;
+import dataaccess.I18n.TranslationDAO;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +17,10 @@ public class TranslationApplicationtest {
 
     @BeforeAll
     static void setUp() {
-        app = TranslationApplication.getInstance();
+        TranslationDAO dao = new TranslationDAO();
+        SupportedLanguagesBusiness languagesBusiness = new SupportedLanguagesBusiness();
+        TranslationBusiness business = new TranslationBusiness(dao, languagesBusiness);
+        app = new TranslationApplication(business);
     }
 
     @Test
@@ -27,11 +33,7 @@ public class TranslationApplicationtest {
     }
 
     @Test
-    void testSingletonInit() {
-
-        TranslationApplication a1 = TranslationApplication.getInstance();
-        TranslationApplication a2 = TranslationApplication.getInstance();
-        assertEquals(a1, a2);
+    void testDependencyInjection() {
+        assertNotNull(app);
     }
-
 }

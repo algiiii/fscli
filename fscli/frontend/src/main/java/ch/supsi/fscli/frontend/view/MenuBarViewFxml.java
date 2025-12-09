@@ -2,9 +2,10 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
-import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
 import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogService;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -17,12 +18,13 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
+@Singleton
 public class MenuBarViewFxml implements ControlledFxView {
-    private static MenuBarViewFxml myself;
 
-    private final IPersistenceController persistenceController = PersistenceController.getInstance();
-    private final LogService logService = LogService.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final IPersistenceController persistenceController;
+    private final LogService logService;
+    private final I18nService i18n;
+    private final ApplicationInfoController appInfoController;
 
     @FXML
     private MenuBar menuBar;
@@ -51,28 +53,27 @@ public class MenuBarViewFxml implements ControlledFxView {
     @FXML
     private MenuItem helpMenuItem;
 
-    private MenuBarViewFxml() {
+    @Inject
+    public MenuBarViewFxml(IPersistenceController persistenceController, LogService logService, 
+                           I18nService i18n, ApplicationInfoController appInfoController) {
+        this.persistenceController = persistenceController;
+        this.logService = logService;
+        this.i18n = i18n;
+        this.appInfoController = appInfoController;
+        loadFxml();
     }
 
-
-    public static MenuBarViewFxml getInstance() {
-        if (myself == null) {
-            myself = new MenuBarViewFxml();
-
-            try {
-                URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+    private void loadFxml() {
+        try {
+            URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
+            if (fxmlUrl != null) {
+                FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                fxmlLoader.setController(this);
+                fxmlLoader.load();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-
-        return myself;
     }
 
     @Override
@@ -145,8 +146,6 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     private void showAboutDialog() {
-        ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
-
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle(i18n.get("dialog.about.title"));
         aboutAlert.setHeaderText(appInfoController.getApplicationName());

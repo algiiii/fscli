@@ -1,25 +1,17 @@
 package ch.supsi.fscli.frontend.service;
 
+import com.google.inject.Singleton;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class LogService {
 
-    private static LogService instance;
     private final List<LogObserver> observers = new ArrayList<>();
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-
-    private LogService() {
-    }
-
-    public static LogService getInstance() {
-        if (instance == null) {
-            instance = new LogService();
-        }
-        return instance;
-    }
 
     public void addObserver(LogObserver observer) {
         if (!observers.contains(observer)) {
@@ -43,4 +35,3 @@ public class LogService {
         }
     }
 }
-

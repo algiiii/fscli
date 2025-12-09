@@ -23,14 +23,16 @@ public class FileSystem implements FileSystemService {
     private final InodeRepositoryInterface inodeRepo;
     private final DataStoreInterface dataStore;
     private final PathResolverService pathResolver;
+    private final JsonSerializerBusiness jsonSerializer;
 
     @Inject
-    public FileSystem(CommandRegistryInterface commands, FileSystemContextInterface context, InodeRepositoryInterface inodeRepo, DataStoreInterface dataStore, PathResolverService pathResolver) {
+    public FileSystem(CommandRegistryInterface commands, FileSystemContextInterface context, InodeRepositoryInterface inodeRepo, DataStoreInterface dataStore, PathResolverService pathResolver, JsonSerializerBusiness jsonSerializer) {
         this.commands = commands;
         this.context = context;
         this.inodeRepo = inodeRepo;
         this.dataStore = dataStore;
         this.pathResolver = pathResolver;
+        this.jsonSerializer = jsonSerializer;
         initializeFileSystem();
     }
 
@@ -109,12 +111,12 @@ public class FileSystem implements FileSystemService {
     @Override
     public void saveToFile(File file) throws IOException {
         FileSystemDTO dto = exportFileSystem();
-        JsonSerializerBusiness.getInstance().saveToFile(dto, file);
+        jsonSerializer.saveToFile(dto, file);
     }
 
     @Override
     public void loadFromFile(File file) throws IOException {
-        FileSystemDTO dto = JsonSerializerBusiness.getInstance().loadFromFile(file);
+        FileSystemDTO dto = jsonSerializer.loadFromFile(file);
         importFileSystem(dto);
     }
 

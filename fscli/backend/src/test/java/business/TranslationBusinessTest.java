@@ -1,9 +1,9 @@
 package business;
 
-import application.I18n.TranslationApplication;
+import business.I18n.SupportedLanguagesBusiness;
 import business.I18n.TranslationBusiness;
+import dataaccess.I18n.TranslationDAO;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -16,7 +16,9 @@ public class TranslationBusinessTest {
 
     @BeforeAll
     static void setUp() {
-        business = TranslationBusiness.getInstance();
+        TranslationDAO dao = new TranslationDAO();
+        SupportedLanguagesBusiness languagesBusiness = new SupportedLanguagesBusiness();
+        business = new TranslationBusiness(dao, languagesBusiness);
     }
 
     @Test
@@ -30,9 +32,5 @@ public class TranslationBusinessTest {
         business.insertNewMap(m2);
         assertEquals("Ciao", business.getSpecificTranslation("it-IT", "hello"));
         assertEquals("Chiave1", business.getSpecificTranslation("en-EN", "key1"));
-
-//result.get() return a
-
-
     }
 }

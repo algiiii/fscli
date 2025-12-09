@@ -1,6 +1,8 @@
 package ch.supsi.fscli.frontend;
 
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.view.*;
+import com.google.inject.Inject;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -12,71 +14,60 @@ public class MainFx extends Application {
 
     public static final String APP_TITLE = "Files System Command Line Interpreter Simulator";
 
-    private final ControlledFxView menuBarView;
-
-    private final ControlledFxView commandLineView;
-
-    private final UncontrolledFxView outputAreaView;
-    private final UncontrolledFxView logAreaView;
+    @Inject
+    private MenuBarViewFxml menuBarView;
+    @Inject
+    private CommandLineViewFxml commandLineView;
+    @Inject
+    private OutputViewFxml outputAreaView;
+    @Inject
+    private LogViewFxml logAreaView;
+    @Inject
+    private I18nService i18n;
 
     public MainFx() {
-        this.menuBarView = MenuBarViewFxml.getInstance();
-        this.commandLineView = CommandLineViewFxml.getInstance();
-        this.outputAreaView = OutputViewFxml.getInstance();
-        this.logAreaView = LogViewFxml.getInstance();
-
-        //Initialize not necessary! JavaFx calls them automatically!!!
+        InjectorProvider.getInjector().injectMembers(this);
     }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-
-        // vertical pane to hold the menu bar and the command line
         VBox top = new VBox(
                 this.menuBarView.getNode(),
                 this.commandLineView.getNode()
         );
 
-        // root pane
         BorderPane rootPane = new BorderPane();
         rootPane.setTop(top);
         rootPane.setCenter(this.outputAreaView.getNode());
         rootPane.setBottom(this.logAreaView.getNode());
 
-        // scene
         Scene mainScene = new Scene(rootPane);
 
-        // put the scene onto the primary stage
         primaryStage.setTitle(MainFx.APP_TITLE);
         primaryStage.setResizable(false);
         primaryStage.setScene(mainScene);
 
-        // on close
         primaryStage.setOnCloseRequest(e -> {
-            e.consume(); // Prevent default close behavior
+            e.consume();
             handleExit(primaryStage);
         });
 
-        // show the primary stage
         primaryStage.show();
     }
 
     private void handleExit(Stage stage) {
         Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmationAlert.setTitle("Exit Application");
-        confirmationAlert.setHeaderText("Are you sure you want to exit?");
-        confirmationAlert.setContentText("Any unsaved changes will be lost.");
+        confirmationAlert.setTitle(i18n.get("dialog.exit.title"));
+        confirmationAlert.setHeaderText(i18n.get("dialog.exit.header"));
+        confirmationAlert.setContentText(i18n.get("dialog.exit.content"));
 
-        ButtonType exitButton = new ButtonType("Exit");
-        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType exitButton = new ButtonType(i18n.get("dialog.exit.button.exit"));
+        ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
 
         confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
 
         confirmationAlert.showAndWait().ifPresent(response -> {
             if (response == exitButton) {
-
-                //save preferences--
-                System.out.println("Application is exiting...");
                 stage.close();
             }
         });
@@ -85,5 +76,4 @@ public class MainFx extends Application {
     public static void main(String[] args) {
         Application.launch(args);
     }
-
 }

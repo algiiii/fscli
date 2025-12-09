@@ -1,38 +1,29 @@
 package business.I18n;
 
-import dataaccess.I18n.TranslationDAO;
 import dataaccess.I18n.TraslationDAOInterface;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//TODO devo creare la classe per caricare le default e quelle che prendo dal front-end. se sono vuote -> prima carico da DAo e poi inserisco quelle del front-end.
+@Singleton
 public class TranslationBusiness implements TranslationBusinessInterface {
-    private static TranslationBusiness mySelf;
-    private SupportedLanguagesBusinessInterface languagesManagement;
-    private TraslationDAOInterface dao;
+
+    private final SupportedLanguagesBusinessInterface languagesManagement;
+    private final TraslationDAOInterface dao;
     private final Map<String, Map<String, String>> translationMap = new HashMap<>();
 
-
-    public static TranslationBusiness getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationBusiness();
-            mySelf.initialize();
-        }
-        return mySelf;
+    @Inject
+    public TranslationBusiness(TraslationDAOInterface dao, SupportedLanguagesBusinessInterface languagesManagement) {
+        this.dao = dao;
+        this.languagesManagement = languagesManagement;
     }
 
-    private void initialize() {
-        this.dao = TranslationDAO.getInstance();
-        languagesManagement = SupportedLanguagesBusiness.getInstance();
-    }
-
-    // serve per salvare le lingue e poterle mandare al dao
     private List<String> loadSupportedLanguages() {
         return languagesManagement.getSupportedLanguages();
     }
-
 
     public void insertNewMap(Map<String, Map<String, String>> map) {
         for (Map.Entry<String, Map<String, String>> entry : map.entrySet()) {
@@ -47,7 +38,6 @@ public class TranslationBusiness implements TranslationBusinessInterface {
                     }
             );
         }
-
     }
 
     private void setUpTranslationMap() {
@@ -56,13 +46,11 @@ public class TranslationBusiness implements TranslationBusinessInterface {
     }
 
     private void updateDAOLanguages() {
-
         dao.setSupportedLanguages(loadSupportedLanguages());
     }
 
     private void loadDefaultTranslationFromBackEnd() {
         insertNewMap(dao.populateLocalization());
-
     }
 
     @Override
@@ -73,13 +61,9 @@ public class TranslationBusiness implements TranslationBusinessInterface {
     @Override
     public String getSpecificTranslation(String language, String label) {
         setUpTranslationMap();
-
-
         Map<String, String> translations = translationMap.get(language);
         if (translations == null)
             return "???" + label + "???";
         return translations.getOrDefault(label, "??? " + label + " ???");
     }
-
-
 }

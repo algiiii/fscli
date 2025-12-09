@@ -1,8 +1,9 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
-import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -14,11 +15,10 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
+@Singleton
 public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser {
 
-    private static OutputViewFxml myself;
-
-    private final IPreferencesController preferencesController = PreferencesController.getInstance();
+    private final IPreferencesController preferencesController;
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_OUTPUT_VIEW_ROW_COUNT = 25;
@@ -29,23 +29,23 @@ public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView, Pref
     @FXML
     private TextArea outputArea;
 
-    public static OutputViewFxml getInstance() {
-        if (myself == null) {
-            //se c'è controller salta prossima riga, altrimenti lascia
-            myself = new OutputViewFxml();
+    @Inject
+    public OutputViewFxml(IPreferencesController preferencesController) {
+        this.preferencesController = preferencesController;
+        loadFxml();
+    }
 
-            try {
-                URL fxmlUrl = OutputViewFxml.class.getResource("/output.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+    private void loadFxml() {
+        try {
+            URL fxmlUrl = OutputViewFxml.class.getResource("/output.fxml");
+            if (fxmlUrl != null) {
+                FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                fxmlLoader.setController(this);
+                fxmlLoader.load();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        return myself;
     }
 
     @Override
@@ -69,6 +69,5 @@ public class OutputViewFxml implements UncontrolledFxView, UpdatableFxView, Pref
 
     @Override
     public void update() {
-        //TODO clever things with update logic
     }
 }

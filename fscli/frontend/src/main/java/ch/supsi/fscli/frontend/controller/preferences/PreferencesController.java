@@ -1,31 +1,18 @@
 package ch.supsi.fscli.frontend.controller.preferences;
 
 import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
-import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
-
+@Singleton
 public class PreferencesController implements IPreferencesController {
-    private static PreferencesController myself;
 
-    IPreferencesModel model;
+    private final IPreferencesModel model;
 
-
-    protected PreferencesController() {
-
+    @Inject
+    public PreferencesController(IPreferencesModel model) {
+        this.model = model;
     }
-
-    public static PreferencesController getInstance() {
-        if (myself == null) {
-            myself = new PreferencesController();
-            myself.initialize();
-        }
-        return myself;
-    }
-
-    public void initialize() {
-        model = PreferencesModel.getInstance();
-    }
-
 
     @Override
     public Object getPreference(String key) {
@@ -34,10 +21,6 @@ public class PreferencesController implements IPreferencesController {
 
     @Override
     public void setPreference(String key, Object value) {
-
         model.setPreference(key, value);
-
     }
-
-
 }

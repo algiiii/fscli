@@ -1,11 +1,11 @@
 package ch.supsi.fscli.frontend.view;
 
-import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
-import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -21,21 +21,19 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
+@Singleton
 public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     private static final int PREF_COMMAND_SPACER_WIDTH = 11;
     private static final int COMMAND_LINE_PREF_COLUMN_COUNT = 72;
     private static final int PREF_INSETS_SIZE = 7;
 
-    private static CommandLineViewFxml myself;
-
-    private final IPreferencesController preferencesController = PreferencesController.getInstance();
-    private final ICommandLineController commandLineController = CommandLineController.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final IPreferencesController preferencesController;
+    private final ICommandLineController commandLineController;
+    private final I18nService i18n;
 
     @FXML
     private HBox HBox_cli;
-
 
     @FXML
     private Label commandLineLabel;
@@ -52,23 +50,27 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     @FXML
     private Button enterButton;
 
+    @Inject
+    public CommandLineViewFxml(IPreferencesController preferencesController, 
+                               ICommandLineController commandLineController, 
+                               I18nService i18n) {
+        this.preferencesController = preferencesController;
+        this.commandLineController = commandLineController;
+        this.i18n = i18n;
+        loadFxml();
+    }
 
-    public static CommandLineViewFxml getInstance() {
-        if (myself == null) {
-
-            try {
-                URL fxmlUrl = CommandLineViewFxml.class.getResource("/commandLine.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    Node node = fxmlLoader.load();
-                    myself = fxmlLoader.getController();
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+    private void loadFxml() {
+        try {
+            URL fxmlUrl = CommandLineViewFxml.class.getResource("/commandLine.fxml");
+            if (fxmlUrl != null) {
+                FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                fxmlLoader.setController(this);
+                fxmlLoader.load();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-
-        return myself;
     }
 
     @Override
@@ -86,7 +88,6 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     @FXML
     public void enterPressed() {
-        //TODO comportamento
         commandLineController.sendCommand(commandLine.getText());
     }
 

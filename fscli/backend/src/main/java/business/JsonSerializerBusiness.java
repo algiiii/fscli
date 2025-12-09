@@ -3,25 +3,19 @@ package business;
 import business.FileSystem.dto.FileSystemDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.google.inject.Singleton;
 
 import java.io.File;
 import java.io.IOException;
 
+@Singleton
 public class JsonSerializerBusiness {
 
-    private static JsonSerializerBusiness instance;
     private final ObjectMapper objectMapper;
 
-    private JsonSerializerBusiness() {
+    public JsonSerializerBusiness() {
         this.objectMapper = new ObjectMapper();
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
-    }
-
-    public static JsonSerializerBusiness getInstance() {
-        if (instance == null) {
-            instance = new JsonSerializerBusiness();
-        }
-        return instance;
     }
 
     public void saveToFile(FileSystemDTO fileSystemDTO, File file) throws IOException {

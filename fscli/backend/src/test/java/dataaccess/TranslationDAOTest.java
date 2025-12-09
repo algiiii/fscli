@@ -13,7 +13,7 @@ public class TranslationDAOTest {
 
     @BeforeEach
     void setUp() {
-        dao = TranslationDAO.getInstance();
+        dao = new TranslationDAO();
 
     }
 

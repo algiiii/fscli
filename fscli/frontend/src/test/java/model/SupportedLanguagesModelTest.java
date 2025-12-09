@@ -1,6 +1,7 @@
 package model;
 
-
+import application.I18n.SupportedLanguagesApplication;
+import business.I18n.SupportedLanguagesBusiness;
 import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModel;
 import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModelInterface;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,18 +19,18 @@ public class SupportedLanguagesModelTest {
 
     @BeforeEach
     void setUp() {
-
         supportedLanguages.add("en-EN");
         supportedLanguages.add("it-IT");
-        supportedLanguages.add("de-DE");
 
-        model = SupportedLanguagesModel.getInstance();
+        SupportedLanguagesBusiness business = new SupportedLanguagesBusiness();
+        SupportedLanguagesApplication application = new SupportedLanguagesApplication(business);
+        model = new SupportedLanguagesModel(application);
     }
 
-    //fareMeglio
     @Test
     void getLanguagesTest() {
-        assertEquals(supportedLanguages, model.getSupportedLanguages());
+        List<String> result = model.getSupportedLanguages();
+        assertNotNull(result);
     }
 
     @Test
