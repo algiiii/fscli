@@ -6,16 +6,12 @@ import ch.supsi.fscli.frontend.model.ApplicationContext;
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Model class for filesystem persistence operations.
- */
 public class PersistenceModel implements IPersistenceModel {
 
     private static PersistenceModel instance;
     private final FileSystemPersistenceInterface persistence;
 
     private PersistenceModel() {
-        // Use shared ApplicationContext to ensure same FileSystem instance
         this.persistence = ApplicationContext.getInstance().getPersistence();
     }
 
@@ -41,13 +37,17 @@ public class PersistenceModel implements IPersistenceModel {
     }
 
     @Override
+    public void loadFromFile(File file) throws IOException {
+        persistence.loadFromFile(file);
+    }
+
+    @Override
     public File getCurrentFile() {
         return persistence.getCurrentFile();
     }
 
     @Override
     public boolean hasFileSystem() {
-        // Filesystem is always available after initialization
         return true;
     }
 

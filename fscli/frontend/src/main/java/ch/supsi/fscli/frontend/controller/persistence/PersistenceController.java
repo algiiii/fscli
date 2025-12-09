@@ -6,9 +6,6 @@ import ch.supsi.fscli.frontend.model.persistence.PersistenceModel;
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Controller for filesystem persistence operations.
- */
 public class PersistenceController implements IPersistenceController {
 
     private static PersistenceController instance;
@@ -46,6 +43,19 @@ public class PersistenceController implements IPersistenceController {
             return true;
         } catch (IOException e) {
             System.err.println("Failed to save filesystem: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
+    public boolean loadFromFile(File file) {
+        try {
+            model.loadFromFile(file);
+            System.out.println("Filesystem loaded from: " + file.getAbsolutePath());
+            return true;
+        } catch (IOException e) {
+            System.err.println("Failed to load filesystem: " + e.getMessage());
             e.printStackTrace();
             return false;
         }

@@ -61,7 +61,6 @@ public class MenuBarViewFxml implements ControlledFxView {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
-                    //TODO per la lingua
                 }
 
             } catch (IOException e) {
@@ -74,50 +73,34 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void initialize() {
-        //TODO da aggiungere tutta la logica di inizializzazione
-
-
-        //ultima chiamata da fare
         this.createBehaviour();
     }
 
-    /**
-     * Initializes all menu items behaviour, adding event listeners for each of them
-     */
     private void createBehaviour() {
-        // Save
+        this.openMenuItem.setOnAction(event -> handleOpen());
+
         this.saveMenuItem.setOnAction(event -> handleSave());
 
-        // Save As
         this.saveAsMenuItem.setOnAction(event -> handleSaveAs());
 
-        // Enable save menu items since filesystem is always available
         this.saveMenuItem.setDisable(false);
         this.saveAsMenuItem.setDisable(false);
 
-        // Quit/Exit
         this.quitMenuItem.setOnAction(event -> handleExit());
 
-        // Preferences
         this.preferencesMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
-                //TODO baseline per la lingua
-                //ResourceBundle bundle = getResourceBundle();
-                //String title = bundle.getString("preferences.title");
-                //stage.setTitle(title);
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
             }
         });
 
-        // Help
         this.helpMenuItem.setOnAction(event -> showHelpWindow());
 
-        // About
         this.aboutMenuItem.setOnAction(event -> showAboutDialog());
     }
 
@@ -180,11 +163,27 @@ public class MenuBarViewFxml implements ControlledFxView {
         });
     }
 
-    /**
-     * Handles the Save menu action.
-     * If a file is already associated, saves to that file.
-     * Otherwise, opens the Save As dialog.
-     */
+    private void handleOpen() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Filesystem");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+
+        Stage stage = (Stage) menuBar.getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+
+        if (file != null) {
+            boolean success = persistenceController.loadFromFile(file);
+            if (success) {
+                showInfoAlert("Open Successful", "Filesystem loaded from:\n" + file.getAbsolutePath());
+            } else {
+                showErrorAlert("Open Failed", "Failed to load filesystem. The file may be corrupted or invalid.");
+            }
+        }
+    }
+
     private void handleSave() {
         if (persistenceController.hasCurrentFile()) {
             boolean success = persistenceController.save();
@@ -194,15 +193,10 @@ public class MenuBarViewFxml implements ControlledFxView {
                 showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
             }
         } else {
-            // No current file, fall back to Save As
             handleSaveAs();
         }
     }
 
-    /**
-     * Handles the Save As menu action.
-     * Opens a file chooser dialog to select the save location.
-     */
     private void handleSaveAs() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Filesystem As");
@@ -216,7 +210,6 @@ public class MenuBarViewFxml implements ControlledFxView {
         File file = fileChooser.showSaveDialog(stage);
 
         if (file != null) {
-            // Ensure .json extension if not present
             if (!file.getName().toLowerCase().endsWith(".json")) {
                 file = new File(file.getAbsolutePath() + ".json");
             }
