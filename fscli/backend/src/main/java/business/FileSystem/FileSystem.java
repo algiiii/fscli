@@ -1,9 +1,4 @@
 package business.FileSystem;
-/*
- * potrebbe essere fatto tutto senza utilizzare le classi directory e file,
- * basterebbe che quando chiamo la funzione add Directory, o add File il tipo dell'inode
- * diventi del tipo che voglio creare.
- * */
 
 import business.FileSystem.core.CommandRegistryInterface;
 import business.FileSystem.core.FileSystemContextInterface;
@@ -18,6 +13,7 @@ import jakarta.inject.Singleton;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
 
 @Singleton
 public class FileSystem implements FileSystemService {
@@ -27,9 +23,6 @@ public class FileSystem implements FileSystemService {
     private final InodeRepositoryInterface inodeRepo;
     private final DataStoreInterface dataStore;
     private final PathResolverService pathResolver;
-
-
-    //path Resolver
 
     @Inject
     public FileSystem(CommandRegistryInterface commands, FileSystemContextInterface context, InodeRepositoryInterface inodeRepo, DataStoreInterface dataStore, PathResolverService pathResolver) {
@@ -50,7 +43,6 @@ public class FileSystem implements FileSystemService {
         inodeRepo.add(rootInode);
         dataStore.add(context.getRootInode(), root);
         context.setCwd(context.getRootInode());
-
         pathResolver.setRootInodeId(context.getRootInode());
     }
 
@@ -118,5 +110,40 @@ public class FileSystem implements FileSystemService {
     public void saveToFile(File file) throws IOException {
         FileSystemDTO dto = exportFileSystem();
         JsonSerializerBusiness.getInstance().saveToFile(dto, file);
+    }
+
+    @Override
+    public void loadFromFile(File file) throws IOException {
+        FileSystemDTO dto = JsonSerializerBusiness.getInstance().loadFromFile(file);
+        importFileSystem(dto);
+    }
+
+    @Override
+    public void importFileSystem(FileSystemDTO dto) {
+        inodeRepo.clear();
+        dataStore.clear();
+
+        Map<Integer, Inode> inodes = FileSystemMapper.toInodeMap(dto.getInodes());
+        for (Map.Entry<Integer, Inode> entry : inodes.entrySet()) {
+            inodeRepo.add(entry.getValue());
+        }
+
+        Map<Integer, FSObject> fsObjects = FileSystemMapper.toFSObjectMap(dto.getDataStore());
+        for (Map.Entry<Integer, FSObject> entry : fsObjects.entrySet()) {
+            dataStore.add(entry.getKey(), entry.getValue());
+        }
+
+        context.setRootInode(dto.getRootInodeId());
+        context.setCwd(dto.getCurrentWorkingDirectory());
+        pathResolver.setRootInodeId(dto.getRootInodeId());
+        Inode.setGeneralId(dto.getNextInodeId());
+    }
+
+    @Override
+    public void reset() {
+        inodeRepo.clear();
+        dataStore.clear();
+        Inode.setGeneralId(0);
+        initializeFileSystem();
     }
 }

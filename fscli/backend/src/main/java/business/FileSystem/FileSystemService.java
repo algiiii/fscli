@@ -7,7 +7,6 @@ import java.io.IOException;
 
 public interface FileSystemService {
 
-
     void mkdir(String path);
 
     void touch(String path);
@@ -28,15 +27,13 @@ public interface FileSystemService {
 
     void createSoftLink(String sourcePath, String destPath);
 
-    /**
-     * Exports the current filesystem state as a DTO for serialization.
-     *
-     */
     FileSystemDTO exportFileSystem();
 
-    /**
-     * Saves the current filesystem to a file in JSON format.
-     *
-     */
     void saveToFile(File file) throws IOException;
+
+    void loadFromFile(File file) throws IOException;
+
+    void importFileSystem(FileSystemDTO dto);
+
+    void reset();
 }
