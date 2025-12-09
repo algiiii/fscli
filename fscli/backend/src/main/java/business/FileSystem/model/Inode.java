@@ -14,12 +14,22 @@ public class Inode {
         generalId++;
     }
 
+    public Inode(int id, FSType type, int linkCount) {
+        this.id = id;
+        this.type = type;
+        this.linkCount = linkCount;
+    }
+
     public int getId() {
         return id;
     }
 
     public FSType getType() {
         return this.type;
+    }
+
+    public int getLinkCount() {
+        return linkCount;
     }
 
     public void increaseLinkCount() {
@@ -32,6 +42,13 @@ public class Inode {
         linkCount--;
     }
 
+    public static int getGeneralId() {
+        return generalId;
+    }
+
+    public static void setGeneralId(int id) {
+        generalId = id;
+    }
 }
 
 

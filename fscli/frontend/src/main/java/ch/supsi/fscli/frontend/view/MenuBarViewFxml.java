@@ -1,18 +1,27 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
+import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
+import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
+import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
 public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
+
+    private final IPersistenceController persistenceController = PersistenceController.getInstance();
+    private final LogService logService = LogService.getInstance();
+
     @FXML
     private MenuBar menuBar;
 
@@ -54,7 +63,6 @@ public class MenuBarViewFxml implements ControlledFxView {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
-                    //TODO per la lingua
                 }
 
             } catch (IOException e) {
@@ -67,47 +75,34 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void initialize() {
-        //TODO da aggiungere tutta la logica di inizializzazione
-
-
-        //ultima chiamata da fare
         this.createBehaviour();
     }
 
-    /**
-     * Initializes all menu items behaviour, adding event listeners for each of them
-     */
     private void createBehaviour() {
-        /*
-        this.newMenuItem.setOnAction(event -> gameService.newGame());
-        this.saveMenuItem.setOnAction(event -> gameService.saveGame(gameModel));
-        this.saveAsMenuItem.setOnAction(event -> gameService.saveGameAs(gameModel, this.getNode().getScene().getWindow()));
-        this.openMenuItem.setOnAction(event -> gameService.openGame(this.getNode().getScene().getWindow()));
-        */
+        this.openMenuItem.setOnAction(event -> handleOpen());
 
-        // Quit/Exit
+        this.saveMenuItem.setOnAction(event -> handleSave());
+
+        this.saveAsMenuItem.setOnAction(event -> handleSaveAs());
+
+        this.saveMenuItem.setDisable(false);
+        this.saveAsMenuItem.setDisable(false);
+
         this.quitMenuItem.setOnAction(event -> handleExit());
 
-        // Preferences
         this.preferencesMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
-                //TODO baseline per la lingua
-                //ResourceBundle bundle = getResourceBundle();
-                //String title = bundle.getString("preferences.title");
-                //stage.setTitle(title);
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
             }
         });
 
-        // Help
         this.helpMenuItem.setOnAction(event -> showHelpWindow());
 
-        // About
         this.aboutMenuItem.setOnAction(event -> showAboutDialog());
     }
 
@@ -170,11 +165,90 @@ public class MenuBarViewFxml implements ControlledFxView {
         });
     }
 
+    private void handleOpen() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Filesystem");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+
+        Stage stage = (Stage) menuBar.getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+
+        if (file != null) {
+            boolean success = persistenceController.loadFromFile(file);
+            if (success) {
+                logService.log("Filesystem loaded from: " + file.getName());
+                showInfoAlert("Open Successful", "Filesystem loaded from:\n" + file.getAbsolutePath());
+            } else {
+                logService.log("Failed to load filesystem from: " + file.getName());
+                showErrorAlert("Open Failed", "Failed to load filesystem. The file may be corrupted or invalid.");
+            }
+        }
+    }
+
+    private void handleSave() {
+        if (persistenceController.hasCurrentFile()) {
+            boolean success = persistenceController.save();
+            if (success) {
+                logService.log("Filesystem saved to: " + persistenceController.getCurrentFile().getName());
+                showInfoAlert("Save Successful", "Filesystem saved successfully.");
+            } else {
+                logService.log("Failed to save filesystem");
+                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+            }
+        } else {
+            handleSaveAs();
+        }
+    }
+
+    private void handleSaveAs() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Filesystem As");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+        fileChooser.setInitialFileName("filesystem.json");
+
+        Stage stage = (Stage) menuBar.getScene().getWindow();
+        File file = fileChooser.showSaveDialog(stage);
+
+        if (file != null) {
+            if (!file.getName().toLowerCase().endsWith(".json")) {
+                file = new File(file.getAbsolutePath() + ".json");
+            }
+
+            boolean success = persistenceController.saveToFile(file);
+            if (success) {
+                logService.log("Filesystem saved to: " + file.getName());
+                showInfoAlert("Save Successful", "Filesystem saved to:\n" + file.getAbsolutePath());
+            } else {
+                logService.log("Failed to save filesystem to: " + file.getName());
+                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+            }
+        }
+    }
+
+    private void showInfoAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showErrorAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 
     @Override
     public Node getNode() {
         return this.menuBar;
     }
-
-
 }
