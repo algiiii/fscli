@@ -22,6 +22,10 @@ public class Inode {
         return this.type;
     }
 
+    public int getLinkCount() {
+        return linkCount;
+    }
+
     public void increaseLinkCount() {
         linkCount++;
     }
@@ -32,6 +36,13 @@ public class Inode {
         linkCount--;
     }
 
+    public static int getGeneralId() {
+        return generalId;
+    }
+
+    public static void setGeneralId(int id) {
+        generalId = id;
+    }
 }
 
 

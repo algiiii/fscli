@@ -7,4 +7,8 @@ public class File extends FSObject {
         super(name);
         this.extension = extension;
     }
+
+    public String getExtension() {
+        return extension;
+    }
 }
