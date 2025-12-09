@@ -7,16 +7,17 @@ package business.FileSystem;
 
 import business.FileSystem.core.CommandRegistryInterface;
 import business.FileSystem.core.FileSystemContextInterface;
+import business.FileSystem.dto.FileSystemDTO;
+import business.FileSystem.dto.FileSystemMapper;
 import business.FileSystem.model.*;
-import dataaccess.fileSystem.DataStore;
+import business.JsonSerializerBusiness;
 import dataaccess.fileSystem.DataStoreInterface;
-import dataaccess.fileSystem.InodeRepository;
 import dataaccess.fileSystem.InodeRepositoryInterface;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import javax.xml.crypto.Data;
-import java.util.Map;
+import java.io.File;
+import java.io.IOException;
 
 @Singleton
 public class FileSystem implements FileSystemService {
@@ -101,5 +102,21 @@ public class FileSystem implements FileSystemService {
     @Override
     public void createSoftLink(String sourcePath, String destPath) {
         commands.createSoftLink(sourcePath, destPath);
+    }
+
+    @Override
+    public FileSystemDTO exportFileSystem() {
+        return FileSystemMapper.toFileSystemDTO(
+                context.getRootInode(),
+                context.getCwd(),
+                inodeRepo.getAll(),
+                dataStore.getAll()
+        );
+    }
+
+    @Override
+    public void saveToFile(File file) throws IOException {
+        FileSystemDTO dto = exportFileSystem();
+        JsonSerializerBusiness.getInstance().saveToFile(dto, file);
     }
 }
