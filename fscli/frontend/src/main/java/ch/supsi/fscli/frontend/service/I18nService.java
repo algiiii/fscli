@@ -25,11 +25,17 @@ public class I18nService {
 
     private void loadLanguage() {
         String languageTag = getLanguageTagFromPreferences();
-        currentLocale = Locale.forLanguageTag(languageTag.replace("_", "-"));
+        String[] parts = languageTag.replace("-", "_").split("_");
+        if (parts.length >= 2) {
+            currentLocale = new Locale(parts[0], parts[1]);
+        } else {
+            currentLocale = new Locale(parts[0]);
+        }
         try {
             bundle = ResourceBundle.getBundle("messages", currentLocale);
         } catch (MissingResourceException e) {
-            bundle = ResourceBundle.getBundle("messages", Locale.forLanguageTag("en-EN"));
+            currentLocale = new Locale("en", "EN");
+            bundle = ResourceBundle.getBundle("messages", currentLocale);
         }
     }
 
