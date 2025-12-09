@@ -1,12 +1,15 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class PreferencesViewFxml {
+
+    private final LogService logService = LogService.getInstance();
 
     @FXML
     private Label cmdFontLabel;
@@ -143,17 +146,14 @@ public class PreferencesViewFxml {
 
     @FXML
     private void handleSave() {
-        // Get font values
         String cmdFont = cmdFontCombobox.getValue();
         String outputFont = outputFontCombobox.getValue();
         String logFont = logFontCombobox.getValue();
 
-        // Get numeric values from spinners
         int cmdColumns = cmdColumnsSpinner.getValue();
         int outAreaRows = outAreaRowsSpinner.getValue();
         int logAreaRows = logAreaRowsSpinner.getValue();
 
-        // Validate minimum constraints
         if (outAreaRows < 3) {
             showAlert("Invalid Value", "Output Area rows must be at least 3");
             return;
@@ -163,7 +163,6 @@ public class PreferencesViewFxml {
             return;
         }
 
-        // Save all preferences
         preferencesController.setPreference("cmdLine-font", cmdFont);
         preferencesController.setPreference("outArea-font", outputFont);
         preferencesController.setPreference("logArea-font", logFont);
@@ -171,9 +170,9 @@ public class PreferencesViewFxml {
         preferencesController.setPreference("outArea-visibleLines-num", outAreaRows);
         preferencesController.setPreference("logArea-visibleLines-num", logAreaRows);
 
-        System.out.println("Preferences saved successfully");
+        logService.log("Preferences saved");
+        logService.log("Restart the application for changes to take effect");
 
-        // Close preferences window on save
         Stage stage = (Stage) cmdFontLabel.getScene().getWindow();
         stage.close();
     }
