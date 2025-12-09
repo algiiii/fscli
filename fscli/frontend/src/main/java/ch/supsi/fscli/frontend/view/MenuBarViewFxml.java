@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend.view;
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
 import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
+import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -19,6 +20,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
 
     private final IPersistenceController persistenceController = PersistenceController.getInstance();
+    private final LogService logService = LogService.getInstance();
 
     @FXML
     private MenuBar menuBar;
@@ -177,8 +179,10 @@ public class MenuBarViewFxml implements ControlledFxView {
         if (file != null) {
             boolean success = persistenceController.loadFromFile(file);
             if (success) {
+                logService.log("Filesystem loaded from: " + file.getName());
                 showInfoAlert("Open Successful", "Filesystem loaded from:\n" + file.getAbsolutePath());
             } else {
+                logService.log("Failed to load filesystem from: " + file.getName());
                 showErrorAlert("Open Failed", "Failed to load filesystem. The file may be corrupted or invalid.");
             }
         }
@@ -188,8 +192,10 @@ public class MenuBarViewFxml implements ControlledFxView {
         if (persistenceController.hasCurrentFile()) {
             boolean success = persistenceController.save();
             if (success) {
+                logService.log("Filesystem saved to: " + persistenceController.getCurrentFile().getName());
                 showInfoAlert("Save Successful", "Filesystem saved successfully.");
             } else {
+                logService.log("Failed to save filesystem");
                 showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
             }
         } else {
@@ -216,8 +222,10 @@ public class MenuBarViewFxml implements ControlledFxView {
 
             boolean success = persistenceController.saveToFile(file);
             if (success) {
+                logService.log("Filesystem saved to: " + file.getName());
                 showInfoAlert("Save Successful", "Filesystem saved to:\n" + file.getAbsolutePath());
             } else {
+                logService.log("Failed to save filesystem to: " + file.getName());
                 showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
             }
         }
