@@ -5,11 +5,13 @@ import business.commands.commandpool.*;
 import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
+import com.google.inject.Singleton;
 import exceptions.CommandNotFoundException;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Singleton
 public class CommandRepository implements ICommandRepository {
 
     private Injector injector;
