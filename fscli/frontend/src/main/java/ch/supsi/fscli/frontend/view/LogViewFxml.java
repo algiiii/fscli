@@ -2,7 +2,10 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.service.LogObserver;
+import ch.supsi.fscli.frontend.service.LogService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -14,10 +17,11 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 
-public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser {
+public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser, LogObserver {
     private static LogViewFxml myself;
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
+    private final LogService logService = LogService.getInstance();
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
@@ -30,7 +34,6 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
 
     public static LogViewFxml getInstance() {
         if (myself == null) {
-            //se c'è controller salta prossima riga, altrimenti lascia
             myself = new LogViewFxml();
 
             try {
@@ -50,8 +53,6 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
     @Override
     public void initialize() {
         this.logArea.setFont(parseFont(preferencesController.getPreference("logArea-font"), Font.font("Arial")));
-        this.logArea.appendText("This is an example log text...\n");
-
         this.logArea.setPrefRowCount(parseInt(preferencesController.getPreference("logArea-visibleLines-num"), PREF_LOG_VIEW_ROW_COUNT));
         this.logArea.setEditable(false);
 
@@ -59,6 +60,17 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
         this.scrollPaneForLog.setFitToWidth(true);
         this.scrollPaneForLog.setPadding(new Insets(PREF_INSETS_SIZE));
         this.scrollPaneForLog.setContent(this.logArea);
+
+        logService.addObserver(this);
+        logService.log("Application started");
+    }
+
+    @Override
+    public void onLogMessage(String message) {
+        Platform.runLater(() -> {
+            logArea.appendText(message + "\n");
+            logArea.setScrollTop(Double.MAX_VALUE);
+        });
     }
 
     @Override
@@ -68,6 +80,5 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
 
     @Override
     public void update() {
-
     }
 }
