@@ -7,9 +7,6 @@ import com.google.inject.Singleton;
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Application layer class for filesystem persistence operations.
- */
 @Singleton
 public class FileSystemPersistence implements FileSystemPersistenceInterface {
 
@@ -32,6 +29,13 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
     }
 
     @Override
+    public void loadFromFile(File file) throws IOException {
+        fileSystemService.loadFromFile(file);
+        this.currentFile = file;
+        this.hasUnsavedChanges = false;
+    }
+
+    @Override
     public boolean hasUnsavedChanges() {
         return hasUnsavedChanges;
     }
@@ -46,9 +50,6 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
         this.currentFile = file;
     }
 
-    /**
-     * Marks the filesystem as having unsaved changes.
-     */
     public void markAsModified() {
         this.hasUnsavedChanges = true;
     }
