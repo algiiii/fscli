@@ -1,24 +1,43 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public class PreferencesViewFxml {
 
     private final LogService logService = LogService.getInstance();
+    private final I18nService i18n = I18nService.getInstance();
 
+    private final Map<String, String> availableLanguages = new LinkedHashMap<>();
+
+    @FXML
+    private Label languageSectionLabel;
+    @FXML
+    private Label languageLabel;
+    @FXML
+    private ComboBox<String> languageCombobox;
+    @FXML
+    private Label cmdLineSectionLabel;
     @FXML
     private Label cmdFontLabel;
     @FXML
     private Label cmdColumnsLabel;
     @FXML
+    private Label outAreaSectionLabel;
+    @FXML
     private Label outputFontLabel;
     @FXML
     private Label outAreaRowsLabel;
+    @FXML
+    private Label logAreaSectionLabel;
     @FXML
     private Label logFontLabel;
     @FXML
@@ -51,22 +70,44 @@ public class PreferencesViewFxml {
     public void initialize() {
         this.preferencesController = PreferencesController.getInstance();
 
-        cmdFontLabel.setText("Select desired font for Command Line: ");
-        outputFontLabel.setText("Select desired font for Output Area: ");
-        logFontLabel.setText("Select desired font for Log Area: ");
+        initializeLanguages();
+        applyTranslations();
 
-        // Populate font comboboxes with available fonts
         cmdFontCombobox.getItems().addAll(Font.getFamilies());
         outputFontCombobox.getItems().addAll(Font.getFamilies());
         logFontCombobox.getItems().addAll(Font.getFamilies());
 
-        // Load saved font values
         cmdFontCombobox.setValue(preferencesController.getPreference("cmdLine-font").toString());
         outputFontCombobox.setValue(preferencesController.getPreference("outArea-font").toString());
         logFontCombobox.setValue(preferencesController.getPreference("logArea-font").toString());
 
-        // Initialize spinners with SpinnerValueFactory
         initializeSpinners();
+    }
+
+    private void initializeLanguages() {
+        availableLanguages.put("en_EN", i18n.get("language.en_EN"));
+        availableLanguages.put("it_IT", i18n.get("language.it_IT"));
+
+        languageCombobox.getItems().addAll(availableLanguages.values());
+
+        String currentTag = preferencesController.getPreference("language-tag").toString().replace("-", "_");
+        String displayName = availableLanguages.getOrDefault(currentTag, availableLanguages.get("en_EN"));
+        languageCombobox.setValue(displayName);
+    }
+
+    private void applyTranslations() {
+        languageSectionLabel.setText(i18n.get("preferences.language"));
+        languageLabel.setText(i18n.get("preferences.language") + ":");
+        cmdLineSectionLabel.setText(i18n.get("preferences.cmdLine.title"));
+        cmdFontLabel.setText(i18n.get("preferences.cmdLine.font"));
+        cmdColumnsLabel.setText(i18n.get("preferences.cmdLine.columns"));
+        outAreaSectionLabel.setText(i18n.get("preferences.outArea.title"));
+        outputFontLabel.setText(i18n.get("preferences.outArea.font"));
+        outAreaRowsLabel.setText(i18n.get("preferences.outArea.rows"));
+        logAreaSectionLabel.setText(i18n.get("preferences.logArea.title"));
+        logFontLabel.setText(i18n.get("preferences.logArea.font"));
+        logAreaRowsLabel.setText(i18n.get("preferences.logArea.rows"));
+        saveButton.setText(i18n.get("preferences.save"));
     }
 
     private void initializeSpinners() {
@@ -155,13 +196,17 @@ public class PreferencesViewFxml {
         int logAreaRows = logAreaRowsSpinner.getValue();
 
         if (outAreaRows < 3) {
-            showAlert("Invalid Value", "Output Area rows must be at least 3");
+            showAlert(i18n.get("preferences.error.title"), i18n.get("preferences.error.outAreaRows"));
             return;
         }
         if (logAreaRows < 3) {
-            showAlert("Invalid Value", "Log Area rows must be at least 3");
+            showAlert(i18n.get("preferences.error.title"), i18n.get("preferences.error.logAreaRows"));
             return;
         }
+
+        String selectedLanguageDisplay = languageCombobox.getValue();
+        String languageTag = getLanguageTagFromDisplay(selectedLanguageDisplay);
+        preferencesController.setPreference("language-tag", languageTag.replace("_", "-"));
 
         preferencesController.setPreference("cmdLine-font", cmdFont);
         preferencesController.setPreference("outArea-font", outputFont);
@@ -170,11 +215,20 @@ public class PreferencesViewFxml {
         preferencesController.setPreference("outArea-visibleLines-num", outAreaRows);
         preferencesController.setPreference("logArea-visibleLines-num", logAreaRows);
 
-        logService.log("Preferences saved");
-        logService.log("Restart the application for changes to take effect");
+        logService.log(i18n.get("log.preferencesSaved"));
+        logService.log(i18n.get("log.restartRequired"));
 
         Stage stage = (Stage) cmdFontLabel.getScene().getWindow();
         stage.close();
+    }
+
+    private String getLanguageTagFromDisplay(String displayName) {
+        for (Map.Entry<String, String> entry : availableLanguages.entrySet()) {
+            if (entry.getValue().equals(displayName)) {
+                return entry.getKey();
+            }
+        }
+        return "en_EN";
     }
 
     private void showAlert(String title, String message) {

@@ -3,11 +3,16 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" minHeight="400" minWidth="400" spacing="15" xmlns="http://javafx.com/javafx/17.0.12"
+<VBox alignment="CENTER" minHeight="450" minWidth="400" spacing="15" xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
 
-    <!-- Command Line Preferences -->
-    <Label text="Command Line Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Label fx:id="languageSectionLabel" text="Language" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Separator/>
+    
+    <Label fx:id="languageLabel" text="Language:"/>
+    <ComboBox fx:id="languageCombobox"/>
+
+    <Label fx:id="cmdLineSectionLabel" text="Command Line Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
     <Separator/>
     
     <Label fx:id="cmdFontLabel" text="Font:"/>
@@ -16,8 +21,7 @@
     <Label fx:id="cmdColumnsLabel" text="Number of Columns:"/>
     <Spinner fx:id="cmdColumnsSpinner" editable="true" min="1" max="500" initialValue="80"/>
 
-    <!-- Output Area Preferences -->
-    <Label text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Label fx:id="outAreaSectionLabel" text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
     <Separator/>
     
     <Label fx:id="outputFontLabel" text="Font:"/>
@@ -26,8 +30,7 @@
     <Label fx:id="outAreaRowsLabel" text="Number of Visible Rows (min: 3):"/>
     <Spinner fx:id="outAreaRowsSpinner" editable="true" min="3" max="100" initialValue="4"/>
 
-    <!-- Log Area Preferences -->
-    <Label text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <Label fx:id="logAreaSectionLabel" text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
     <Separator/>
     
     <Label fx:id="logFontLabel" text="Font:"/>
