@@ -5,6 +5,8 @@ import business.FileSystem.model.InodeTable;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
+import java.util.Map;
+
 @Singleton
 public class InodeRepository implements InodeRepositoryInterface {
     private final InodeTable inodeTable;
@@ -27,5 +29,10 @@ public class InodeRepository implements InodeRepositoryInterface {
     @Override
     public void remove(int id) {
         inodeTable.removeInode(id);
+    }
+
+    @Override
+    public Map<Integer, Inode> getAll() {
+        return inodeTable.getAllInodes();
     }
 }

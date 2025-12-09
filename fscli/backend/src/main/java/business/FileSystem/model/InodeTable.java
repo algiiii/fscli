@@ -1,5 +1,6 @@
 package business.FileSystem.model;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,4 +26,7 @@ public class InodeTable {
         return inodeMap.get(id);
     }
 
+    public Map<Integer, Inode> getAllInodes() {
+        return Collections.unmodifiableMap(inodeMap);
+    }
 }

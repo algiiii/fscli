@@ -4,6 +4,7 @@ import business.FileSystem.model.FSObject;
 import com.google.inject.Inject;
 import jakarta.inject.Singleton;
 
+import java.util.Collections;
 import java.util.Map;
 
 @Singleton
@@ -34,5 +35,10 @@ public class DataStore implements DataStoreInterface {
     public String getNameByInodeId(int inode) {
         FSObject object = datastore.get(inode);
         return object.getName();
+    }
+
+    @Override
+    public Map<Integer, FSObject> getAll() {
+        return Collections.unmodifiableMap(datastore);
     }
 }
