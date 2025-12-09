@@ -15,9 +15,12 @@ import java.io.IOException;
 import java.net.URL;
 
 public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, PreferenceParser {
-    private static LogViewFxml myself;
 
-    private final IPreferencesController preferencesController = PreferencesController.getInstance();
+    private final IPreferencesController preferencesController;
+
+    public LogViewFxml(IPreferencesController preferencesController) {
+        this.preferencesController = preferencesController;
+    }
 
     private static final int PREF_INSETS_SIZE = 7;
     private static final int PREF_LOG_VIEW_ROW_COUNT = 5;
@@ -28,24 +31,6 @@ public class LogViewFxml implements UncontrolledFxView, UpdatableFxView, Prefere
     @FXML
     private TextArea logArea;
 
-    public static LogViewFxml getInstance() {
-        if (myself == null) {
-            //se c'è controller salta prossima riga, altrimenti lascia
-            myself = new LogViewFxml();
-
-            try {
-                URL fxmlUrl = OutputViewFxml.class.getResource("/log.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return myself;
-    }
 
     @Override
     public void initialize() {

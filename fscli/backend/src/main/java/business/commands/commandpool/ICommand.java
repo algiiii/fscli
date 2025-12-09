@@ -18,5 +18,5 @@ public abstract class ICommand {
     protected FileSystemService fs;
 
 
-    abstract void execute(CommandArguments arguments);
+    public abstract void execute(CommandArguments arguments);
 }

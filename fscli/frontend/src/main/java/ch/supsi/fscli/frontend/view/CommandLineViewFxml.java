@@ -5,6 +5,7 @@ import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
+import com.google.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -28,9 +29,10 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     private static CommandLineViewFxml myself;
 
-    private final IPreferencesController preferencesController = PreferencesController.getInstance();
+    private final IPreferencesController preferencesController;
 
-    private final ICommandLineController commandLineController = CommandLineController.getInstance();
+    private final ICommandLineController commandLineController;
+
 
     @FXML
     private HBox HBox_cli;
@@ -51,6 +53,11 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     @FXML
     private Button enterButton;
 
+    @Inject
+    public CommandLineViewFxml(IPreferencesController controller, ICommandLineController commandLineController) {
+        this.preferencesController = controller;
+        this.commandLineController = commandLineController;
+    }
 
     public static CommandLineViewFxml getInstance() {
         if (myself == null) {

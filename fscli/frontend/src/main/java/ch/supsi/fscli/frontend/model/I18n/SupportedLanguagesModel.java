@@ -3,6 +3,8 @@ package ch.supsi.fscli.frontend.model.I18n;
 import application.I18n.SupportedLanguagesApplication;
 import application.I18n.SupportedLanguagesApplicationInterface;
 import business.I18n.SupportedLanguagesBusiness;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,26 +13,20 @@ import java.util.List;
 import java.util.Properties;
 
 //Funziona
+@Singleton
 public class SupportedLanguagesModel implements SupportedLanguagesModelInterface {
 
     private final String supportedLanguagesPath = "/supported-languages.properties";
-    private static SupportedLanguagesModel mySelf;
-    private SupportedLanguagesApplicationInterface backEnd;
 
+    private final SupportedLanguagesApplicationInterface backEnd;
 
-    public static SupportedLanguagesModel getInstance() {
-        if (mySelf == null) {
-            mySelf = new SupportedLanguagesModel();
-            mySelf.initialize();
-        }
-
-        return mySelf;
-    }
-
-    private void initialize() {
-        backEnd = SupportedLanguagesApplication.getInstance();
+    //TODO mettere del object GUICE
+    @Inject
+    public SupportedLanguagesModel(SupportedLanguagesApplicationInterface backEnd) {
+        this.backEnd = backEnd;
 
     }
+
 
     //passa la lingue supportate al backend
     private void giveSupportedLanguages() {

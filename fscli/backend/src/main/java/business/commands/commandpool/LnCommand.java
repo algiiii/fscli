@@ -12,7 +12,7 @@ public class LnCommand extends ICommand {
 
 
     @Override
-    void execute(CommandArguments arguments) {
+    public void execute(CommandArguments arguments) {
 
         String source = arguments.getOperand(0);
         String target = arguments.getOperand(1);

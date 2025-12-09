@@ -1,9 +1,15 @@
 package business.FileSystem;
 
+import application.I18n.SupportedLanguagesApplication;
+import application.I18n.SupportedLanguagesApplicationInterface;
+import application.I18n.TranslationApplication;
+import application.I18n.TranslationApplicationInterface;
 import application.interpreter.Interpreter;
 import application.interpreter.InterpreterInterface;
 import application.parser.CommandParser;
 import application.parser.CommandParserInterface;
+import application.preferences.PreferencesApplication;
+import application.preferences.PreferencesApplicationInterface;
 import application.wildCards.WildCardExpander;
 import application.wildCards.WildCardExpanderInterface;
 import business.FileSystem.commands.*;
@@ -13,19 +19,29 @@ import business.FileSystem.core.FileSystemContext;
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.model.FSObject;
 import business.FileSystem.model.SoftLink;
+import business.I18n.SupportedLanguagesBusiness;
+import business.I18n.SupportedLanguagesBusinessInterface;
+import business.I18n.TranslationBusiness;
+import business.I18n.TranslationBusinessInterface;
 import business.commands.CommandExecutor;
 import business.commands.CommandExecutorInterface;
 import business.commands.CommandRepository;
 import business.commands.ICommandRepository;
 import business.commands.commandpool.*;
+import business.preferences.PreferencesBusiness;
+import business.preferences.PreferencesBusinessInterface;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
 import com.google.inject.Singleton;
 import com.google.inject.TypeLiteral;
+import dataaccess.I18n.TranslationDAO;
+import dataaccess.I18n.TraslationDAOInterface;
 import dataaccess.fileSystem.DataStore;
 import dataaccess.fileSystem.DataStoreInterface;
 import dataaccess.fileSystem.InodeRepository;
 import dataaccess.fileSystem.InodeRepositoryInterface;
+import dataaccess.preferences.PreferencesDataAccessInterface;
+import dataaccess.preferences.PreferencesPropertiesDataAccess;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -83,6 +99,34 @@ public class FSModule extends AbstractModule {
         bind(new TypeLiteral<Map<String, ICommand>>() {
         })
                 .toInstance(new HashMap<>());
+        ///I18N
+        bind(SupportedLanguagesApplicationInterface.class)
+                .to(SupportedLanguagesApplication.class)
+                .in(Singleton.class);
 
+        bind(SupportedLanguagesBusinessInterface.class)
+                .to(SupportedLanguagesBusiness.class)
+                .in(Singleton.class);
+        bind(TraslationDAOInterface.class)
+                .to(TranslationDAO.class)
+                .in(Singleton.class);
+
+        //PREFERENCES
+        bind(PreferencesApplicationInterface.class)
+                .to(PreferencesApplication.class)
+                .in(Singleton.class);
+
+        bind(PreferencesBusinessInterface.class)
+                .to(PreferencesBusiness.class)
+                .in(Singleton.class);
+        bind(PreferencesDataAccessInterface.class)
+                .to(PreferencesPropertiesDataAccess.class)
+                .in(Singleton.class);
+        bind(TranslationBusinessInterface.class)
+                .to(TranslationBusiness.class)
+                .in(Singleton.class);
+        bind(TranslationApplicationInterface.class)
+                .to(TranslationApplication.class)
+                .in(Singleton.class);
     }
 }

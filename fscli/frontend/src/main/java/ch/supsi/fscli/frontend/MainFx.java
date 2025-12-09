@@ -1,6 +1,8 @@
 package ch.supsi.fscli.frontend;
 
 import ch.supsi.fscli.frontend.view.*;
+import com.google.inject.Guice;
+import com.google.inject.Inject;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -11,21 +13,23 @@ import javafx.stage.Stage;
 public class MainFx extends Application {
 
     public static final String APP_TITLE = "Files System Command Line Interpreter Simulator";
-
-    private final ControlledFxView menuBarView;
-
-    private final ControlledFxView commandLineView;
-
-    private final UncontrolledFxView outputAreaView;
-    private final UncontrolledFxView logAreaView;
+    @Inject
+    private ControlledFxView menuBarView;
+    @Inject
+    private ControlledFxView commandLineView;
+    @Inject
+    private UncontrolledFxView outputAreaView;
+    @Inject
+    private UncontrolledFxView logAreaView;
 
     public MainFx() {
-        this.menuBarView = MenuBarViewFxml.getInstance();
-        this.commandLineView = CommandLineViewFxml.getInstance();
-        this.outputAreaView = OutputViewFxml.getInstance();
-        this.logAreaView = LogViewFxml.getInstance();
 
-        //Initialize not necessary! JavaFx calls them automatically!!!
+
+    }
+
+    @Override
+    public void init() {
+        Guice.createInjector(new AppModule()).injectMembers(this);
     }
 
     @Override

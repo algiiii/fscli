@@ -1,11 +1,15 @@
 package ch.supsi.fscli.frontend.view;
 
+import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+@Singleton
 public class PreferencesViewFxml {
 
     @FXML
@@ -42,11 +46,16 @@ public class PreferencesViewFxml {
     @FXML
     private Button saveButton;
 
-    private PreferencesController preferencesController;
+    private final IPreferencesController preferencesController;
+
+    @Inject
+    public PreferencesViewFxml(IPreferencesController preferencesController) {
+        this.preferencesController = preferencesController;
+    }
 
     @FXML
     public void initialize() {
-        this.preferencesController = PreferencesController.getInstance();
+
 
         cmdFontLabel.setText("Select desired font for Command Line: ");
         outputFontLabel.setText("Select desired font for Output Area: ");

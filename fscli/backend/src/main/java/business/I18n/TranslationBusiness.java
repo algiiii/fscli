@@ -1,5 +1,7 @@
 package business.I18n;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import dataaccess.I18n.TranslationDAO;
 import dataaccess.I18n.TraslationDAOInterface;
 
@@ -8,24 +10,16 @@ import java.util.List;
 import java.util.Map;
 
 //TODO devo creare la classe per caricare le default e quelle che prendo dal front-end. se sono vuote -> prima carico da DAo e poi inserisco quelle del front-end.
+@Singleton
 public class TranslationBusiness implements TranslationBusinessInterface {
-    private static TranslationBusiness mySelf;
-    private SupportedLanguagesBusinessInterface languagesManagement;
-    private TraslationDAOInterface dao;
+    private final TraslationDAOInterface dao;
+    private final SupportedLanguagesBusinessInterface languagesManagement;
     private final Map<String, Map<String, String>> translationMap = new HashMap<>();
 
-
-    public static TranslationBusiness getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationBusiness();
-            mySelf.initialize();
-        }
-        return mySelf;
-    }
-
-    private void initialize() {
-        this.dao = TranslationDAO.getInstance();
-        languagesManagement = SupportedLanguagesBusiness.getInstance();
+    @Inject
+    public TranslationBusiness(TraslationDAOInterface dao, SupportedLanguagesBusinessInterface languagesManagement) {
+        this.dao = dao;
+        this.languagesManagement = languagesManagement;
     }
 
     // serve per salvare le lingue e poterle mandare al dao

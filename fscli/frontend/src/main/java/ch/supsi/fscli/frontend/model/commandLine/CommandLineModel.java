@@ -5,28 +5,24 @@ import business.FileSystem.FSModule;
 import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
+import com.google.inject.Singleton;
+import org.checkerframework.checker.signature.qual.SignatureUnknown;
 
+@Singleton
 public class CommandLineModel implements ICommandLineModel {
 
-    private Injector injector;
+
+    private final InterpreterInterface interpreterInterface;
 
     @Inject
-    private final InterpreterInterface commandLineApplication;
+    public CommandLineModel(InterpreterInterface interpreterInterface) {
 
-    //TODO
-    public CommandLineModel() {
-        injector = Guice.createInjector(new FSModule());
-        commandLineApplication = injector.getInstance(InterpreterInterface.class);
+        this.interpreterInterface = interpreterInterface;
     }
 
-    private void initialize() {
-        //da valutare se mettere qui i comandi disponibili passando una mappa
-        //pro: è nel front, quindi relativo all'applicazione
-        //contro: tutta l'implementazione dei comandi deve rimanere in front
-    }
 
     @Override
     public void sendCommand(String entireCommand) {
-        commandLineApplication.exectuteRequest(entireCommand);
+        interpreterInterface.exectuteRequest(entireCommand);
     }
 }

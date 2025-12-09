@@ -1,18 +1,16 @@
 package business.I18n;
 
+import com.google.inject.Singleton;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class SupportedLanguagesBusiness implements SupportedLanguagesBusinessInterface {
-    private static SupportedLanguagesBusiness mySelf;
     private List<String> supportedLanguages;
 
-    public static SupportedLanguagesBusiness getInstance() {
-        if (mySelf == null) {
-            mySelf = new SupportedLanguagesBusiness();
-
-        }
-        return mySelf;
+    public SupportedLanguagesBusiness() {
+        // Inizializzazione se necessaria, altrimenti vuoto
     }
 
     //devono essere richiamate da front-end per fare in modo che le funzioni vengano chiamate, quindi non sia null.

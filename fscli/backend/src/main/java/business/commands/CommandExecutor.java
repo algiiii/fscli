@@ -20,6 +20,7 @@ public class CommandExecutor implements CommandExecutorInterface {
     @Override
     public void execute(List<String> argouments) {
         String commandName = argouments.get(0);
+        ICommand command;
 
         List<String> args = argouments.subList(1, argouments.size());
 
@@ -27,12 +28,12 @@ public class CommandExecutor implements CommandExecutorInterface {
             throw new RuntimeException("comando non esiste");
 
         try {
-            ICommand command = repository.getCommand(commandName);
-        } catch (CommandNotFoundException e) {
-            //qui ci vuole
+            command = repository.getCommand(commandName);
 
             CommandArguments commandArguments = new CommandArguments(argouments);
-
+            command.execute(commandArguments);
+        } catch (CommandNotFoundException e) {
+            //Capire cosa mettere
 
         }
 
