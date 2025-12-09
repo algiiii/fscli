@@ -11,6 +11,8 @@ public interface FileSystemPersistenceInterface {
 
     boolean hasUnsavedChanges();
 
+    void markAsModified();
+
     File getCurrentFile();
 
     void setCurrentFile(File file);
