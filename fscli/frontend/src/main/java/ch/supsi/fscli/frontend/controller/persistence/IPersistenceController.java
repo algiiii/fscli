@@ -15,5 +15,9 @@ public interface IPersistenceController {
     boolean hasFileSystem();
 
     boolean hasCurrentFile();
+
+    boolean hasUnsavedChanges();
+
+    void markAsModified();
 }
 

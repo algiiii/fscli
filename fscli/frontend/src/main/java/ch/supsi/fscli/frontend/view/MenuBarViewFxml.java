@@ -104,7 +104,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
         this.saveAsMenuItem.setOnAction(event -> handleSaveAs());
 
-        this.saveMenuItem.setDisable(false);
+        this.saveMenuItem.setDisable(!persistenceController.hasCurrentFile());
         this.saveAsMenuItem.setDisable(false);
 
         this.quitMenuItem.setOnAction(event -> handleExit());
@@ -161,25 +161,67 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     private void handleExit() {
-        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmationAlert.setTitle(i18n.get("dialog.exit.title"));
-        confirmationAlert.setHeaderText(i18n.get("dialog.exit.header"));
-        confirmationAlert.setContentText(i18n.get("dialog.exit.content"));
+        if (persistenceController.hasUnsavedChanges()) {
+            Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmationAlert.setTitle(i18n.get("dialog.exit.title"));
+            confirmationAlert.setHeaderText(i18n.get("dialog.exit.unsaved.header"));
+            confirmationAlert.setContentText(i18n.get("dialog.exit.unsaved.content"));
 
-        ButtonType exitButton = new ButtonType(i18n.get("dialog.exit.button.exit"));
-        ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
+            ButtonType saveAndExitButton = new ButtonType(i18n.get("dialog.exit.button.saveAndExit"));
+            ButtonType exitButton = new ButtonType(i18n.get("dialog.exit.button.exitWithoutSave"));
+            ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
+            confirmationAlert.getButtonTypes().setAll(saveAndExitButton, exitButton, cancelButton);
 
-        confirmationAlert.showAndWait().ifPresent(response -> {
-            if (response == exitButton) {
-                Stage stage = (Stage) menuBar.getScene().getWindow();
-                stage.close();
-            }
-        });
+            confirmationAlert.showAndWait().ifPresent(response -> {
+                if (response == saveAndExitButton) {
+                    if (persistenceController.hasCurrentFile()) {
+                        persistenceController.save();
+                    } else {
+                        handleSaveAs();
+                    }
+                    Stage stage = (Stage) menuBar.getScene().getWindow();
+                    stage.close();
+                } else if (response == exitButton) {
+                    Stage stage = (Stage) menuBar.getScene().getWindow();
+                    stage.close();
+                }
+            });
+        } else {
+            Stage stage = (Stage) menuBar.getScene().getWindow();
+            stage.close();
+        }
     }
 
     private void handleOpen() {
+        if (persistenceController.hasUnsavedChanges()) {
+            Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmationAlert.setTitle(i18n.get("dialog.open.unsaved.title"));
+            confirmationAlert.setHeaderText(i18n.get("dialog.open.unsaved.header"));
+            confirmationAlert.setContentText(i18n.get("dialog.open.unsaved.content"));
+
+            ButtonType saveFirstButton = new ButtonType(i18n.get("dialog.open.unsaved.button.saveFirst"));
+            ButtonType continueButton = new ButtonType(i18n.get("dialog.open.unsaved.button.continue"));
+            ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
+
+            confirmationAlert.getButtonTypes().setAll(saveFirstButton, continueButton, cancelButton);
+
+            var result = confirmationAlert.showAndWait();
+            if (result.isPresent()) {
+                if (result.get() == saveFirstButton) {
+                    if (persistenceController.hasCurrentFile()) {
+                        persistenceController.save();
+                    } else {
+                        handleSaveAs();
+                    }
+                } else if (result.get() == cancelButton) {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle(i18n.get("dialog.open.title"));
         fileChooser.getExtensionFilters().addAll(
@@ -195,6 +237,7 @@ public class MenuBarViewFxml implements ControlledFxView {
             if (success) {
                 logService.log(i18n.get("log.fileLoaded", file.getName()));
                 showInfoAlert(i18n.get("dialog.open.success.title"), i18n.get("dialog.open.success.message", file.getAbsolutePath()));
+                saveMenuItem.setDisable(false);
             } else {
                 logService.log(i18n.get("log.fileLoadFailed", file.getName()));
                 showErrorAlert(i18n.get("dialog.open.error.title"), i18n.get("dialog.open.error.message"));
@@ -238,6 +281,7 @@ public class MenuBarViewFxml implements ControlledFxView {
             if (success) {
                 logService.log(i18n.get("log.fileSaved", file.getName()));
                 showInfoAlert(i18n.get("dialog.save.success.title"), i18n.get("dialog.save.success.message", file.getAbsolutePath()));
+                saveMenuItem.setDisable(false);
             } else {
                 logService.log(i18n.get("log.fileSaveFailed"));
                 showErrorAlert(i18n.get("dialog.save.error.title"), i18n.get("dialog.save.error.message"));

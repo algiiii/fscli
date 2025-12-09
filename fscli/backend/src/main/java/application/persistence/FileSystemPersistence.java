@@ -56,6 +56,7 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
         this.currentFile = file;
     }
 
+    @Override
     public void markAsModified() {
         this.hasUnsavedChanges = true;
     }

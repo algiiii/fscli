@@ -55,5 +55,10 @@ public class PersistenceModel implements IPersistenceModel {
     public boolean hasUnsavedChanges() {
         return persistence.hasUnsavedChanges();
     }
+
+    @Override
+    public void markAsModified() {
+        persistence.markAsModified();
+    }
 }
 
