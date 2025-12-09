@@ -2,9 +2,6 @@ package business.FileSystem;
 
 import business.FileSystem.dto.FileSystemDTO;
 
-import java.io.File;
-import java.io.IOException;
-
 public interface FileSystemService {
 
     void mkdir(String path);
@@ -28,10 +25,6 @@ public interface FileSystemService {
     void createSoftLink(String sourcePath, String destPath);
 
     FileSystemDTO exportFileSystem();
-
-    void saveToFile(File file) throws IOException;
-
-    void loadFromFile(File file) throws IOException;
 
     void importFileSystem(FileSystemDTO dto);
 
