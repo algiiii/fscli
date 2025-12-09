@@ -4,6 +4,8 @@ import application.interpreter.Interpreter;
 import application.interpreter.InterpreterInterface;
 import application.parser.CommandParser;
 import application.parser.CommandParserInterface;
+import application.persistence.FileSystemPersistence;
+import application.persistence.FileSystemPersistenceInterface;
 import application.wildCards.WildCardExpander;
 import application.wildCards.WildCardExpanderInterface;
 import business.FileSystem.commands.*;
@@ -12,7 +14,6 @@ import business.FileSystem.core.CommandRegistryInterface;
 import business.FileSystem.core.FileSystemContext;
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.model.FSObject;
-import business.FileSystem.model.SoftLink;
 import business.commands.CommandExecutor;
 import business.commands.CommandExecutorInterface;
 import business.commands.CommandRepository;
@@ -62,6 +63,9 @@ public class FSModule extends AbstractModule {
         bind(RemoveFileInterface.class).to(RemoveFile.class).in(Singleton.class);
         //MAIN
         bind(FileSystemService.class).to(FileSystem.class).in(Singleton.class);
+
+        //PERSISTENCE
+        bind(FileSystemPersistenceInterface.class).to(FileSystemPersistence.class).in(Singleton.class);
 
         //all commands
         bind(CdCommand.class).in(Scopes.SINGLETON);
