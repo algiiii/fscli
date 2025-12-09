@@ -41,4 +41,9 @@ public class DataStore implements DataStoreInterface {
     public Map<Integer, FSObject> getAll() {
         return Collections.unmodifiableMap(datastore);
     }
+
+    @Override
+    public void clear() {
+        datastore.clear();
+    }
 }

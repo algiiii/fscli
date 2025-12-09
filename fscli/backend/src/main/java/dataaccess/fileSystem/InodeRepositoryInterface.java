@@ -12,4 +12,6 @@ public interface InodeRepositoryInterface {
     void remove(int id);
 
     Map<Integer, Inode> getAll();
+
+    void clear();
 }

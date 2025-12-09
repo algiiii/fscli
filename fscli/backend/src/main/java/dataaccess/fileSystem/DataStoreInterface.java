@@ -14,4 +14,6 @@ public interface DataStoreInterface {
     String getNameByInodeId(int inode);
 
     Map<Integer, FSObject> getAll();
+
+    void clear();
 }

@@ -14,6 +14,12 @@ public class Inode {
         generalId++;
     }
 
+    public Inode(int id, FSType type, int linkCount) {
+        this.id = id;
+        this.type = type;
+        this.linkCount = linkCount;
+    }
+
     public int getId() {
         return id;
     }

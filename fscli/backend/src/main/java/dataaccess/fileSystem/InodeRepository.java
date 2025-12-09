@@ -35,4 +35,9 @@ public class InodeRepository implements InodeRepositoryInterface {
     public Map<Integer, Inode> getAll() {
         return inodeTable.getAllInodes();
     }
+
+    @Override
+    public void clear() {
+        inodeTable.clear();
+    }
 }
