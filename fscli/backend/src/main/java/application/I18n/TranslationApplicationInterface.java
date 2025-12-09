@@ -1,8 +1,11 @@
 package application.I18n;
 
+import com.google.inject.ImplementedBy;
+
 import java.util.List;
 import java.util.Map;
 
+@ImplementedBy(TranslationApplication.class)
 public interface TranslationApplicationInterface {
 
 
