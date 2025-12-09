@@ -1,18 +1,25 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
+import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
+import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
 public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
+
+    private final IPersistenceController persistenceController = PersistenceController.getInstance();
+
     @FXML
     private MenuBar menuBar;
 
@@ -78,12 +85,15 @@ public class MenuBarViewFxml implements ControlledFxView {
      * Initializes all menu items behaviour, adding event listeners for each of them
      */
     private void createBehaviour() {
-        /*
-        this.newMenuItem.setOnAction(event -> gameService.newGame());
-        this.saveMenuItem.setOnAction(event -> gameService.saveGame(gameModel));
-        this.saveAsMenuItem.setOnAction(event -> gameService.saveGameAs(gameModel, this.getNode().getScene().getWindow()));
-        this.openMenuItem.setOnAction(event -> gameService.openGame(this.getNode().getScene().getWindow()));
-        */
+        // Save
+        this.saveMenuItem.setOnAction(event -> handleSave());
+
+        // Save As
+        this.saveAsMenuItem.setOnAction(event -> handleSaveAs());
+
+        // Enable save menu items since filesystem is always available
+        this.saveMenuItem.setDisable(false);
+        this.saveAsMenuItem.setDisable(false);
 
         // Quit/Exit
         this.quitMenuItem.setOnAction(event -> handleExit());
@@ -170,11 +180,74 @@ public class MenuBarViewFxml implements ControlledFxView {
         });
     }
 
+    /**
+     * Handles the Save menu action.
+     * If a file is already associated, saves to that file.
+     * Otherwise, opens the Save As dialog.
+     */
+    private void handleSave() {
+        if (persistenceController.hasCurrentFile()) {
+            boolean success = persistenceController.save();
+            if (success) {
+                showInfoAlert("Save Successful", "Filesystem saved successfully.");
+            } else {
+                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+            }
+        } else {
+            // No current file, fall back to Save As
+            handleSaveAs();
+        }
+    }
+
+    /**
+     * Handles the Save As menu action.
+     * Opens a file chooser dialog to select the save location.
+     */
+    private void handleSaveAs() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Filesystem As");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+        fileChooser.setInitialFileName("filesystem.json");
+
+        Stage stage = (Stage) menuBar.getScene().getWindow();
+        File file = fileChooser.showSaveDialog(stage);
+
+        if (file != null) {
+            // Ensure .json extension if not present
+            if (!file.getName().toLowerCase().endsWith(".json")) {
+                file = new File(file.getAbsolutePath() + ".json");
+            }
+
+            boolean success = persistenceController.saveToFile(file);
+            if (success) {
+                showInfoAlert("Save Successful", "Filesystem saved to:\n" + file.getAbsolutePath());
+            } else {
+                showErrorAlert("Save Failed", "Failed to save filesystem. Please try again.");
+            }
+        }
+    }
+
+    private void showInfoAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showErrorAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 
     @Override
     public Node getNode() {
         return this.menuBar;
     }
-
-
 }
