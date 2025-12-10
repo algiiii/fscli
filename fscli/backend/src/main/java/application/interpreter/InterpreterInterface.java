@@ -7,5 +7,6 @@ public interface InterpreterInterface {
 
     void exectuteRequest(String rawCommand);
 
+    void addErrorObserver(ErrorObserver observer);
 
 }
