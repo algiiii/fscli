@@ -6,21 +6,21 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
-public class I18nService {
+public class I18nService implements II18nService {
 
-    private static I18nService instance;
+    private static I18nService myself;
     private ResourceBundle bundle;
     private Locale currentLocale;
 
-    private I18nService() {
+    protected I18nService() {
         loadLanguage();
     }
 
     public static I18nService getInstance() {
-        if (instance == null) {
-            instance = new I18nService();
+        if (myself == null) {
+            myself = new I18nService();
         }
-        return instance;
+        return myself;
     }
 
     private void loadLanguage() {
@@ -46,11 +46,11 @@ public class I18nService {
                 return pref.toString();
             }
         } catch (Exception e) {
-            // ignore
         }
         return "en-EN";
     }
 
+    @Override
     public String get(String key) {
         try {
             return bundle.getString(key);
@@ -59,17 +59,19 @@ public class I18nService {
         }
     }
 
+    @Override
     public String get(String key, Object... args) {
         String pattern = get(key);
         return String.format(pattern, args);
     }
 
+    @Override
     public Locale getCurrentLocale() {
         return currentLocale;
     }
 
+    @Override
     public String getCurrentLanguageTag() {
         return currentLocale.toLanguageTag().replace("-", "_");
     }
 }
-

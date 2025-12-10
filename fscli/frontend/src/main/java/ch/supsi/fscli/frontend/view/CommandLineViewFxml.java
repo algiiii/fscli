@@ -5,6 +5,7 @@ import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.service.I18nService;
+import ch.supsi.fscli.frontend.service.II18nService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -31,7 +32,7 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
     private final IPreferencesController preferencesController = PreferencesController.getInstance();
     private final ICommandLineController commandLineController = CommandLineController.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final II18nService i18n = I18nService.getInstance();
 
     @FXML
     private HBox HBox_cli;
