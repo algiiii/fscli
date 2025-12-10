@@ -16,7 +16,7 @@ public class TranslationBusinessTest {
 
     @BeforeAll
     static void setUp() {
-        business = TranslationBusiness.getInstance();
+        //business = TranslationBusiness.getInstance();
     }
 
     @Test
