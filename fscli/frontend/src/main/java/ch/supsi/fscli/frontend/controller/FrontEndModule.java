@@ -9,18 +9,25 @@ import ch.supsi.fscli.frontend.model.commandLine.CommandLineModel;
 import ch.supsi.fscli.frontend.model.commandLine.ErrorModel;
 import ch.supsi.fscli.frontend.model.commandLine.ICommandLineModel;
 import ch.supsi.fscli.frontend.model.commandLine.IModelError;
+import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
+import ch.supsi.fscli.frontend.model.preferences.PreferencesModel;
 import com.google.inject.AbstractModule;
 
 public class FrontEndModule extends AbstractModule {
     @Override
     protected void configure() {
 
-
+        //model Error
         bind(IModelError.class).to(ErrorModel.class);
+        //CommandLine
         bind(ICommandLineModel.class).to(CommandLineModel.class);
         bind(ICommandLineController.class).to(CommandLineController.class);
 
+        //supported languages
         bind(ISupportedLanguagesModel.class).to(SupportedLanguagesModel.class);
+
+        //preferences
+        bind(IPreferencesModel.class).to(PreferencesModel.class);
 
     }
 }
