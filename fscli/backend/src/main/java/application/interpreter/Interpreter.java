@@ -18,6 +18,8 @@ public class Interpreter implements InterpreterInterface {
     private final WildCardExpanderInterface wildCard;
     private final CommandExecutorInterface executor;
 
+    private final List<ErrorObserver> observers = new ArrayList<>();
+
     @Inject
     public Interpreter(CommandParserInterface parser, WildCardExpanderInterface wildCard, CommandExecutorInterface excutor) {
         this.parser = parser;
@@ -36,5 +38,16 @@ public class Interpreter implements InterpreterInterface {
             System.out.println(e.getMessage());
         }
 
+    }
+
+    @Override
+    public void addErrorObserver(ErrorObserver observer) {
+        this.observers.add(observer);
+
+    }
+
+    private void notifyObserver(String message) {
+        for (ErrorObserver e : observers)
+            e.onError(message);
     }
 }
