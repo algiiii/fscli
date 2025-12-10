@@ -4,6 +4,7 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import exceptions.FSException;
+import exceptions.FSExceptionWrapper;
 import exceptions.NotADirectoryException;
 import exceptions.PathNotFoundException;
 import jakarta.inject.Singleton;
@@ -16,7 +17,11 @@ public class CreateDirectory extends AbstractCommand implements CreateDirectoryI
         String dirName = pathResolver.getFileName(path);
         // 1. Cerco il parent
         Inode parentDirInode = null;
-        parentDirInode = pathResolver.resolveOrThrow(parentPath, context.getCwd());
+        try {
+            parentDirInode = pathResolver.resolveOrThrow(parentPath, context.getCwd());
+        } catch (FSException e) {
+            throw FSExceptionWrapper.wrapFS("mkdir", path, e);
+        }
 
 
         //L'inode della nuova directory

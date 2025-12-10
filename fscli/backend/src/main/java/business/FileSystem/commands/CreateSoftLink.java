@@ -5,6 +5,7 @@ import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import business.FileSystem.model.SoftLink;
 import exceptions.FSException;
+import exceptions.FSExceptionWrapper;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -23,7 +24,12 @@ public class CreateSoftLink extends AbstractCommand implements CreateSoftLinkInt
 
         inodeRepo.add(inode);
         dataStore.add(inode.getId(), link);
-        Inode parentInode = pathResolver.resolveOrThrow(parentPath, context.getCwd());
+        Inode parentInode = null;
+        try {
+            parentInode = pathResolver.resolveOrThrow(parentPath, context.getCwd());
+        } catch (FSException e) {
+            throw FSExceptionWrapper.wrapFS("ln -s", parentPath, e);
+        }
         Directory parentDir = (Directory) dataStore.get(parentInode.getId());
         parentDir.addNewEntry(linkName, inode.getId());
     }

@@ -4,6 +4,7 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import exceptions.FSException;
+import exceptions.FSExceptionWrapper;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -11,20 +12,19 @@ public class CreateHardLink extends AbstractCommand implements CreateHardLinkInt
 
     @Override
     public void execute(String sourcePath, String destPath) throws FSException {
-        Inode sourceInode = pathResolver.resolveOrThrow(sourcePath, context.getCwd());
-        if (sourceInode == null) {
-            throw new RuntimeException("ln: failed to access: " + sourcePath + ": no such file or directory");
-        }
-
-        if (sourceInode.getType() == FSType.DIRECTORY) {
-            throw new RuntimeException("ln: " + sourcePath + ": Is a directory (hard link not allowed)");
+        Inode sourceInode = null;
+        try {
+            sourceInode = pathResolver.resolveOrThrow(sourcePath, context.getCwd());
+        } catch (FSException e) {
+            throw FSExceptionWrapper.wrapFS("ln", sourcePath, e);
         }
         String targetDirName = pathResolver.getParentPath(destPath);
         String targetFileName = pathResolver.getFileName(destPath);
-        Inode targetInode = pathResolver.resolveOrThrow(destPath, context.getCwd());
-
-        if (targetInode == null || targetInode.getType() != FSType.DIRECTORY) {
-            throw new RuntimeException("ln: target directory does not exist");
+        Inode targetInode = null;
+        try {
+            targetInode = pathResolver.resolveOrThrow(destPath, context.getCwd());
+        } catch (FSException e) {
+            throw FSExceptionWrapper.wrapFS("ln", destPath, e);
         }
 
         Directory dir = (Directory) dataStore.get(targetInode.getId());

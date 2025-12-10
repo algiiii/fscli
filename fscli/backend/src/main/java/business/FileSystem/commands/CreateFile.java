@@ -5,6 +5,7 @@ import business.FileSystem.model.FSType;
 import business.FileSystem.model.File;
 import business.FileSystem.model.Inode;
 import exceptions.FSException;
+import exceptions.FSExceptionWrapper;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -14,9 +15,12 @@ public class CreateFile extends AbstractCommand implements CreateFileInterface {
     public void execute(String path) throws FSException {
         String parentPath = pathResolver.getParentPath(path);
         String fileName = pathResolver.getFileName(path);
-        Inode parentDir = pathResolver.resolveOrThrow(parentPath, context.getCwd());
-        if (parentDir.getType() != FSType.DIRECTORY)
-            throw new RuntimeException("touch: stai cercando di creare un file in una non directory");
+        Inode parentDir = null;
+        try {
+            parentDir = pathResolver.resolveOrThrow(parentPath, context.getCwd());
+        } catch (FSException e) {
+            throw FSExceptionWrapper.wrapFS("touch", path, e);
+        }
 
         String[] split = pathResolver.splitFileName(fileName);
         File currentFile = new File(split[0], split[1]);

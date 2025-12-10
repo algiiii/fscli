@@ -8,6 +8,7 @@ import jakarta.inject.Singleton;
 @Singleton
 public class PWD extends AbstractCommand implements PWDInterface {
 
+    //IN THIS CLASS, THE EXCEPTIONS ARE WAY MORE "SERIOUS", SO WE DO NOT WANT TO CATCH THEM
     @Override
     public String execute() throws FSException {
         if (context.getRootInode() == context.getCwd()) {
