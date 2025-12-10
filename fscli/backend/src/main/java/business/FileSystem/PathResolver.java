@@ -5,7 +5,7 @@ import dataaccess.fileSystem.DataStore;
 import dataaccess.fileSystem.DataStoreInterface;
 import dataaccess.fileSystem.InodeRepositoryInterface;
 import exceptions.FSException;
-import exceptions.FileNotFoundException;
+import exceptions.NoSuchFileOrDirectory;
 import exceptions.NotADirectoryException;
 import exceptions.PathNotFoundException;
 import jakarta.inject.Inject;
@@ -67,7 +67,7 @@ public class PathResolver implements PathResolverService {
     }
 
     @Override
-    public Inode resolvePath(String path, int startingInodeId) {
+    public Inode resolvePath(String path, int startingInodeId) throws FSException {
         if (path.startsWith("/")) {
             return resolveAbsolutePath(path);
         }
@@ -75,7 +75,7 @@ public class PathResolver implements PathResolverService {
         return resolveRelativePath(path, startingInodeId);
     }
 
-    private Inode resolveRelativePath(String path, int startingInodeId) {
+    private Inode resolveRelativePath(String path, int startingInodeId) throws FSException {
         String normalized = normalizePath(path);
         StringTokenizer tokenizer = new StringTokenizer(normalized, "/");
 
@@ -85,26 +85,19 @@ public class PathResolver implements PathResolverService {
         while (tokenizer.hasMoreTokens()) {
             String component = tokenizer.nextToken();
 
+            currentInodeId = resolvePathComponent(currentInodeId, component);
 
-            try {
-                currentInodeId = resolvePathComponent(currentInodeId, component);
-            } catch (FSException e) {
-                //log service --> mostra errore
-                return null;
-            }
-            /*
             if (currentInodeId == -1) {
                 return null;
                 // throw new RuntimeException("non esiste l'inode");
 
             }
-             */
         }
         return inodeTable.get(currentInodeId);
     }
 
 
-    private Inode resolveAbsolutePath(String path) {
+    private Inode resolveAbsolutePath(String path) throws FSException {
         if (path.equals("/"))
             return inodeTable.get(rootInodeId);
 
@@ -116,18 +109,11 @@ public class PathResolver implements PathResolverService {
         while (tokenizer.hasMoreTokens()) {
             String c = tokenizer.nextToken();
 
-            try {
-                currentINodeId = resolvePathComponent(currentINodeId, c);
-            } catch (FSException e) {
-                //log service --> mostra errore
-                return null;
-            }
-            /*
+            currentINodeId = resolvePathComponent(currentINodeId, c);
+
             if (currentINodeId == -1) {
                 return null;
             }
-            */
-
         }
 
         return inodeTable.get(currentINodeId);
@@ -141,7 +127,7 @@ public class PathResolver implements PathResolverService {
 
         Directory directory = (Directory) dataStore.get(currentInodeId);
         if (directory == null) {
-            throw new PathNotFoundException("Directory inesistente,PathResolver");
+            throw new NoSuchFileOrDirectory("Directory inesistente,PathResolver");
         }
 
         // "." resta nella directory corrente
@@ -180,7 +166,7 @@ public class PathResolver implements PathResolverService {
     }
 
     @Override
-    public Inode resolveOrThrow(String path, int cwd) throws PathNotFoundException {
+    public Inode resolveOrThrow(String path, int cwd) throws FSException {
         Inode inode = resolvePath(path, cwd);
         if (inode == null) {
             throw new PathNotFoundException("Percorso non trovato : " + path);
