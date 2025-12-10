@@ -1,9 +1,12 @@
 package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
+import ch.supsi.fscli.frontend.controller.IApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
 import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
 import ch.supsi.fscli.frontend.service.I18nService;
+import ch.supsi.fscli.frontend.service.II18nService;
+import ch.supsi.fscli.frontend.service.ILogService;
 import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,8 +24,8 @@ public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
 
     private final IPersistenceController persistenceController = PersistenceController.getInstance();
-    private final LogService logService = LogService.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final ILogService logService = LogService.getInstance();
+    private final II18nService i18n = I18nService.getInstance();
 
     @FXML
     private MenuBar menuBar;
@@ -145,7 +148,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     private void showAboutDialog() {
-        ApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
+        IApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
 
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle(i18n.get("dialog.about.title"));

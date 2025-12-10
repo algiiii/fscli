@@ -2,6 +2,8 @@ package ch.supsi.fscli.frontend.view;
 
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
 import ch.supsi.fscli.frontend.service.I18nService;
+import ch.supsi.fscli.frontend.service.II18nService;
+import ch.supsi.fscli.frontend.service.ILogService;
 import ch.supsi.fscli.frontend.service.LogService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -13,8 +15,8 @@ import java.util.Map;
 
 public class PreferencesViewFxml {
 
-    private final LogService logService = LogService.getInstance();
-    private final I18nService i18n = I18nService.getInstance();
+    private final ILogService logService = LogService.getInstance();
+    private final II18nService i18n = I18nService.getInstance();
 
     private final Map<String, String> availableLanguages = new LinkedHashMap<>();
 

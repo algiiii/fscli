@@ -6,7 +6,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Properties;
 
-public class ApplicationInfoController {
+public class ApplicationInfoController implements IApplicationInfoController {
     private static ApplicationInfoController instance;
 
     private final Properties properties;
@@ -43,14 +43,17 @@ public class ApplicationInfoController {
         properties.setProperty("developers", "UNKNOWN");
     }
 
+    @Override
     public String getApplicationName() {
         return properties.getProperty("application.name", "Unknown Application");
     }
 
+    @Override
     public String getVersion() {
         return properties.getProperty("application.version", "UNKNOWN");
     }
 
+    @Override
     public String getBuildTimestamp() {
         String timestamp = properties.getProperty("build.timestamp", "UNKNOWN");
         return formatTimestamp(timestamp);
@@ -66,6 +69,7 @@ public class ApplicationInfoController {
         }
     }
 
+    @Override
     public String getDevelopersString() {
         return properties.getProperty("developers", "UNKNOWN");
     }

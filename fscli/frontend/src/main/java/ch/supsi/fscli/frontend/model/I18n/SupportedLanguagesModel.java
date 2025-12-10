@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Properties;
 
 //Funziona
-public class SupportedLanguagesModel implements SupportedLanguagesModelInterface {
+public class SupportedLanguagesModel implements ISupportedLanguagesModel {
 
     private final String supportedLanguagesPath = "/supported-languages.properties";
     private static SupportedLanguagesModel mySelf;

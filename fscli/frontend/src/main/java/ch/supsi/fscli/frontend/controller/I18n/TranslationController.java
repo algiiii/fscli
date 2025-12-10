@@ -1,15 +1,11 @@
 package ch.supsi.fscli.frontend.controller.I18n;
 
+import ch.supsi.fscli.frontend.model.I18n.ITranslationModel;
 import ch.supsi.fscli.frontend.model.I18n.TranslationModel;
-import ch.supsi.fscli.frontend.model.I18n.TranslationModelInterface;
 
-
-import java.util.*;
-import java.util.stream.Collectors;
-
-public class TranslationController {
+public class TranslationController implements ITranslationController {
     private static TranslationController mySelf;
-    private TranslationModelInterface model;
+    private ITranslationModel model;
 
 
     private static TranslationController getInstance() {
@@ -25,5 +21,7 @@ public class TranslationController {
         this.model = TranslationModel.getInstance();
     }
 
-
+    @Override
+    public void readTranslations() {
+    }
 }
