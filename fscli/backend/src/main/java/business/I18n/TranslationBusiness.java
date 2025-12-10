@@ -1,40 +1,38 @@
 package business.I18n;
 
-import dataaccess.I18n.TranslationDAO;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import dataaccess.I18n.TraslationDAOInterface;
+import business.I18n.SupportedLanguagesBusinessInterface;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//TODO devo creare la classe per caricare le default e quelle che prendo dal front-end. se sono vuote -> prima carico da DAo e poi inserisco quelle del front-end.
+@Singleton
 public class TranslationBusiness implements TranslationBusinessInterface {
-    private static TranslationBusiness mySelf;
-    private SupportedLanguagesBusinessInterface languagesManagement;
-    private TraslationDAOInterface dao;
+
+    private final SupportedLanguagesBusinessInterface languagesManagement;
+    private final TraslationDAOInterface dao;
     private final Map<String, Map<String, String>> translationMap = new HashMap<>();
 
+    // Guice inietterà qui le implementazioni concrete configurate nel Modulo
+    @Inject
+    public TranslationBusiness(SupportedLanguagesBusinessInterface languagesManagement, TraslationDAOInterface dao) {
+        this.languagesManagement = languagesManagement;
+        this.dao = dao;
 
-    public static TranslationBusiness getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationBusiness();
-            mySelf.initialize();
-        }
-        return mySelf;
+        // Inizializza la mappa appena il Singleton viene creato
+        setUpTranslationMap();
     }
 
-    private void initialize() {
-        this.dao = TranslationDAO.getInstance();
-        languagesManagement = SupportedLanguagesBusiness.getInstance();
-    }
-
-    // serve per salvare le lingue e poterle mandare al dao
     private List<String> loadSupportedLanguages() {
         return languagesManagement.getSupportedLanguages();
     }
 
-
     public void insertNewMap(Map<String, Map<String, String>> map) {
+        if (map == null) return; // Controllo di sicurezza
+
         for (Map.Entry<String, Map<String, String>> entry : map.entrySet()) {
             String outerkey = entry.getKey();
             Map<String, String> sourceInner = entry.getValue();
@@ -47,7 +45,6 @@ public class TranslationBusiness implements TranslationBusinessInterface {
                     }
             );
         }
-
     }
 
     private void setUpTranslationMap() {
@@ -56,13 +53,11 @@ public class TranslationBusiness implements TranslationBusinessInterface {
     }
 
     private void updateDAOLanguages() {
-
         dao.setSupportedLanguages(loadSupportedLanguages());
     }
 
     private void loadDefaultTranslationFromBackEnd() {
         insertNewMap(dao.populateLocalization());
-
     }
 
     @Override
@@ -72,14 +67,13 @@ public class TranslationBusiness implements TranslationBusinessInterface {
 
     @Override
     public String getSpecificTranslation(String language, String label) {
-        setUpTranslationMap();
-
+        // NOTA: Ho rimosso la chiamata a setUpTranslationMap() da qui.
+        // Essendo un Singleton, i dati vengono caricati una volta sola nel costruttore.
+        // Se la lasciassi qui, ricaricheresti tutto il DB ogni volta che chiedi una traduzione (poco performante).
 
         Map<String, String> translations = translationMap.get(language);
         if (translations == null)
             return "???" + label + "???";
         return translations.getOrDefault(label, "??? " + label + " ???");
     }
-
-
 }
