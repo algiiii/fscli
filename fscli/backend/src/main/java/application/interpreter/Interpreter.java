@@ -31,8 +31,9 @@ public class Interpreter implements InterpreterInterface {
     public void exectuteRequest(String rawCommand) {
         List<String> rawTokens = parser.parse(rawCommand);
         //TODO capire come gestire se vuoto
-        List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
         try {
+            List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
+
             executor.execute(readyTokens);
         } catch (FSException | CommandNotFoundException e) {
             System.out.println(e.getMessage());
