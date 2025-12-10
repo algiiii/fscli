@@ -1,12 +1,15 @@
 package business.FileSystem;
 
 import business.FileSystem.model.Inode;
+import com.google.inject.ImplementedBy;
+import exceptions.FSException;
 import exceptions.PathNotFoundException;
 
+@ImplementedBy(PathResolver.class)
 public interface PathResolverService {
-    Inode resolveOrThrow(String path, int cwd) throws PathNotFoundException;
+    Inode resolveOrThrow(String path, int cwd) throws FSException;
 
-    Inode resolvePath(String path, int cwd) throws PathNotFoundException;
+    Inode resolvePath(String path, int cwd) throws FSException;
 
     void setRootInodeId(int rootInodeId);
 
