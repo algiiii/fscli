@@ -8,15 +8,41 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.testfx.api.FxAssert.verifyThat;
 import static org.testfx.matcher.base.NodeMatchers.isVisible;
 
 public class PreferencesUITest extends BaseUITest {
+
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String PREF_DIR = ".customFileSystem";
+    private static final String PREF_FILE = "preferences.properties";
+
+    private Path getPreferencesFilePath() {
+        return Path.of(USER_HOME, PREF_DIR, PREF_FILE);
+    }
+
+    private Properties readPreferencesFile() {
+        Properties props = new Properties();
+        Path prefPath = getPreferencesFilePath();
+        if (Files.exists(prefPath)) {
+            try (FileInputStream fis = new FileInputStream(prefPath.toFile())) {
+                props.load(fis);
+            } catch (IOException e) {
+                fail("Failed to read preferences file: " + e.getMessage());
+            }
+        }
+        return props;
+    }
 
     private void openPreferencesDialog() {
         waitMillis(LONG_DELAY);
@@ -34,6 +60,22 @@ public class PreferencesUITest extends BaseUITest {
         interact(() -> preferencesMenuItem.fire());
         waitMillis(DIALOG_DELAY);
         waitMillis(LONG_DELAY);
+    }
+
+    private void closePreferencesDialog() {
+        Stage preferencesStage = listTargetWindows().stream()
+                .filter(w -> w instanceof Stage)
+                .map(w -> (Stage) w)
+                .filter(Stage::isShowing)
+                .filter(s -> s.getTitle() != null && 
+                        (s.getTitle().contains("Preferences") || s.getTitle().contains("Preferenze")))
+                .findFirst()
+                .orElse(null);
+        
+        if (preferencesStage != null) {
+            interact(() -> preferencesStage.close());
+            waitMillis(MEDIUM_DELAY);
+        }
     }
 
     @Test
@@ -58,49 +100,48 @@ public class PreferencesUITest extends BaseUITest {
         
         assertTrue(languageCombobox.getItems().size() >= 2, 
                 "Language combobox should have at least 2 options (English and Italian)");
-        
-        boolean hasEnglish = languageCombobox.getItems().stream()
-                .anyMatch(item -> item.toLowerCase().contains("english") || item.toLowerCase().contains("inglese"));
-        boolean hasItalian = languageCombobox.getItems().stream()
-                .anyMatch(item -> item.toLowerCase().contains("italian") || item.toLowerCase().contains("italiano"));
-        
-        assertTrue(hasEnglish || hasItalian, "Should have English or Italian option");
     }
 
     @Test
-    void testChangeLanguageAndSave() {
+    void testLanguageChangeSavedToFile() {
+        Properties beforeProps = readPreferencesFile();
+        String originalLanguageTag = beforeProps.getProperty("language-tag", "en-EN");
+        
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
         ComboBox<String> languageCombobox = lookup("#languageCombobox").query();
         Button saveButton = lookup("#saveButton").query();
         
-        String originalLanguage = languageCombobox.getValue();
-        assertNotNull(originalLanguage, "Language should be selected");
+        String originalSelection = languageCombobox.getValue();
         
         String newLanguage = languageCombobox.getItems().stream()
-                .filter(item -> !item.equals(originalLanguage))
+                .filter(item -> !item.equals(originalSelection))
                 .findFirst()
                 .orElse(null);
         
         if (newLanguage != null) {
             interact(() -> languageCombobox.setValue(newLanguage));
-            waitMillis(MEDIUM_DELAY);
-            
-            assertEquals(newLanguage, languageCombobox.getValue(), 
-                    "Language should be changed to: " + newLanguage);
+            waitMillis(SHORT_DELAY);
             
             interact(() -> saveButton.fire());
             waitMillis(LONG_DELAY);
             
-            interact(() -> languageCombobox.setValue(originalLanguage));
+            Properties afterProps = readPreferencesFile();
+            String savedLanguageTag = afterProps.getProperty("language-tag");
+            
+            assertNotNull(savedLanguageTag, "Language tag should be saved in preferences file");
+            assertNotEquals(originalLanguageTag, savedLanguageTag, 
+                    "Language tag in file should have changed");
+            
+            interact(() -> languageCombobox.setValue(originalSelection));
             interact(() -> saveButton.fire());
             waitMillis(MEDIUM_DELAY);
         }
     }
 
     @Test
-    void testChangeCmdFontAndVerifyApplied() {
+    void testCmdFontSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -108,7 +149,6 @@ public class PreferencesUITest extends BaseUITest {
         Button saveButton = lookup("#saveButton").query();
         
         String originalFont = cmdFontCombobox.getValue();
-        assertNotNull(originalFont, "Command line font should be selected");
         
         String newFont = cmdFontCombobox.getItems().stream()
                 .filter(item -> !item.equals(originalFont))
@@ -119,11 +159,14 @@ public class PreferencesUITest extends BaseUITest {
             interact(() -> cmdFontCombobox.setValue(newFont));
             waitMillis(SHORT_DELAY);
             
-            assertEquals(newFont, cmdFontCombobox.getValue(), 
-                    "Font should be changed to: " + newFont);
-            
             interact(() -> saveButton.fire());
             waitMillis(LONG_DELAY);
+            
+            Properties afterProps = readPreferencesFile();
+            String savedFont = afterProps.getProperty("cmdLine-font");
+            
+            assertEquals(newFont, savedFont, 
+                    "Command line font should be saved in preferences file");
             
             interact(() -> cmdFontCombobox.setValue(originalFont));
             interact(() -> saveButton.fire());
@@ -132,10 +175,7 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testChangeOutputFontAndVerifyApplied() {
-        TextField commandLine = lookup("#commandLine").query();
-        String originalFontFamily = commandLine.getFont().getFamily();
-        
+    void testOutputFontSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -143,7 +183,6 @@ public class PreferencesUITest extends BaseUITest {
         Button saveButton = lookup("#saveButton").query();
         
         String originalFont = outputFontCombobox.getValue();
-        assertNotNull(originalFont, "Output font should be selected");
         
         String newFont = outputFontCombobox.getItems().stream()
                 .filter(item -> !item.equals(originalFont))
@@ -157,6 +196,12 @@ public class PreferencesUITest extends BaseUITest {
             interact(() -> saveButton.fire());
             waitMillis(LONG_DELAY);
             
+            Properties afterProps = readPreferencesFile();
+            String savedFont = afterProps.getProperty("outArea-font");
+            
+            assertEquals(newFont, savedFont, 
+                    "Output area font should be saved in preferences file");
+            
             interact(() -> outputFontCombobox.setValue(originalFont));
             interact(() -> saveButton.fire());
             waitMillis(MEDIUM_DELAY);
@@ -164,7 +209,7 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testChangeLogFontAndSave() {
+    void testLogFontSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -172,7 +217,6 @@ public class PreferencesUITest extends BaseUITest {
         Button saveButton = lookup("#saveButton").query();
         
         String originalFont = logFontCombobox.getValue();
-        assertNotNull(originalFont, "Log font should be selected");
         
         String newFont = logFontCombobox.getItems().stream()
                 .filter(item -> !item.equals(originalFont))
@@ -183,10 +227,14 @@ public class PreferencesUITest extends BaseUITest {
             interact(() -> logFontCombobox.setValue(newFont));
             waitMillis(SHORT_DELAY);
             
-            assertEquals(newFont, logFontCombobox.getValue());
-            
             interact(() -> saveButton.fire());
             waitMillis(LONG_DELAY);
+            
+            Properties afterProps = readPreferencesFile();
+            String savedFont = afterProps.getProperty("logArea-font");
+            
+            assertEquals(newFont, savedFont, 
+                    "Log area font should be saved in preferences file");
             
             interact(() -> logFontCombobox.setValue(originalFont));
             interact(() -> saveButton.fire());
@@ -195,7 +243,7 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testChangeCmdColumnsSpinnerAndSave() {
+    void testCmdColumnsSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -203,16 +251,19 @@ public class PreferencesUITest extends BaseUITest {
         Button saveButton = lookup("#saveButton").query();
         
         int originalValue = cmdColumnsSpinner.getValue();
-        int newValue = originalValue + 20;
+        int newValue = originalValue + 25;
         
         interact(() -> cmdColumnsSpinner.getValueFactory().setValue(newValue));
         waitMillis(SHORT_DELAY);
         
-        assertEquals(newValue, cmdColumnsSpinner.getValue().intValue(), 
-                "Spinner value should be changed");
-        
         interact(() -> saveButton.fire());
         waitMillis(LONG_DELAY);
+        
+        Properties afterProps = readPreferencesFile();
+        String savedColumns = afterProps.getProperty("cmdLine-columns-num");
+        
+        assertEquals(String.valueOf(newValue), savedColumns, 
+                "Command line columns should be saved in preferences file");
         
         interact(() -> cmdColumnsSpinner.getValueFactory().setValue(originalValue));
         interact(() -> saveButton.fire());
@@ -220,7 +271,7 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testChangeOutputRowsAndSave() {
+    void testOutputRowsSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -233,11 +284,14 @@ public class PreferencesUITest extends BaseUITest {
         interact(() -> outAreaRowsSpinner.getValueFactory().setValue(newValue));
         waitMillis(SHORT_DELAY);
         
-        assertEquals(newValue, outAreaRowsSpinner.getValue().intValue(), 
-                "Output rows should be changed to " + newValue);
-        
         interact(() -> saveButton.fire());
         waitMillis(LONG_DELAY);
+        
+        Properties afterProps = readPreferencesFile();
+        String savedRows = afterProps.getProperty("outArea-visibleLines-num");
+        
+        assertEquals(String.valueOf(newValue), savedRows, 
+                "Output area rows should be saved in preferences file");
         
         interact(() -> outAreaRowsSpinner.getValueFactory().setValue(originalValue));
         interact(() -> saveButton.fire());
@@ -245,7 +299,7 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testChangeLogRowsAndSave() {
+    void testLogRowsSavedToFile() {
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
@@ -258,13 +312,237 @@ public class PreferencesUITest extends BaseUITest {
         interact(() -> logAreaRowsSpinner.getValueFactory().setValue(newValue));
         waitMillis(SHORT_DELAY);
         
-        assertEquals(newValue, logAreaRowsSpinner.getValue().intValue(), 
-                "Log rows should be changed to " + newValue);
+        interact(() -> saveButton.fire());
+        waitMillis(LONG_DELAY);
+        
+        Properties afterProps = readPreferencesFile();
+        String savedRows = afterProps.getProperty("logArea-visibleLines-num");
+        
+        assertEquals(String.valueOf(newValue), savedRows, 
+                "Log area rows should be saved in preferences file");
+        
+        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(originalValue));
+        interact(() -> saveButton.fire());
+        waitMillis(MEDIUM_DELAY);
+    }
+
+    @Test
+    void testPreferencesFileExists() {
+        Path prefPath = getPreferencesFilePath();
+        assertTrue(Files.exists(prefPath), 
+                "Preferences file should exist at: " + prefPath);
+    }
+
+    @Test
+    void testPreferencesFileHasAllRequiredKeys() {
+        Properties props = readPreferencesFile();
+        
+        assertNotNull(props.getProperty("language-tag"), 
+                "Preferences file should contain 'language-tag'");
+        assertNotNull(props.getProperty("cmdLine-columns-num"), 
+                "Preferences file should contain 'cmdLine-columns-num'");
+        assertNotNull(props.getProperty("outArea-visibleLines-num"), 
+                "Preferences file should contain 'outArea-visibleLines-num'");
+        assertNotNull(props.getProperty("logArea-visibleLines-num"), 
+                "Preferences file should contain 'logArea-visibleLines-num'");
+        assertNotNull(props.getProperty("cmdLine-font"), 
+                "Preferences file should contain 'cmdLine-font'");
+        assertNotNull(props.getProperty("outArea-font"), 
+                "Preferences file should contain 'outArea-font'");
+        assertNotNull(props.getProperty("logArea-font"), 
+                "Preferences file should contain 'logArea-font'");
+    }
+
+    @Test
+    void testPreferencesLoadedFromFileOnDialogOpen() {
+        Properties fileProps = readPreferencesFile();
+        
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        Spinner<Integer> cmdColumnsSpinner = lookup("#cmdColumnsSpinner").query();
+        Spinner<Integer> outAreaRowsSpinner = lookup("#outAreaRowsSpinner").query();
+        Spinner<Integer> logAreaRowsSpinner = lookup("#logAreaRowsSpinner").query();
+        
+        String fileCmdColumns = fileProps.getProperty("cmdLine-columns-num");
+        String fileOutRows = fileProps.getProperty("outArea-visibleLines-num");
+        String fileLogRows = fileProps.getProperty("logArea-visibleLines-num");
+        
+        if (fileCmdColumns != null) {
+            assertEquals(Integer.parseInt(fileCmdColumns), cmdColumnsSpinner.getValue().intValue(),
+                    "Command columns in UI should match preferences file");
+        }
+        
+        if (fileOutRows != null) {
+            assertEquals(Integer.parseInt(fileOutRows), outAreaRowsSpinner.getValue().intValue(),
+                    "Output rows in UI should match preferences file");
+        }
+        
+        if (fileLogRows != null) {
+            assertEquals(Integer.parseInt(fileLogRows), logAreaRowsSpinner.getValue().intValue(),
+                    "Log rows in UI should match preferences file");
+        }
+    }
+
+    @Test
+    void testFontsLoadedFromFileOnDialogOpen() {
+        Properties fileProps = readPreferencesFile();
+        
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        ComboBox<String> cmdFontCombobox = lookup("#cmdFontCombobox").query();
+        ComboBox<String> outputFontCombobox = lookup("#outputFontCombobox").query();
+        ComboBox<String> logFontCombobox = lookup("#logFontCombobox").query();
+        
+        String fileCmdFont = fileProps.getProperty("cmdLine-font");
+        String fileOutFont = fileProps.getProperty("outArea-font");
+        String fileLogFont = fileProps.getProperty("logArea-font");
+        
+        if (fileCmdFont != null) {
+            assertEquals(fileCmdFont, cmdFontCombobox.getValue(),
+                    "Command font in UI should match preferences file");
+        }
+        
+        if (fileOutFont != null) {
+            assertEquals(fileOutFont, outputFontCombobox.getValue(),
+                    "Output font in UI should match preferences file");
+        }
+        
+        if (fileLogFont != null) {
+            assertEquals(fileLogFont, logFontCombobox.getValue(),
+                    "Log font in UI should match preferences file");
+        }
+    }
+
+    @Test
+    void testSaveAndReopenDialogShowsSavedValues() {
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        Spinner<Integer> cmdColumnsSpinner = lookup("#cmdColumnsSpinner").query();
+        Button saveButton = lookup("#saveButton").query();
+        
+        int originalValue = cmdColumnsSpinner.getValue();
+        int testValue = 42;
+        
+        interact(() -> cmdColumnsSpinner.getValueFactory().setValue(testValue));
+        waitMillis(SHORT_DELAY);
         
         interact(() -> saveButton.fire());
         waitMillis(LONG_DELAY);
         
-        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(originalValue));
+        closePreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        Spinner<Integer> reopenedSpinner = lookup("#cmdColumnsSpinner").query();
+        assertEquals(testValue, reopenedSpinner.getValue().intValue(),
+                "After reopening dialog, saved value should be displayed");
+        
+        interact(() -> reopenedSpinner.getValueFactory().setValue(originalValue));
+        Button saveBtn = lookup("#saveButton").query();
+        interact(() -> saveBtn.fire());
+        waitMillis(MEDIUM_DELAY);
+    }
+
+    @Test
+    void testSaveAndReopenDialogShowsSavedFont() {
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        ComboBox<String> cmdFontCombobox = lookup("#cmdFontCombobox").query();
+        Button saveButton = lookup("#saveButton").query();
+        
+        String originalFont = cmdFontCombobox.getValue();
+        
+        String newFont = cmdFontCombobox.getItems().stream()
+                .filter(item -> !item.equals(originalFont))
+                .findFirst()
+                .orElse(null);
+        
+        if (newFont != null) {
+            interact(() -> cmdFontCombobox.setValue(newFont));
+            waitMillis(SHORT_DELAY);
+            
+            interact(() -> saveButton.fire());
+            waitMillis(LONG_DELAY);
+            
+            closePreferencesDialog();
+            waitMillis(MEDIUM_DELAY);
+            
+            openPreferencesDialog();
+            waitMillis(MEDIUM_DELAY);
+            
+            ComboBox<String> reopenedCombobox = lookup("#cmdFontCombobox").query();
+            assertEquals(newFont, reopenedCombobox.getValue(),
+                    "After reopening dialog, saved font should be displayed");
+            
+            interact(() -> reopenedCombobox.setValue(originalFont));
+            Button saveBtn = lookup("#saveButton").query();
+            interact(() -> saveBtn.fire());
+            waitMillis(MEDIUM_DELAY);
+        }
+    }
+
+    @Test
+    void testCompleteWorkflowWithFileVerification() {
+        Properties beforeProps = readPreferencesFile();
+        
+        openPreferencesDialog();
+        waitMillis(MEDIUM_DELAY);
+        
+        ComboBox<String> cmdFontCombobox = lookup("#cmdFontCombobox").query();
+        ComboBox<String> outputFontCombobox = lookup("#outputFontCombobox").query();
+        ComboBox<String> logFontCombobox = lookup("#logFontCombobox").query();
+        Spinner<Integer> cmdColumnsSpinner = lookup("#cmdColumnsSpinner").query();
+        Spinner<Integer> outAreaRowsSpinner = lookup("#outAreaRowsSpinner").query();
+        Spinner<Integer> logAreaRowsSpinner = lookup("#logAreaRowsSpinner").query();
+        Button saveButton = lookup("#saveButton").query();
+        
+        String origCmdFont = cmdFontCombobox.getValue();
+        String origOutFont = outputFontCombobox.getValue();
+        String origLogFont = logFontCombobox.getValue();
+        int origCmdCols = cmdColumnsSpinner.getValue();
+        int origOutRows = outAreaRowsSpinner.getValue();
+        int origLogRows = logAreaRowsSpinner.getValue();
+        
+        int testCmdCols = 100;
+        int testOutRows = 10;
+        int testLogRows = 8;
+        
+        interact(() -> cmdColumnsSpinner.getValueFactory().setValue(testCmdCols));
+        interact(() -> outAreaRowsSpinner.getValueFactory().setValue(testOutRows));
+        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(testLogRows));
+        
+        String newCmdFont = cmdFontCombobox.getItems().stream()
+                .filter(item -> !item.equals(origCmdFont))
+                .findFirst().orElse(origCmdFont);
+        interact(() -> cmdFontCombobox.setValue(newCmdFont));
+        
+        waitMillis(SHORT_DELAY);
+        interact(() -> saveButton.fire());
+        waitMillis(LONG_DELAY);
+        
+        Properties afterProps = readPreferencesFile();
+        
+        assertEquals(String.valueOf(testCmdCols), afterProps.getProperty("cmdLine-columns-num"),
+                "Columns should be saved to file");
+        assertEquals(String.valueOf(testOutRows), afterProps.getProperty("outArea-visibleLines-num"),
+                "Output rows should be saved to file");
+        assertEquals(String.valueOf(testLogRows), afterProps.getProperty("logArea-visibleLines-num"),
+                "Log rows should be saved to file");
+        assertEquals(newCmdFont, afterProps.getProperty("cmdLine-font"),
+                "Command font should be saved to file");
+        
+        interact(() -> cmdFontCombobox.setValue(origCmdFont));
+        interact(() -> outputFontCombobox.setValue(origOutFont));
+        interact(() -> logFontCombobox.setValue(origLogFont));
+        interact(() -> cmdColumnsSpinner.getValueFactory().setValue(origCmdCols));
+        interact(() -> outAreaRowsSpinner.getValueFactory().setValue(origOutRows));
+        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(origLogRows));
         interact(() -> saveButton.fire());
         waitMillis(MEDIUM_DELAY);
     }
@@ -303,66 +581,23 @@ public class PreferencesUITest extends BaseUITest {
     }
 
     @Test
-    void testCompletePreferencesWorkflow() {
+    void testSaveButtonTriggersLogMessage() {
+        TextArea logArea = lookup("#logArea").query();
+        String logContentBefore = logArea.getText();
+        int linesBefore = logContentBefore.split("\n").length;
+        
         openPreferencesDialog();
         waitMillis(MEDIUM_DELAY);
         
-        ComboBox<String> languageCombobox = lookup("#languageCombobox").query();
-        ComboBox<String> cmdFontCombobox = lookup("#cmdFontCombobox").query();
-        ComboBox<String> outputFontCombobox = lookup("#outputFontCombobox").query();
-        ComboBox<String> logFontCombobox = lookup("#logFontCombobox").query();
-        Spinner<Integer> cmdColumnsSpinner = lookup("#cmdColumnsSpinner").query();
-        Spinner<Integer> outAreaRowsSpinner = lookup("#outAreaRowsSpinner").query();
-        Spinner<Integer> logAreaRowsSpinner = lookup("#logAreaRowsSpinner").query();
         Button saveButton = lookup("#saveButton").query();
-        
-        String origLang = languageCombobox.getValue();
-        String origCmdFont = cmdFontCombobox.getValue();
-        String origOutFont = outputFontCombobox.getValue();
-        String origLogFont = logFontCombobox.getValue();
-        int origCmdCols = cmdColumnsSpinner.getValue();
-        int origOutRows = outAreaRowsSpinner.getValue();
-        int origLogRows = logAreaRowsSpinner.getValue();
-        
-        if (languageCombobox.getItems().size() > 1) {
-            String newLang = languageCombobox.getItems().stream()
-                    .filter(item -> !item.equals(origLang))
-                    .findFirst().orElse(origLang);
-            interact(() -> languageCombobox.setValue(newLang));
-        }
-        
-        if (cmdFontCombobox.getItems().size() > 1) {
-            String newFont = cmdFontCombobox.getItems().stream()
-                    .filter(item -> !item.equals(origCmdFont))
-                    .findFirst().orElse(origCmdFont);
-            interact(() -> cmdFontCombobox.setValue(newFont));
-        }
-        
-        interact(() -> cmdColumnsSpinner.getValueFactory().setValue(origCmdCols + 10));
-        interact(() -> outAreaRowsSpinner.getValueFactory().setValue(Math.max(3, origOutRows + 2)));
-        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(Math.max(3, origLogRows + 2)));
-        
-        waitMillis(SHORT_DELAY);
-        
-        assertNotEquals(origCmdCols, cmdColumnsSpinner.getValue().intValue(), 
-                "Columns should have changed");
-        assertNotEquals(origOutRows, outAreaRowsSpinner.getValue().intValue(), 
-                "Output rows should have changed");
-        assertNotEquals(origLogRows, logAreaRowsSpinner.getValue().intValue(), 
-                "Log rows should have changed");
-        
         interact(() -> saveButton.fire());
         waitMillis(LONG_DELAY);
         
-        interact(() -> languageCombobox.setValue(origLang));
-        interact(() -> cmdFontCombobox.setValue(origCmdFont));
-        interact(() -> outputFontCombobox.setValue(origOutFont));
-        interact(() -> logFontCombobox.setValue(origLogFont));
-        interact(() -> cmdColumnsSpinner.getValueFactory().setValue(origCmdCols));
-        interact(() -> outAreaRowsSpinner.getValueFactory().setValue(origOutRows));
-        interact(() -> logAreaRowsSpinner.getValueFactory().setValue(origLogRows));
-        interact(() -> saveButton.fire());
-        waitMillis(MEDIUM_DELAY);
+        String logContentAfter = logArea.getText();
+        int linesAfter = logContentAfter.split("\n").length;
+        
+        assertTrue(linesAfter > linesBefore || logContentAfter.length() > logContentBefore.length(), 
+                "Log area should have new content after saving preferences");
     }
 
     @Test
@@ -402,53 +637,5 @@ public class PreferencesUITest extends BaseUITest {
         assertTrue(cmdColumnsSpinner.isEditable(), "Columns spinner should be editable");
         assertTrue(outAreaRowsSpinner.isEditable(), "Output rows spinner should be editable");
         assertTrue(logAreaRowsSpinner.isEditable(), "Log rows spinner should be editable");
-    }
-
-    @Test
-    void testSaveButtonTriggersLogMessage() {
-        TextArea logArea = lookup("#logArea").query();
-        String logContentBefore = logArea.getText();
-        
-        openPreferencesDialog();
-        waitMillis(MEDIUM_DELAY);
-        
-        Button saveButton = lookup("#saveButton").query();
-        interact(() -> saveButton.fire());
-        waitMillis(LONG_DELAY);
-        
-        String logContentAfter = logArea.getText();
-        
-        assertTrue(logContentAfter.length() >= logContentBefore.length(), 
-                "Log area should have new content after saving preferences");
-    }
-
-    @Test
-    void testFontSelectionReflectedInComboBox() {
-        openPreferencesDialog();
-        waitMillis(MEDIUM_DELAY);
-        
-        ComboBox<String> cmdFontCombobox = lookup("#cmdFontCombobox").query();
-        
-        assertNotNull(cmdFontCombobox.getValue(), "Font should be pre-selected");
-        
-        assertTrue(cmdFontCombobox.getItems().contains(cmdFontCombobox.getValue()), 
-                "Selected font should be in the items list");
-    }
-
-    @Test
-    void testLanguageSelectionPersistsInSession() {
-        openPreferencesDialog();
-        waitMillis(MEDIUM_DELAY);
-        
-        ComboBox<String> languageCombobox = lookup("#languageCombobox").query();
-        Button saveButton = lookup("#saveButton").query();
-        
-        String currentLanguage = languageCombobox.getValue();
-        
-        interact(() -> saveButton.fire());
-        waitMillis(MEDIUM_DELAY);
-        
-        assertEquals(currentLanguage, languageCombobox.getValue(), 
-                "Language should persist after save without change");
     }
 }
