@@ -30,11 +30,5 @@ public interface FileSystemService {
 
     FileSystemDTO exportFileSystem() throws FSException;
 
-    void saveToFile(File file) throws IOException;
-
-    void reset();
-
-    void loadFromFile(File file) throws IOException;
-
     void importFileSystem(FileSystemDTO dto);
 }

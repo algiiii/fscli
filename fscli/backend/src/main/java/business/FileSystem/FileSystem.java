@@ -5,15 +5,12 @@ import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.dto.FileSystemDTO;
 import business.FileSystem.dto.FileSystemMapper;
 import business.FileSystem.model.*;
-import business.JsonSerializerBusiness;
 import dataaccess.fileSystem.DataStoreInterface;
 import dataaccess.fileSystem.InodeRepositoryInterface;
 import exceptions.FSException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.Map;
 
 @Singleton
@@ -105,18 +102,6 @@ public class FileSystem implements FileSystemService {
                 inodeRepo.getAll(),
                 dataStore.getAll()
         );
-    }
-
-    @Override
-    public void saveToFile(File file) throws IOException {
-        FileSystemDTO dto = exportFileSystem();
-        JsonSerializerBusiness.getInstance().saveToFile(dto, file);
-    }
-
-    @Override
-    public void loadFromFile(File file) throws IOException {
-        FileSystemDTO dto = JsonSerializerBusiness.getInstance().loadFromFile(file);
-        importFileSystem(dto);
     }
 
     @Override

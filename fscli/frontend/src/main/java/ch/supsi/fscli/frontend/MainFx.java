@@ -1,5 +1,8 @@
 package ch.supsi.fscli.frontend;
 
+import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
+import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
+import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -13,19 +16,19 @@ public class MainFx extends Application {
     public static final String APP_TITLE = "Files System Command Line Interpreter Simulator";
 
     private final ControlledFxView menuBarView;
-
     private final ControlledFxView commandLineView;
-
     private final UncontrolledFxView outputAreaView;
     private final UncontrolledFxView logAreaView;
+    private final IPersistenceController persistenceController;
+    private final I18nService i18n;
 
     public MainFx() {
         this.menuBarView = MenuBarViewFxml.getInstance();
         this.commandLineView = CommandLineViewFxml.getInstance();
         this.outputAreaView = OutputViewFxml.getInstance();
         this.logAreaView = LogViewFxml.getInstance();
-
-        //Initialize not necessary! JavaFx calls them automatically!!!
+        this.persistenceController = PersistenceController.getInstance();
+        this.i18n = I18nService.getInstance();
     }
 
     @Override
@@ -62,24 +65,31 @@ public class MainFx extends Application {
     }
 
     private void handleExit(Stage stage) {
-        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmationAlert.setTitle("Exit Application");
-        confirmationAlert.setHeaderText("Are you sure you want to exit?");
-        confirmationAlert.setContentText("Any unsaved changes will be lost.");
+        if (persistenceController.hasUnsavedChanges()) {
+            Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmationAlert.setTitle(i18n.get("dialog.exit.title"));
+            confirmationAlert.setHeaderText(i18n.get("dialog.exit.unsaved.header"));
+            confirmationAlert.setContentText(i18n.get("dialog.exit.unsaved.content"));
 
-        ButtonType exitButton = new ButtonType("Exit");
-        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+            ButtonType saveAndExitButton = new ButtonType(i18n.get("dialog.exit.button.saveAndExit"));
+            ButtonType exitButton = new ButtonType(i18n.get("dialog.exit.button.exitWithoutSave"));
+            ButtonType cancelButton = new ButtonType(i18n.get("dialog.exit.button.cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        confirmationAlert.getButtonTypes().setAll(exitButton, cancelButton);
+            confirmationAlert.getButtonTypes().setAll(saveAndExitButton, exitButton, cancelButton);
 
-        confirmationAlert.showAndWait().ifPresent(response -> {
-            if (response == exitButton) {
-
-                //save preferences--
-                System.out.println("Application is exiting...");
-                stage.close();
-            }
-        });
+            confirmationAlert.showAndWait().ifPresent(response -> {
+                if (response == saveAndExitButton) {
+                    if (persistenceController.hasCurrentFile()) {
+                        persistenceController.save();
+                    }
+                    stage.close();
+                } else if (response == exitButton) {
+                    stage.close();
+                }
+            });
+        } else {
+            stage.close();
+        }
     }
 
     public static void main(String[] args) {

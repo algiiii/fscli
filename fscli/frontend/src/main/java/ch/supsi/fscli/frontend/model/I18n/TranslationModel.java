@@ -7,12 +7,12 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 
-public class TranslationModel implements TranslationModelInterface {
+public class TranslationModel implements ITranslationModel {
 
 
     private TranslationApplicationInterface backEnd;
     private static TranslationModel mySelf;
-    private SupportedLanguagesModelInterface supportedLanguagesModel;
+    private ISupportedLanguagesModel supportedLanguagesModel;
     private boolean loaded = false;
 
 

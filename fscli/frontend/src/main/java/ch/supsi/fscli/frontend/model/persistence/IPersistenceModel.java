@@ -16,5 +16,7 @@ public interface IPersistenceModel {
     boolean hasFileSystem();
 
     boolean hasUnsavedChanges();
+
+    void markAsModified();
 }
 

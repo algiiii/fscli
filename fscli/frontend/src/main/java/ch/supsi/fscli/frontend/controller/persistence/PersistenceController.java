@@ -75,5 +75,15 @@ public class PersistenceController implements IPersistenceController {
     public boolean hasCurrentFile() {
         return model.getCurrentFile() != null;
     }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        return model.hasUnsavedChanges();
+    }
+
+    @Override
+    public void markAsModified() {
+        model.markAsModified();
+    }
 }
 

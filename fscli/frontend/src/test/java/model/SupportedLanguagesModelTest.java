@@ -1,8 +1,8 @@
 package model;
 
 
+import ch.supsi.fscli.frontend.model.I18n.ISupportedLanguagesModel;
 import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModel;
-import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModelInterface;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SupportedLanguagesModelTest {
 
-    private SupportedLanguagesModelInterface model;
+    private ISupportedLanguagesModel model;
     List<String> supportedLanguages = new ArrayList<>();
 
     @BeforeEach
