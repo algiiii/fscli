@@ -4,6 +4,7 @@ import business.commands.commandpool.ICommand;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import exceptions.CommandNotFoundException;
+import exceptions.FSException;
 
 import java.util.List;
 
@@ -18,24 +19,19 @@ public class CommandExecutor implements CommandExecutorInterface {
 
     // qui mi arrivano gli arogmenti risolti, quindi il comando, le opzioni etc, non mi
     @Override
-    public void execute(List<String> argouments) {
+    public void execute(List<String> argouments) throws FSException, CommandNotFoundException {
         String commandName = argouments.get(0);
 
         List<String> args = argouments.subList(1, argouments.size());
 
+        ICommand command;
+        CommandArguments commandArguments = new CommandArguments(argouments);
+
         if (!repository.hasCommand(commandName))
             throw new RuntimeException("comando non esiste");
 
-        try {
-            ICommand command = repository.getCommand(commandName);
-        } catch (CommandNotFoundException e) {
-            //qui ci vuole
-
-            CommandArguments commandArguments = new CommandArguments(argouments);
-
-
-        }
-
+        command = repository.getCommand(commandName);
+        command.execute(commandArguments);
 
     }
 }

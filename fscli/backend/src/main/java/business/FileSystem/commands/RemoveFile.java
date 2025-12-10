@@ -3,12 +3,13 @@ package business.FileSystem.commands;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class RemoveFile extends AbstractCommand implements RemoveFileInterface {
     @Override
-    public void execute(String path) {
+    public void execute(String path) throws FSException {
         if (path.equals("."))
             throw new RuntimeException("invalid argouments");
         String parenthPath = pathResolver.getParentPath(path);

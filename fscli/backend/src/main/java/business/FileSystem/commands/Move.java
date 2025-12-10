@@ -4,13 +4,14 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSObject;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class Move extends AbstractCommand implements MoveInterface {
 
     @Override
-    public void execute(String sourcePath, String destPath) {
+    public void execute(String sourcePath, String destPath) throws FSException {
         Inode sourceInode = pathResolver.resolveOrThrow(sourcePath, context.getCwd());
         String sourceParentPath = pathResolver.getParentPath(sourcePath);
         Inode sourceParentInode = pathResolver.resolveOrThrow(sourceParentPath, context.getCwd());

@@ -4,13 +4,14 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.File;
 import business.FileSystem.model.Inode;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class CreateFile extends AbstractCommand implements CreateFileInterface {
 
     @Override
-    public void execute(String path) {
+    public void execute(String path) throws FSException {
         String parentPath = pathResolver.getParentPath(path);
         String fileName = pathResolver.getFileName(path);
         Inode parentDir = pathResolver.resolveOrThrow(parentPath, context.getCwd());

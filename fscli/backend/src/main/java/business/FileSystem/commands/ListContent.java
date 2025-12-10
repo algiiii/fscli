@@ -4,12 +4,13 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.DirectoryEntry;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class ListContent extends AbstractCommand implements ListContentInterface {
     @Override
-    public String execute(String path) {
+    public String execute(String path) throws FSException {
         Inode dirInode = pathResolver.resolveOrThrow(path, context.getCwd());
         if (dirInode.getType() != FSType.DIRECTORY)
             throw new RuntimeException("ls: impossible do the ls, it's not a directory");

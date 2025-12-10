@@ -1,24 +1,26 @@
 package business.FileSystem.core;
 
+import exceptions.FSException;
+
 public interface CommandRegistryInterface {
 
-    void cd(String path);
+    void cd(String path) throws FSException;
 
-    void mkdir(String path);
+    void mkdir(String path) throws FSException;
 
-    void touch(String path);
+    void touch(String path) throws FSException;
 
-    String pwd(String path);
+    String pwd(String path) throws FSException;
 
-    void rmdir(String path);
+    void rmdir(String path) throws FSException;
 
-    void rm(String path);
+    void rm(String path) throws FSException;
 
-    void createHardLink(String sourcePath, String destPath);
+    void createHardLink(String sourcePath, String destPath) throws FSException;
 
-    String ls(String path);
+    String ls(String path) throws FSException;
 
-    void mv(String source, String dest);
+    void mv(String source, String dest) throws FSException;
 
-    void createSoftLink(String source, String dest);
+    void createSoftLink(String source, String dest) throws FSException;
 }

@@ -2,13 +2,14 @@ package business.commands.commandpool;
 
 import business.commands.CommandArguments;
 import com.google.inject.Singleton;
+import exceptions.FSException;
 
 @Singleton
 public class LnCommand extends ICommand {
 
 
     @Override
-    public void execute(CommandArguments arguments) {
+    public void execute(CommandArguments arguments) throws FSException {
 
         String source = arguments.getOperand(0);
         String target = arguments.getOperand(1);

@@ -4,12 +4,13 @@ import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import business.FileSystem.model.SoftLink;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class CreateSoftLink extends AbstractCommand implements CreateSoftLinkInterface {
     @Override
-    public void execute(String target, String linkPositionPath) {
+    public void execute(String target, String linkPositionPath) throws FSException {
 
         String linkName = pathResolver.getFileName(linkPositionPath);
         String parentPath = pathResolver.getParentPath(linkPositionPath);

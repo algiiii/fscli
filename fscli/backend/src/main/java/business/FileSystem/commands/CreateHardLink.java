@@ -3,13 +3,14 @@ package business.FileSystem.commands;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
+import exceptions.FSException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class CreateHardLink extends AbstractCommand implements CreateHardLinkInterface {
 
     @Override
-    public void execute(String sourcePath, String destPath) {
+    public void execute(String sourcePath, String destPath) throws FSException {
         Inode sourceInode = pathResolver.resolveOrThrow(sourcePath, context.getCwd());
         if (sourceInode == null) {
             throw new RuntimeException("ln: failed to access: " + sourcePath + ": no such file or directory");
@@ -32,7 +33,7 @@ public class CreateHardLink extends AbstractCommand implements CreateHardLinkInt
 
         dir.addNewEntry(targetFileName, sourceInode.getId());
         sourceInode.increaseLinkCount();
- 
+
 
     }
 }

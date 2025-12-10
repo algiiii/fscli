@@ -1,6 +1,7 @@
 package business.FileSystem.core;
 
 import business.FileSystem.commands.*;
+import exceptions.FSException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -33,52 +34,52 @@ public class CommandRegistry implements CommandRegistryInterface {
 
 
     @Override
-    public void cd(String path) {
+    public void cd(String path) throws FSException {
         cd.execute(path);
     }
 
     @Override
-    public void mkdir(String path) {
+    public void mkdir(String path) throws FSException {
         mkdir.execute(path);
     }
 
     @Override
-    public void touch(String path) {
+    public void touch(String path) throws FSException {
         touch.execute(path);
     }
 
     @Override
-    public String pwd(String path) {
+    public String pwd(String path) throws FSException {
         return pwd.execute();
     }
 
     @Override
-    public void rmdir(String path) {
+    public void rmdir(String path) throws FSException {
         rmdir.execute(path);
     }
 
     @Override
-    public void rm(String path) {
+    public void rm(String path) throws FSException {
         rm.execute(path);
     }
 
     @Override
-    public void createHardLink(String sourcePath, String destPath) {
+    public void createHardLink(String sourcePath, String destPath) throws FSException {
         hardLink.execute(sourcePath, destPath);
     }
 
     @Override
-    public String ls(String path) {
+    public String ls(String path) throws FSException {
         return ls.execute(path);
     }
 
     @Override
-    public void mv(String source, String dest) {
+    public void mv(String source, String dest) throws FSException {
         mv.execute(source, dest);
     }
 
     @Override
-    public void createSoftLink(String source, String dest) {
+    public void createSoftLink(String source, String dest) throws FSException {
         softLink.execute(source, dest);
     }
 }

@@ -5,6 +5,8 @@ import application.wildCards.WildCardExpanderInterface;
 import business.commands.CommandExecutorInterface;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import exceptions.CommandNotFoundException;
+import exceptions.FSException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +30,11 @@ public class Interpreter implements InterpreterInterface {
         List<String> rawTokens = parser.parse(rawCommand);
         //TODO capire come gestire se vuoto
         List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
-        executor.execute(readyTokens);
+        try {
+            executor.execute(readyTokens);
+        } catch (FSException | CommandNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
 
     }
 }

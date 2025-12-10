@@ -8,6 +8,7 @@ import business.FileSystem.model.*;
 import business.JsonSerializerBusiness;
 import dataaccess.fileSystem.DataStoreInterface;
 import dataaccess.fileSystem.InodeRepositoryInterface;
+import exceptions.FSException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -47,52 +48,52 @@ public class FileSystem implements FileSystemService {
     }
 
     @Override
-    public void mkdir(String path) {
+    public void mkdir(String path) throws FSException {
         commands.mkdir(path);
     }
 
     @Override
-    public void touch(String path) {
+    public void touch(String path) throws FSException {
         commands.touch(path);
     }
 
     @Override
-    public void cd(String path) {
+    public void cd(String path) throws FSException {
         commands.cd(path);
     }
 
     @Override
-    public void rm(String path) {
+    public void rm(String path) throws FSException {
         commands.rm(path);
     }
 
     @Override
-    public void rmdir(String path) {
+    public void rmdir(String path) throws FSException {
         commands.rmdir(path);
     }
 
     @Override
-    public String pwd() {
+    public String pwd() throws FSException {
         return commands.pwd(null);
     }
 
     @Override
-    public void createHardLink(String sourcePath, String destPath) {
+    public void createHardLink(String sourcePath, String destPath) throws FSException {
         commands.createHardLink(sourcePath, destPath);
     }
 
     @Override
-    public String ls(String path) {
+    public String ls(String path) throws FSException {
         return commands.ls(path);
     }
 
     @Override
-    public void mv(String source, String dest) {
+    public void mv(String source, String dest) throws FSException {
         commands.mv(source, dest);
     }
 
     @Override
-    public void createSoftLink(String sourcePath, String destPath) {
+    public void createSoftLink(String sourcePath, String destPath) throws FSException {
         commands.createSoftLink(sourcePath, destPath);
     }
 
