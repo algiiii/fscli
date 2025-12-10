@@ -2,35 +2,25 @@ package ch.supsi.fscli.frontend.model.I18n;
 
 import application.I18n.TranslationApplication;
 import application.I18n.TranslationApplicationInterface;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-
+@Singleton
 public class TranslationModel implements ITranslationModel {
 
 
-    private TranslationApplicationInterface backEnd;
-    private static TranslationModel mySelf;
-    private ISupportedLanguagesModel supportedLanguagesModel;
+    private final TranslationApplicationInterface backEnd;
+
+    private final ISupportedLanguagesModel supportedLanguagesModel;
     private boolean loaded = false;
 
-
-    public TranslationModel() {
-    }
-
-    public static TranslationModel getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationModel();
-            mySelf.initialize();
-        }
-        return mySelf;
-
-    }
-
-    private void initialize() {
-        backEnd = TranslationApplication.getInstance();
-        supportedLanguagesModel = SupportedLanguagesModel.getInstance();
+    @Inject
+    public TranslationModel(TranslationApplicationInterface backEnd, ISupportedLanguagesModel supportedLanguagesModel) {
+        this.backEnd = backEnd;
+        this.supportedLanguagesModel = supportedLanguagesModel;
     }
 
     private List<String> getSupportedLanguages() {

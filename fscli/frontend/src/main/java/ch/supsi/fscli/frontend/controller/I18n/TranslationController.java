@@ -2,23 +2,16 @@ package ch.supsi.fscli.frontend.controller.I18n;
 
 import ch.supsi.fscli.frontend.model.I18n.ITranslationModel;
 import ch.supsi.fscli.frontend.model.I18n.TranslationModel;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
+@Singleton
 public class TranslationController implements ITranslationController {
-    private static TranslationController mySelf;
-    private ITranslationModel model;
+    private final ITranslationModel model;
 
-
-    private static TranslationController getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationController();
-            mySelf.initialize();
-        }
-        return mySelf;
-    }
-
-
-    private void initialize() {
-        this.model = TranslationModel.getInstance();
+    @Inject
+    public TranslationController(ITranslationModel model) {
+        this.model = model;
     }
 
     @Override
