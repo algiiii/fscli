@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend.model.persistence;
 import application.persistence.FileSystemPersistenceInterface;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import exceptions.FSException;
 
 import java.io.File;
 import java.io.IOException;
@@ -18,12 +19,12 @@ public class PersistenceModel implements IPersistenceModel {
     }
 
     @Override
-    public void saveToFile(File file) throws IOException {
+    public void saveToFile(File file) throws IOException, FSException {
         persistence.saveToFile(file);
     }
 
     @Override
-    public void save() throws IOException {
+    public void save() throws IOException, FSException {
         File currentFile = persistence.getCurrentFile();
         if (currentFile == null) {
             throw new IOException("No file is currently associated with the filesystem");

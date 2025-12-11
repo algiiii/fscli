@@ -3,6 +3,7 @@ package ch.supsi.fscli.frontend.controller.persistence;
 import ch.supsi.fscli.frontend.model.persistence.IPersistenceModel;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import exceptions.FSException;
 
 import java.io.File;
 import java.io.IOException;
@@ -27,6 +28,8 @@ public class PersistenceController implements IPersistenceController {
             System.err.println("Failed to save filesystem: " + e.getMessage());
             e.printStackTrace();
             return false;
+        } catch (FSException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -40,6 +43,8 @@ public class PersistenceController implements IPersistenceController {
             System.err.println("Failed to save filesystem: " + e.getMessage());
             e.printStackTrace();
             return false;
+        } catch (FSException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -53,6 +58,8 @@ public class PersistenceController implements IPersistenceController {
             System.err.println("Failed to load filesystem: " + e.getMessage());
             e.printStackTrace();
             return false;
+        } catch (FSException e) {
+            throw new RuntimeException(e);
         }
     }
 
