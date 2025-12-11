@@ -1,8 +1,11 @@
 package dataaccess.preferences;
 
+import com.google.inject.ImplementedBy;
+
 import java.nio.file.Path;
 import java.util.Properties;
 
+@ImplementedBy(PreferencesPropertiesDataAccess.class)
 public interface PreferencesDataAccessInterface {
 
     Properties getPreferences();

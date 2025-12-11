@@ -1,5 +1,8 @@
 package dataaccess.preferences;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -8,27 +11,19 @@ import java.nio.file.Path;
 import java.util.Properties;
 
 //TODO verificare l'uso corretto delle varie funzioni, ci sono molte funzioni che fanno la stessa cose e sono gestite in modo errato, implementare il test per verificare  che sono errate e correggerle
+
+@Singleton
 public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInterface {
     private static final String USER_HOME = System.getProperty("user.home");
     private static final String PREF_DIR_NAME = ".customFileSystem";
     private static final String PREF_FILE_NAME = "preferences.properties";
 
+    @Inject
+    public PreferencesPropertiesDataAccess() {
+    }
 
-    public static PreferencesPropertiesDataAccess mySelf;
     private static Properties userPreferences;
     //Protected default constructor to avoid new instace being requested from clients
-
-    private PreferencesPropertiesDataAccess() {
-
-    }
-
-    public static PreferencesPropertiesDataAccess getInstance() {
-        if (mySelf == null)
-            mySelf = new PreferencesPropertiesDataAccess();
-        return mySelf;
-    }
-
-    //PATH_UTILITIES
 
     //returns the path of the file
     private Path getUserPreferencesFilePath() {

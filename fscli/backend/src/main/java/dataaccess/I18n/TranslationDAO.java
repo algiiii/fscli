@@ -1,21 +1,17 @@
 package dataaccess.I18n;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Singleton
 public class TranslationDAO implements TraslationDAOInterface {
-    private static TranslationDAO mySelf;
     private List<String> supportedLanguages = new ArrayList<>();
 
+    @Inject
     public TranslationDAO() {
-    }
-
-    public static TranslationDAO getInstance() {
-        if (mySelf == null) {
-            mySelf = new TranslationDAO();
-
-        }
-        return mySelf;
     }
 
 
