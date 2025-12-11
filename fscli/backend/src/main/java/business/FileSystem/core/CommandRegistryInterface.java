@@ -5,7 +5,7 @@ import com.google.inject.ImplementedBy;
 import exceptions.FSException;
 
 @ImplementedBy(CommandRepository.class)
-interface CommandRegistryInterface {
+public interface CommandRegistryInterface {
 
     void cd(String path) throws FSException;
 
