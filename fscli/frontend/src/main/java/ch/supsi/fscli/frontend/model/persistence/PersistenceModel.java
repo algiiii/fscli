@@ -1,25 +1,20 @@
 package ch.supsi.fscli.frontend.model.persistence;
 
 import application.persistence.FileSystemPersistenceInterface;
-import ch.supsi.fscli.frontend.model.ApplicationContext;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.io.File;
 import java.io.IOException;
 
+@Singleton
 public class PersistenceModel implements IPersistenceModel {
 
-    private static PersistenceModel instance;
     private final FileSystemPersistenceInterface persistence;
 
-    private PersistenceModel() {
-        this.persistence = ApplicationContext.getInstance().getPersistence();
-    }
-
-    public static PersistenceModel getInstance() {
-        if (instance == null) {
-            instance = new PersistenceModel();
-        }
-        return instance;
+    @Inject
+    public PersistenceModel(FileSystemPersistenceInterface persistence) {
+        this.persistence = persistence;
     }
 
     @Override

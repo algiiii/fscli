@@ -3,35 +3,24 @@ package ch.supsi.fscli.frontend.model;
 import application.interpreter.InterpreterInterface;
 import application.persistence.FileSystemPersistenceInterface;
 import business.FileSystem.FSModule;
+import ch.supsi.fscli.frontend.FrontendModule;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 
 /**
- * Singleton application context that holds the shared Guice injector.
- * Ensures all components work with the same FileSystem instance.
+ * Central application context that exposes a single Guice injector
+ * shared by the whole frontend. This keeps backend bindings (FSModule)
+ * and frontend bindings (FrontendModule) aligned.
  */
 public class ApplicationContext {
-
-    private static ApplicationContext instance;
-    private final Injector injector;
-
-    private ApplicationContext() {
-        this.injector = Guice.createInjector(new FSModule());
-    }
-
-    public static ApplicationContext getInstance() {
-        if (instance == null) {
-            instance = new ApplicationContext();
-        }
-        return instance;
-    }
+    private static final Injector injector = Guice.createInjector(new FSModule(), new FrontendModule());
 
     /**
      * Gets the shared Guice injector.
      *
      * @return the Guice injector
      */
-    public Injector getInjector() {
+    public static Injector getInjector() {
         return injector;
     }
 
@@ -40,7 +29,7 @@ public class ApplicationContext {
      *
      * @return the interpreter interface
      */
-    public InterpreterInterface getInterpreter() {
+    public static InterpreterInterface getInterpreter() {
         return injector.getInstance(InterpreterInterface.class);
     }
 
@@ -49,8 +38,7 @@ public class ApplicationContext {
      *
      * @return the filesystem persistence interface
      */
-    public FileSystemPersistenceInterface getPersistence() {
+    public static FileSystemPersistenceInterface getPersistence() {
         return injector.getInstance(FileSystemPersistenceInterface.class);
     }
 }
-

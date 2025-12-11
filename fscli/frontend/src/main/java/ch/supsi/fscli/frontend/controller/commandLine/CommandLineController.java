@@ -1,23 +1,18 @@
 package ch.supsi.fscli.frontend.controller.commandLine;
 
-import ch.supsi.fscli.frontend.model.commandLine.CommandLineModel;
 import ch.supsi.fscli.frontend.model.commandLine.ICommandLineModel;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 
+@Singleton
 public class CommandLineController implements ICommandLineController {
-    private static CommandLineController myself;
 
-    private final ICommandLineModel model = new CommandLineModel();
+    private final ICommandLineModel model;
 
-    protected CommandLineController() {
-
-    }
-
-    public static CommandLineController getInstance() {
-        if (myself == null) {
-            myself = new CommandLineController();
-        }
-        return myself;
+    @Inject
+    public CommandLineController(ICommandLineModel model) {
+        this.model = model;
     }
 
     @FXML

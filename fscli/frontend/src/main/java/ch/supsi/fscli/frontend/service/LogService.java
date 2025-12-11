@@ -1,24 +1,21 @@
 package ch.supsi.fscli.frontend.service;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class LogService implements ILogService {
 
-    private static LogService myself;
     private final List<LogObserver> observers = new ArrayList<>();
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    protected LogService() {
-    }
-
-    public static LogService getInstance() {
-        if (myself == null) {
-            myself = new LogService();
-        }
-        return myself;
+    @Inject
+    public LogService() {
     }
 
     @Override
