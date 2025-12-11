@@ -1,7 +1,6 @@
 package ch.supsi.fscli.frontend.model.commandLine;
 
 import application.interpreter.InterpreterInterface;
-import ch.supsi.fscli.frontend.model.ApplicationContext;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 

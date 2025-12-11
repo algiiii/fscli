@@ -1,7 +1,6 @@
 package ch.supsi.fscli.frontend;
 
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
-import ch.supsi.fscli.frontend.model.ApplicationContext;
 import ch.supsi.fscli.frontend.service.II18nService;
 import ch.supsi.fscli.frontend.view.*;
 import com.google.inject.Guice;
