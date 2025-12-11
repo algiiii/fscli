@@ -30,7 +30,4 @@ public interface FileSystemService {
 
     void createSoftLink(String sourcePath, String destPath) throws FSException;
 
-    FileSystemDTO exportFileSystem() throws FSException;
-
-    void importFileSystem(FileSystemDTO dto);
 }

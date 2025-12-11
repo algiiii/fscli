@@ -11,4 +11,9 @@ public class SoftLink extends FSObject {
     public String getTargetPath() {
         return targetPath;
     }
+
+    @Override
+    public <T> T accept(FsVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

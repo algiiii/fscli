@@ -6,6 +6,11 @@ public class FileDTO extends FSObjectDTO {
     public FileDTO() {
     }
 
+    @Override
+    public <T> T accept(FSDTOVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
     public FileDTO(String name, String extension) {
         super(name);
         this.extension = extension;

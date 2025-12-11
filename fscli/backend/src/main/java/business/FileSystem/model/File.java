@@ -11,4 +11,9 @@ public class File extends FSObject {
     public String getExtension() {
         return extension;
     }
+
+    @Override
+    public <T> T accept(FsVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

@@ -19,5 +19,8 @@ public abstract class FSObject {
     public void setName(String name) {
         this.name = name;
     }
+
+    public abstract <T> T accept(FsVisitor<T> visitor);
+
 }
 

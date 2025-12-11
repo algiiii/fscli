@@ -1,43 +1,44 @@
 package dataaccess.fileSystem;
 
 import business.FileSystem.model.Inode;
-import business.FileSystem.model.InodeTable;
-import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 @Singleton
 public class InodeRepository implements InodeRepositoryInterface {
-    private final InodeTable inodeTable;
+    private final Map<Integer, Inode> inodeMap;
 
-    @Inject
-    public InodeRepository(InodeTable inodeTable) {
-        this.inodeTable = inodeTable;
+    public InodeRepository() {
+
+        this.inodeMap = new HashMap<>();
     }
+
 
     @Override
     public void add(Inode inode) {
-        inodeTable.addINode(inode.getId(), inode);
+        inodeMap.put(inode.getId(), inode);
     }
 
     @Override
     public Inode get(int id) {
-        return inodeTable.getInodeById(id);
+        return inodeMap.get(id);
     }
 
     @Override
     public void remove(int id) {
-        inodeTable.removeInode(id);
+        inodeMap.remove(id);
     }
 
     @Override
     public Map<Integer, Inode> getAll() {
-        return inodeTable.getAllInodes();
+        return Collections.unmodifiableMap(inodeMap);
     }
 
     @Override
     public void clear() {
-        inodeTable.clear();
+        inodeMap.clear();
     }
 }

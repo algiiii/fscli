@@ -42,12 +42,13 @@ public class Inode {
         linkCount--;
     }
 
-    public static int getGeneralId() {
-        return generalId;
-    }
-
+    //Messo perchè cosi quando ricarico, non ho duplicati tra gli Id.
     public static void setGeneralId(int id) {
         generalId = id;
+    }
+
+    public static int getGeneralId() {
+        return generalId;
     }
 }
 

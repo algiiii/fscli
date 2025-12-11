@@ -1,8 +1,8 @@
 package application.persistence;
 
-import business.FileSystem.FileSystemService;
 import business.FileSystem.dto.FileSystemDTO;
-import business.JsonSerializerBusiness;
+import business.serialization.FileSystemSnapshotInterface;
+import business.serialization.SerializerInterface;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import exceptions.FSException;
@@ -12,39 +12,33 @@ import java.io.IOException;
 
 @Singleton
 public class FileSystemPersistence implements FileSystemPersistenceInterface {
-
-    private final FileSystemService fileSystemService;
-    private final JsonSerializerBusiness jsonSerializer;
+    private final FileSystemSnapshotInterface snapshot;
+    private final SerializerInterface serializer;
     private File currentFile;
     private boolean hasUnsavedChanges;
 
     @Inject
-    public FileSystemPersistence(FileSystemService fileSystemService, JsonSerializerBusiness jsonSerializer) {
-        this.fileSystemService = fileSystemService;
-        this.jsonSerializer = jsonSerializer;
+    public FileSystemPersistence(FileSystemSnapshotInterface snapshot, SerializerInterface serializer) {
+        this.snapshot = snapshot;
+        this.serializer = serializer;
         this.currentFile = null;
         this.hasUnsavedChanges = false;
     }
 
     @Override
     public void saveToFile(File file) throws IOException, FSException {
-        FileSystemDTO dto = fileSystemService.exportFileSystem();
-        jsonSerializer.saveToFile(dto, file);
+        FileSystemDTO dto = snapshot.createSnapshot();
+        serializer.saveToFile(dto, file);
         this.currentFile = file;
         this.hasUnsavedChanges = false;
     }
 
     @Override
     public void loadFromFile(File file) throws IOException {
-        FileSystemDTO dto = jsonSerializer.loadFromFile(file);
-        fileSystemService.importFileSystem(dto);
+        FileSystemDTO dto = serializer.loadFromFile(file);
+        snapshot.restoreSnapshot(dto);
         this.currentFile = file;
         this.hasUnsavedChanges = false;
-    }
-
-    @Override
-    public boolean hasUnsavedChanges() {
-        return hasUnsavedChanges;
     }
 
     @Override
@@ -53,8 +47,8 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
     }
 
     @Override
-    public void setCurrentFile(File file) {
-        this.currentFile = file;
+    public boolean hasUnsavedChanges() {
+        return hasUnsavedChanges;
     }
 
     @Override

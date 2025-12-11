@@ -6,6 +6,11 @@ public class SoftLinkDTO extends FSObjectDTO {
     public SoftLinkDTO() {
     }
 
+    @Override
+    public <T> T accept(FSDTOVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
     public SoftLinkDTO(String name, String targetPath) {
         super(name);
         this.targetPath = targetPath;

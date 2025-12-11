@@ -3,7 +3,7 @@ package business.FileSystem;
 import business.FileSystem.core.CommandRegistryInterface;
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.dto.FileSystemDTO;
-import business.FileSystem.dto.FileSystemMapper;
+import business.serialization.FileSystemMapper;
 import business.FileSystem.model.*;
 import dataaccess.fileSystem.DataStoreInterface;
 import dataaccess.fileSystem.InodeRepositoryInterface;
@@ -94,41 +94,5 @@ public class FileSystem implements FileSystemService {
         commands.createSoftLink(sourcePath, destPath);
     }
 
-    @Override
-    public FileSystemDTO exportFileSystem() {
-        return FileSystemMapper.toFileSystemDTO(
-                context.getRootInode(),
-                context.getCwd(),
-                inodeRepo.getAll(),
-                dataStore.getAll()
-        );
-    }
 
-    @Override
-    public void importFileSystem(FileSystemDTO dto) {
-        inodeRepo.clear();
-        dataStore.clear();
-
-        Map<Integer, Inode> inodes = FileSystemMapper.toInodeMap(dto.getInodes());
-        for (Map.Entry<Integer, Inode> entry : inodes.entrySet()) {
-            inodeRepo.add(entry.getValue());
-        }
-
-        Map<Integer, FSObject> fsObjects = FileSystemMapper.toFSObjectMap(dto.getDataStore());
-        for (Map.Entry<Integer, FSObject> entry : fsObjects.entrySet()) {
-            dataStore.add(entry.getKey(), entry.getValue());
-        }
-
-        context.setRootInode(dto.getRootInodeId());
-        context.setCwd(dto.getCurrentWorkingDirectory());
-        pathResolver.setRootInodeId(dto.getRootInodeId());
-        Inode.setGeneralId(dto.getNextInodeId());
-    }
-
-    public void reset() {
-        inodeRepo.clear();
-        dataStore.clear();
-        Inode.setGeneralId(0);
-        initializeFileSystem();
-    }
 }

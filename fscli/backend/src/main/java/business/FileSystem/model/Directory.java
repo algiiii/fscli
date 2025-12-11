@@ -10,6 +10,11 @@ public class Directory extends FSObject {
         entries = new ArrayList<>();
     }
 
+    @Override
+    public <T> T accept(FsVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
     public void addNewEntry(String name, int id) {
         entries.add(new DirectoryEntry(id, name));
     }

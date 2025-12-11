@@ -10,6 +10,11 @@ public class DirectoryDTO extends FSObjectDTO {
         this.entries = new ArrayList<>();
     }
 
+    @Override
+    public <T> T accept(FSDTOVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
     public DirectoryDTO(String name, List<DirectoryEntryDTO> entries) {
         super(name);
         this.entries = entries != null ? entries : new ArrayList<>();
