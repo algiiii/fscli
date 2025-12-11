@@ -1,13 +1,12 @@
 package ch.supsi.fscli.frontend.view;
 
-import ch.supsi.fscli.frontend.controller.ApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.IApplicationInfoController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
-import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
-import ch.supsi.fscli.frontend.service.I18nService;
 import ch.supsi.fscli.frontend.service.II18nService;
 import ch.supsi.fscli.frontend.service.ILogService;
-import ch.supsi.fscli.frontend.service.LogService;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
+import com.google.inject.Singleton;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -18,14 +17,14 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 
+@Singleton
 public class MenuBarViewFxml implements ControlledFxView {
-    private static MenuBarViewFxml myself;
-
-    private final IPersistenceController persistenceController = PersistenceController.getInstance();
-    private final ILogService logService = LogService.getInstance();
-    private final II18nService i18n = I18nService.getInstance();
+    private final IPersistenceController persistenceController;
+    private final ILogService logService;
+    private final II18nService i18n;
+    private final IApplicationInfoController appInfoController;
+    private final Injector injector;
 
     @FXML
     private MenuBar menuBar;
@@ -54,28 +53,25 @@ public class MenuBarViewFxml implements ControlledFxView {
     @FXML
     private MenuItem helpMenuItem;
 
-    private MenuBarViewFxml() {
-    }
+    @Inject
+    public MenuBarViewFxml(IPersistenceController persistenceController,
+                           ILogService logService,
+                           II18nService i18n,
+                           IApplicationInfoController appInfoController,
+                           Injector injector) {
+        this.persistenceController = persistenceController;
+        this.logService = logService;
+        this.i18n = i18n;
+        this.appInfoController = appInfoController;
+        this.injector = injector;
 
-
-    public static MenuBarViewFxml getInstance() {
-        if (myself == null) {
-            myself = new MenuBarViewFxml();
-
-            try {
-                URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(MenuBarViewFxml.class.getResource("/menubar.fxml"));
+            fxmlLoader.setController(this);
+            fxmlLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-
-        return myself;
     }
 
     @Override
@@ -115,6 +111,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.preferencesMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
+                loader.setControllerFactory(injector::getInstance);
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
                 stage.setTitle(i18n.get("preferences.title"));
@@ -132,6 +129,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     private void showHelpWindow() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
+            loader.setControllerFactory(injector::getInstance);
             Stage helpStage = new Stage();
             helpStage.setTitle(i18n.get("help.title"));
             helpStage.setScene(new Scene(loader.load()));
@@ -148,8 +146,6 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     private void showAboutDialog() {
-        IApplicationInfoController appInfoController = ApplicationInfoController.getInstance();
-
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle(i18n.get("dialog.about.title"));
         aboutAlert.setHeaderText(appInfoController.getApplicationName());

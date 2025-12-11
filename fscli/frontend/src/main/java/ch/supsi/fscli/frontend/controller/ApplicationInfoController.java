@@ -1,27 +1,24 @@
 package ch.supsi.fscli.frontend.controller;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Properties;
 
+@Singleton
 public class ApplicationInfoController implements IApplicationInfoController {
-    private static ApplicationInfoController instance;
 
     private final Properties properties;
     private static final String PROPERTIES_FILE = "/application.properties";
 
-    private ApplicationInfoController() {
+    @Inject
+    public ApplicationInfoController() {
         properties = new Properties();
         loadProperties();
-    }
-
-    public static ApplicationInfoController getInstance() {
-        if (instance == null) {
-            instance = new ApplicationInfoController();
-        }
-        return instance;
     }
 
     private void loadProperties() {

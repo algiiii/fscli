@@ -1,8 +1,8 @@
 package ch.supsi.fscli.frontend;
 
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
-import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
-import ch.supsi.fscli.frontend.service.I18nService;
+import ch.supsi.fscli.frontend.model.ApplicationContext;
+import ch.supsi.fscli.frontend.service.II18nService;
 import ch.supsi.fscli.frontend.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -20,15 +20,16 @@ public class MainFx extends Application {
     private final UncontrolledFxView outputAreaView;
     private final UncontrolledFxView logAreaView;
     private final IPersistenceController persistenceController;
-    private final I18nService i18n;
+    private final II18nService i18n;
 
     public MainFx() {
-        this.menuBarView = MenuBarViewFxml.getInstance();
-        this.commandLineView = CommandLineViewFxml.getInstance();
-        this.outputAreaView = OutputViewFxml.getInstance();
-        this.logAreaView = LogViewFxml.getInstance();
-        this.persistenceController = PersistenceController.getInstance();
-        this.i18n = I18nService.getInstance();
+        var injector = ApplicationContext.getInjector();
+        this.menuBarView = injector.getInstance(MenuBarViewFxml.class);
+        this.commandLineView = injector.getInstance(CommandLineViewFxml.class);
+        this.outputAreaView = injector.getInstance(OutputViewFxml.class);
+        this.logAreaView = injector.getInstance(LogViewFxml.class);
+        this.persistenceController = injector.getInstance(IPersistenceController.class);
+        this.i18n = injector.getInstance(II18nService.class);
     }
 
     @Override

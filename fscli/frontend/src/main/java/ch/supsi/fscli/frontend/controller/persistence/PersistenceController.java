@@ -1,25 +1,20 @@
 package ch.supsi.fscli.frontend.controller.persistence;
 
 import ch.supsi.fscli.frontend.model.persistence.IPersistenceModel;
-import ch.supsi.fscli.frontend.model.persistence.PersistenceModel;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.io.File;
 import java.io.IOException;
 
+@Singleton
 public class PersistenceController implements IPersistenceController {
 
-    private static PersistenceController instance;
     private final IPersistenceModel model;
 
-    private PersistenceController() {
-        this.model = PersistenceModel.getInstance();
-    }
-
-    public static PersistenceController getInstance() {
-        if (instance == null) {
-            instance = new PersistenceController();
-        }
-        return instance;
+    @Inject
+    public PersistenceController(IPersistenceModel model) {
+        this.model = model;
     }
 
     @Override
