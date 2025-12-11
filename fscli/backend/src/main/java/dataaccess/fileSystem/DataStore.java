@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import jakarta.inject.Singleton;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 @Singleton
@@ -12,8 +13,8 @@ public class DataStore implements DataStoreInterface {
     private final Map<Integer, FSObject> datastore;
 
     @Inject
-    public DataStore(Map<Integer, FSObject> datastore) {
-        this.datastore = datastore;
+    public DataStore() {
+        this.datastore = new HashMap<>();
     }
 
     @Override

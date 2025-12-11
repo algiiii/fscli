@@ -1,11 +1,13 @@
 package business.FileSystem;
 
 import business.FileSystem.dto.FileSystemDTO;
+import com.google.inject.ImplementedBy;
 import exceptions.FSException;
 
 import java.io.File;
 import java.io.IOException;
 
+@ImplementedBy(FileSystem.class)
 public interface FileSystemService {
 
     void mkdir(String path) throws FSException;

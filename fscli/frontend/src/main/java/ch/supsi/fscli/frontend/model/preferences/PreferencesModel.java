@@ -9,7 +9,6 @@ import java.nio.file.Path;
 
 @Singleton
 public class PreferencesModel implements IPreferencesModel {
-    //connect the frontEnd with backEnd
     private final PreferencesApplicationInterface preferences;
 
 
