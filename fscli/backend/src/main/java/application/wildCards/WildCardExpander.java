@@ -9,6 +9,7 @@ import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import dataaccess.fileSystem.DataStore;
 import dataaccess.fileSystem.DataStoreInterface;
+import exceptions.FSException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -33,7 +34,7 @@ public class WildCardExpander implements WildCardExpanderInterface {
     }
 
 
-    public List<String> expand(List<String> tokens) {
+    public List<String> expand(List<String> tokens) throws FSException {
 
         List<String> finalList = new ArrayList<>();
 
@@ -54,7 +55,7 @@ public class WildCardExpander implements WildCardExpanderInterface {
         return s.contains("*") || s.contains("?");
     }
 
-    private List<String> expandGlob(String rawPath) {
+    private List<String> expandGlob(String rawPath) throws FSException {
 
         // 1. separazione parent e pattern
         String parent = pathResolver.getParentPath(rawPath);

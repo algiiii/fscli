@@ -1,5 +1,6 @@
 package ch.supsi.fscli.frontend.view;
 
+import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.service.II18nService;
@@ -19,7 +20,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.Font;
 
 import java.io.IOException;
-
 @Singleton
 public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 

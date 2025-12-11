@@ -12,9 +12,10 @@ public class PreferencesModel implements IPreferencesModel {
     //connect the frontEnd with backEnd
     private final PreferencesApplicationInterface preferences;
 
+
     @Inject
-    public PreferencesModel() {
-        this.preferences = PreferencesApplication.getInstance();
+    public PreferencesModel(PreferencesApplicationInterface preferences) {
+        this.preferences = preferences;
     }
 
     @Override

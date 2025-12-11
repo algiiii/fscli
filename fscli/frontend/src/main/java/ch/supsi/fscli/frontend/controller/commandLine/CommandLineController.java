@@ -7,7 +7,6 @@ import javafx.fxml.FXML;
 
 @Singleton
 public class CommandLineController implements ICommandLineController {
-
     private final ICommandLineModel model;
 
     @Inject

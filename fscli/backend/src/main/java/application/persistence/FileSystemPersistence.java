@@ -5,6 +5,7 @@ import business.FileSystem.dto.FileSystemDTO;
 import business.JsonSerializerBusiness;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import exceptions.FSException;
 
 import java.io.File;
 import java.io.IOException;
@@ -26,7 +27,7 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
     }
 
     @Override
-    public void saveToFile(File file) throws IOException {
+    public void saveToFile(File file) throws IOException, FSException {
         FileSystemDTO dto = fileSystemService.exportFileSystem();
         jsonSerializer.saveToFile(dto, file);
         this.currentFile = file;
