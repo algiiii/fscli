@@ -1,7 +1,10 @@
 package business.preferences;
 
+import com.google.inject.ImplementedBy;
+
 import java.nio.file.Path;
 
+@ImplementedBy(PreferencesBusiness.class)
 public interface PreferencesBusinessInterface {
 
     Object getPreferences(String key);

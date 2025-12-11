@@ -1,8 +1,11 @@
 package business.FileSystem.core;
 
+import business.commands.CommandRepository;
+import com.google.inject.ImplementedBy;
 import exceptions.FSException;
 
-public interface CommandRegistryInterface {
+@ImplementedBy(CommandRepository.class)
+interface CommandRegistryInterface {
 
     void cd(String path) throws FSException;
 
