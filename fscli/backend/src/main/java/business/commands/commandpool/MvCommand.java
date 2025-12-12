@@ -15,4 +15,11 @@ public class MvCommand extends ICommand {
         fs.mv(source, dest);
         return "";
     }
+
+    @Override
+    public String getHelp() {
+        return "mv <source> <dest>: Sposta o rinomina file e directory.\n" +
+                "Se la destinazione è una directory esistente, il file viene spostato al suo interno.\n" +
+                "Se la destinazione non esiste, il file viene rinominato.";
+    }
 }

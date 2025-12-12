@@ -12,6 +12,13 @@ public class TouchCommand extends ICommand {
             if (c != null)
                 fs.touch(c);
         }
+
         return "";
+    }
+
+    @Override
+    public String getHelp() {
+        return "touch <path>: Crea un nuovo file vuoto se non esiste.\n" +
+                "Se il file esiste già, non ne modifica il contenuto.";
     }
 }

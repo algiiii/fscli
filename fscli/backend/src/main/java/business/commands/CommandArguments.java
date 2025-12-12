@@ -8,6 +8,8 @@ import java.util.Set;
 public class CommandArguments {
     private final Set<Character> flags = new HashSet<>();
     private final List<String> operands = new ArrayList<>();
+    private boolean help = false;
+
 
     public CommandArguments(List<String> rawArgs) {
         parse(rawArgs);
@@ -20,6 +22,9 @@ public class CommandArguments {
 
         for (String arg : rawArgs) {
             if (!stopParsingFlags && arg.startsWith("-") && !arg.equals("-")) {
+
+                if (arg.equals("--help"))
+                    help = true;
 
                 if (arg.equals("--")) {
                     stopParsingFlags = true;
@@ -50,5 +55,9 @@ public class CommandArguments {
             return operands.get(index);
         }
         return null;
+    }
+
+    public boolean isHelp() {
+        return help;
     }
 }

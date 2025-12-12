@@ -14,4 +14,6 @@ public abstract class ICommand {
 
 
     public abstract String execute(CommandArguments arguments) throws FSException;
+
+    public abstract String getHelp();
 }

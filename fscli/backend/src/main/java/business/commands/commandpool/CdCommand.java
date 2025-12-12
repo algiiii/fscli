@@ -15,4 +15,10 @@ public class CdCommand extends ICommand {
         fs.cd(path);
         return "";
     }
+
+    @Override
+    public String getHelp() {
+        return "cd <path>: Cambia la directory di lavoro corrente (CWD) nel percorso specificato.\n" +
+                "Supporta percorsi assoluti (es. /home) e relativi (es. .. o folder).";
+    }
 }

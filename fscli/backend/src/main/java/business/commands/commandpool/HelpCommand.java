@@ -7,6 +7,11 @@ public class HelpCommand extends ICommand {
 
     @Override
     public String execute(CommandArguments arguments) throws FSException {
-        return " ";
+        return "";
+    }
+
+    @Override
+    public String getHelp() {
+        return "";
     }
 }

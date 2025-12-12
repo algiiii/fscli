@@ -9,4 +9,9 @@ public class ClearCommand extends ICommand {
     public String execute(CommandArguments arguments) throws FSException {
         return "clear";
     }
+
+    @Override
+    public String getHelp() {
+        return "";
+    }
 }

@@ -20,4 +20,12 @@ public class LnCommand extends ICommand {
         return "";
     }
 
+    @Override
+    public String getHelp() {
+        return "ln [-s] <source> <dest>: Crea un collegamento (link) a un file esistente.\n" +
+                "Opzioni:\n" +
+                "  (default): Crea un Hard Link.\n" +
+                "  -s       : Crea un Soft Link (link simbolico).";
+    }
+
 }

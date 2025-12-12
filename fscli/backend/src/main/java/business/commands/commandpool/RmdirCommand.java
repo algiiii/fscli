@@ -14,4 +14,10 @@ public class RmdirCommand extends ICommand {
         }
         return "";
     }
+
+    @Override
+    public String getHelp() {
+        return "rmdir <path>: Rimuove una directory.\n" +
+                "La directory deve essere vuota per poter essere eliminata.";
+    }
 }

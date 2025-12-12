@@ -28,4 +28,13 @@ public class LsCommand extends ICommand {
 
         return finalString.toString();
     }
+
+    @Override
+    public String getHelp() {
+        return "ls [-i] [path]: Elenca il contenuto di una directory.\n" +
+                "Se il path non è specificato, usa la directory corrente.\n" +
+                "Opzioni:\n" +
+                "  -i : Mostra il numero di inode accanto a ogni file/directory.";
+        
+    }
 }

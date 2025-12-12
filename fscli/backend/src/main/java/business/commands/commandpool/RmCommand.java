@@ -13,4 +13,10 @@ public class RmCommand extends ICommand {
         }
         return "";
     }
+
+    @Override
+    public String getHelp() {
+        return "rm <path>: Rimuove (elimina) un file dal file system.\n" +
+                "Attenzione: Non può rimuovere directory (usa rmdir per quelle).";
+    }
 }

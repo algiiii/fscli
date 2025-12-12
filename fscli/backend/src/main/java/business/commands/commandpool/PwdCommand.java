@@ -13,4 +13,9 @@ public class PwdCommand extends ICommand {
             finalString.append(finalString).append(fs.pwd());
         return finalString.toString();
     }
+
+    @Override
+    public String getHelp() {
+        return "pwd: Stampa a video il percorso assoluto della directory di lavoro corrente.";
+    }
 }
