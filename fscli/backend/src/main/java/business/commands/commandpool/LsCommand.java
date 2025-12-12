@@ -7,7 +7,12 @@ public class LsCommand extends ICommand {
 
 
     @Override
-    public void execute(CommandArguments arguments) throws FSException {
+    public String execute(CommandArguments arguments) throws FSException {
+        StringBuilder finalString = new StringBuilder();
+        for (String c : arguments.getOperands())
+            finalString.append(finalString).append(fs.ls(c));
 
+
+        return finalString.toString();
     }
 }

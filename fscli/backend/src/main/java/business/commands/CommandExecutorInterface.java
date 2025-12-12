@@ -9,7 +9,7 @@ import java.util.List;
 @ImplementedBy(CommandExecutor.class)
 public interface CommandExecutorInterface {
 
-    void execute(List<String> argouments) throws FSException, CommandNotFoundException;
+    String execute(List<String> argouments) throws FSException, CommandNotFoundException;
 
 
 }

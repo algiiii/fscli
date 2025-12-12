@@ -7,11 +7,12 @@ public class CdCommand extends ICommand {
 
 
     @Override
-    public void execute(CommandArguments arguments) throws FSException {
+    public String execute(CommandArguments arguments) throws FSException {
         String path = arguments.getOperand(0);
         if (path.isBlank())
-            return;
+            return "";
 
         fs.cd(path);
+        return "";
     }
 }

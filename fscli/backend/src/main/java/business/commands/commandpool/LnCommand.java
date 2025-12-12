@@ -9,7 +9,7 @@ public class LnCommand extends ICommand {
 
 
     @Override
-    public void execute(CommandArguments arguments) throws FSException {
+    public String execute(CommandArguments arguments) throws FSException {
 
         String source = arguments.getOperand(0);
         String target = arguments.getOperand(1);
@@ -17,7 +17,7 @@ public class LnCommand extends ICommand {
             fs.createSoftLink(source, target);
         else
             fs.createHardLink(source, target);
-
+        return "";
     }
 
 }

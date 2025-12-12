@@ -17,6 +17,8 @@ public class CommandLineModel implements ICommandLineModel {
 
     @Override
     public void sendCommand(String entireCommand) {
-        commandLineApplication.exectuteRequest(entireCommand);
+
+        String result = commandLineApplication.exectuteRequest(entireCommand);
+        System.out.printf(result);
     }
 }

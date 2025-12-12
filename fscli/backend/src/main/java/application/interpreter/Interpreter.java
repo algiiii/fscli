@@ -28,16 +28,18 @@ public class Interpreter implements InterpreterInterface {
     }
 
     @Override
-    public void exectuteRequest(String rawCommand) {
+    public String exectuteRequest(String rawCommand) {
         List<String> rawTokens = parser.parse(rawCommand);
         //TODO capire come gestire se vuoto
         try {
             List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
 
-            executor.execute(readyTokens);
+
+            return executor.execute(readyTokens);
         } catch (FSException | CommandNotFoundException e) {
-            System.out.println(e.getMessage());
+            return e.getMessage();
         }
+
 
     }
 

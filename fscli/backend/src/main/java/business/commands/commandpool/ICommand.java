@@ -13,5 +13,5 @@ public abstract class ICommand {
     protected FileSystemService fs;
 
 
-    public abstract void execute(CommandArguments arguments) throws FSException;
+    public abstract String execute(CommandArguments arguments) throws FSException;
 }

@@ -42,7 +42,7 @@ public class WildCardExpander implements WildCardExpanderInterface {
 
             if (!containsWildcard(t)) {
                 finalList.add(t);
-
+                continue;
             }
 
             finalList.addAll(expandGlob(t));

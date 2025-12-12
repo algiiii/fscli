@@ -6,7 +6,7 @@ import exceptions.FSException;
 public class ClearCommand extends ICommand {
 
     @Override
-    public void execute(CommandArguments arguments) throws FSException {
-
+    public String execute(CommandArguments arguments) throws FSException {
+        return "";
     }
 }

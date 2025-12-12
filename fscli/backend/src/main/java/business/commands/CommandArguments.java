@@ -15,8 +15,12 @@ public class CommandArguments {
 
     private void parse(List<String> rawArgs) {
         boolean stopParsingFlags = false;
+        if (rawArgs.isEmpty())
+            operands.add(".");
+
         for (String arg : rawArgs) {
             if (!stopParsingFlags && arg.startsWith("-") && !arg.equals("-")) {
+
                 if (arg.equals("--")) {
                     stopParsingFlags = true;
                 } else {
@@ -25,20 +29,20 @@ public class CommandArguments {
                         flags.add(arg.charAt(i));
                     }
                 }
+
             } else {
                 operands.add(arg);
             }
         }
-    }
 
+    }
 
     public boolean hasFlag(char flag) {
-        return false;
+        return flags.contains(flag);
     }
 
-
     public List<String> getOperands() {
-        return List.of();
+        return List.copyOf(operands);
     }
 
     public String getOperand(int index) {

@@ -6,10 +6,11 @@ import exceptions.FSException;
 public class RmCommand extends ICommand {
 
     @Override
-    public void execute(CommandArguments arguments) throws FSException {
+    public String execute(CommandArguments arguments) throws FSException {
         for (String c : arguments.getOperands()) {
             if (c != null)
                 fs.rm(c);
         }
+        return "";
     }
 }
