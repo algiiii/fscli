@@ -32,9 +32,10 @@ public class CommandExecutor implements CommandExecutorInterface {
             throw new CommandNotFoundException();
 
         command = repository.getCommand(commandName);
-        if(commandArguments.isHelp())
-         return command.getHelp();
-        
+        if (commandArguments.isHelp())
+            return command.getHelp();
+        command.validateArgs(commandArguments);
+
         return command.execute(commandArguments);
 
     }

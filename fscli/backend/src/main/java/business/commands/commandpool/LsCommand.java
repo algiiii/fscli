@@ -2,6 +2,7 @@ package business.commands.commandpool;
 
 import business.commands.CommandArguments;
 import exceptions.FSException;
+import exceptions.InvalidCommandArgumentException;
 
 import java.util.List;
 
@@ -35,6 +36,17 @@ public class LsCommand extends ICommand {
                 "Se il path non è specificato, usa la directory corrente.\n" +
                 "Opzioni:\n" +
                 "  -i : Mostra il numero di inode accanto a ogni file/directory.";
-        
+
+    }
+
+    @Override
+    public void validateArgs(CommandArguments arguments) throws InvalidCommandArgumentException {
+        for (char flag : arguments.getFlags()) {
+            if (flag != 'i') {
+                throw new InvalidCommandArgumentException("ls: invalid option '" + flag + "'");
+            }
+        }
+
+
     }
 }

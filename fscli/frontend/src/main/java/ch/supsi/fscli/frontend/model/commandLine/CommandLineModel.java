@@ -25,7 +25,7 @@ public class CommandLineModel implements ICommandLineModel {
         String result = commandLineApplication.exectuteRequest(entireCommand);
         if (result != null && !result.isEmpty())
             outputModel.printResult(result);
-        if (result.equals("clear"))
+        if (result.equals("__CLEAR__"))
             outputModel.clear();
 
 

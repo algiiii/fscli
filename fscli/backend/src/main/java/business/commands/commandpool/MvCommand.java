@@ -2,6 +2,7 @@ package business.commands.commandpool;
 
 import business.commands.CommandArguments;
 import exceptions.FSException;
+import exceptions.InvalidCommandArgumentException;
 
 public class MvCommand extends ICommand {
 
@@ -21,5 +22,16 @@ public class MvCommand extends ICommand {
         return "mv <source> <dest>: Sposta o rinomina file e directory.\n" +
                 "Se la destinazione è una directory esistente, il file viene spostato al suo interno.\n" +
                 "Se la destinazione non esiste, il file viene rinominato.";
+    }
+
+    @Override
+    public void validateArgs(CommandArguments arguments) throws InvalidCommandArgumentException {
+        if (!arguments.getFlags().isEmpty()) {
+            throw new InvalidCommandArgumentException("mv:  no options ");
+        }
+        if (arguments.operandSize() != 2) {
+            throw new InvalidCommandArgumentException("mv: wrong arguments number: mv <source> <dest>");
+        }
+
     }
 }

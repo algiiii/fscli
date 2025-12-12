@@ -42,10 +42,11 @@ public class WildCardExpander implements WildCardExpanderInterface {
 
             if (!containsWildcard(t)) {
                 finalList.add(t);
-                continue;
+            } else {
+                finalList.addAll(expandGlob(t));
             }
 
-            finalList.addAll(expandGlob(t));
+
         }
         return finalList;
     }
@@ -85,6 +86,9 @@ public class WildCardExpander implements WildCardExpanderInterface {
         // 5. filtro
         List<String> results = new ArrayList<>();
         for (String name : names) {
+            if (name.equals(".") || name.equals("..")) {
+                continue;
+            }
             if (regex.matcher(name).matches()) {
 
                 if (parent.equals(".")) {

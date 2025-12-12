@@ -12,22 +12,34 @@ import jakarta.inject.Singleton;
 public class ListContent extends AbstractCommand implements ListContentInterface {
     @Override
     public String execute(String path) throws FSException {
-        Inode dirInode = null;
+        Inode inode = null;
         try {
-            dirInode = pathResolver.resolveOrThrow(path, context.getCwd());
+            inode = pathResolver.resolveOrThrow(path, context.getCwd());
         } catch (FSException e) {
             throw FSExceptionWrapper.wrapFS("ls", path, e);
         }
-        Directory parentDir = (Directory) dataStore.get(dirInode.getId());
-        StringBuilder stringBuilder = new StringBuilder();
-        for (DirectoryEntry c : parentDir.getEntries()) {
-            if (c.name().equals(".") | c.name().equals(".."))
-                continue;
-            stringBuilder.append(c.name());
-            stringBuilder.append(" ");
+
+
+        if (inode.getType() == FSType.DIRECTORY) {
+            Directory parentDir = (Directory) dataStore.get(inode.getId());
+            StringBuilder stringBuilder = new StringBuilder();
+
+
+            for (DirectoryEntry c : parentDir.getEntries()) {
+                if (c.name().equals(".") | c.name().equals(".."))
+                    continue;
+                stringBuilder.append(c.name());
+                stringBuilder.append(" ");
+            }
+            return stringBuilder.toString().trim();
+        } else if (inode.getType() == FSType.FILE) {
+            return pathResolver.getFileName(path);
+
         }
-        return stringBuilder.toString();
+        return "";
     }
+
+
 }
 
 

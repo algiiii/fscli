@@ -1,9 +1,6 @@
 package business.commands;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class CommandArguments {
     private final Set<Character> flags = new HashSet<>();
@@ -17,8 +14,6 @@ public class CommandArguments {
 
     private void parse(List<String> rawArgs) {
         boolean stopParsingFlags = false;
-        if (rawArgs.isEmpty())
-            operands.add(".");
 
         for (String arg : rawArgs) {
             if (!stopParsingFlags && arg.startsWith("-") && !arg.equals("-")) {
@@ -55,9 +50,22 @@ public class CommandArguments {
             return operands.get(index);
         }
         return null;
+
+    }
+
+    public int operandSize() {
+        return operands.size();
+    }
+
+    public boolean emptyFlags() {
+        return flags.isEmpty();
     }
 
     public boolean isHelp() {
         return help;
+    }
+
+    public Set<Character> getFlags() {
+        return Collections.unmodifiableSet(flags);
     }
 }

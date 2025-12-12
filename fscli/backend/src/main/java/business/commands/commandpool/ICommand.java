@@ -6,6 +6,7 @@ import business.commands.CommandArguments;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import exceptions.FSException;
+import exceptions.InvalidCommandArgumentException;
 
 @Singleton
 public abstract class ICommand {
@@ -16,4 +17,6 @@ public abstract class ICommand {
     public abstract String execute(CommandArguments arguments) throws FSException;
 
     public abstract String getHelp();
+
+    public abstract void validateArgs(CommandArguments arguments) throws InvalidCommandArgumentException;
 }

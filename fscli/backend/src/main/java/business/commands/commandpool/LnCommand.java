@@ -3,6 +3,7 @@ package business.commands.commandpool;
 import business.commands.CommandArguments;
 import com.google.inject.Singleton;
 import exceptions.FSException;
+import exceptions.InvalidCommandArgumentException;
 
 @Singleton
 public class LnCommand extends ICommand {
@@ -26,6 +27,22 @@ public class LnCommand extends ICommand {
                 "Opzioni:\n" +
                 "  (default): Crea un Hard Link.\n" +
                 "  -s       : Crea un Soft Link (link simbolico).";
+    }
+
+    @Override
+    public void validateArgs(CommandArguments arguments) throws InvalidCommandArgumentException {
+        for (char flag : arguments.getFlags()) {
+            if (flag != 's') {
+                throw new InvalidCommandArgumentException("ln: not valid option -'" + flag + "'");
+            }
+        }
+        if (arguments.getOperands().size() != 2) {
+            throw new InvalidCommandArgumentException("ln: missing arguments:  ln [-s] <source> <dest>");
+        }
+        if (arguments.getOperand(0).isBlank() || arguments.getOperand(1).isBlank()) {
+            throw new InvalidCommandArgumentException("ln: <source> or  <dest> empty");
+        }
+
     }
 
 }
