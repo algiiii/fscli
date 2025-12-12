@@ -1,18 +1,15 @@
 package ch.supsi.fscli.frontend.controller;
 
-import business.FileSystem.commands.AbstractCommand;
 import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.persistence.IPersistenceController;
 import ch.supsi.fscli.frontend.controller.persistence.PersistenceController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
 import ch.supsi.fscli.frontend.controller.preferences.PreferencesController;
-import ch.supsi.fscli.frontend.model.I18n.ISupportedLanguagesModel;
-import ch.supsi.fscli.frontend.model.I18n.SupportedLanguagesModel;
 import ch.supsi.fscli.frontend.model.commandLine.CommandLineModel;
-import ch.supsi.fscli.frontend.model.commandLine.ErrorModel;
 import ch.supsi.fscli.frontend.model.commandLine.ICommandLineModel;
-import ch.supsi.fscli.frontend.model.commandLine.IModelError;
+import ch.supsi.fscli.frontend.model.commandLine.IOutputModel;
+import ch.supsi.fscli.frontend.model.commandLine.OutputModel;
 import ch.supsi.fscli.frontend.model.persistence.IPersistenceModel;
 import ch.supsi.fscli.frontend.model.persistence.PersistenceModel;
 import ch.supsi.fscli.frontend.model.preferences.IPreferencesModel;
@@ -26,6 +23,7 @@ import ch.supsi.fscli.frontend.view.LogViewFxml;
 import ch.supsi.fscli.frontend.view.MenuBarViewFxml;
 import ch.supsi.fscli.frontend.view.OutputViewFxml;
 import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
 
 public class FrontEndModule extends AbstractModule {
     @Override
@@ -53,6 +51,6 @@ public class FrontEndModule extends AbstractModule {
         bind(OutputViewFxml.class);
         bind(LogViewFxml.class);
         // bind(PreferencesViewFxml.class).in(Singleton.class);
-    
+        bind(IOutputModel.class).to(OutputModel.class).in(Singleton.class);
     }
 }

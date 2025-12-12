@@ -21,6 +21,8 @@ public class ListContent extends AbstractCommand implements ListContentInterface
         Directory parentDir = (Directory) dataStore.get(dirInode.getId());
         StringBuilder stringBuilder = new StringBuilder();
         for (DirectoryEntry c : parentDir.getEntries()) {
+            if (c.name().equals(".") | c.name().equals(".."))
+                continue;
             stringBuilder.append(c.name());
             stringBuilder.append(" ");
         }

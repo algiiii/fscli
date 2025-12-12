@@ -20,6 +20,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.Font;
 
 import java.io.IOException;
+
 @Singleton
 public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
@@ -79,13 +80,18 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
         this.spacer2.setPrefWidth(PREF_COMMAND_SPACER_WIDTH);
 
         this.commandLine.setPrefColumnCount(parseInt(preferencesController.getPreference("cmdLine-columns-num"), COMMAND_LINE_PREF_COLUMN_COUNT));
+        this.commandLine.setOnAction(event -> enterPressed());
     }
 
     @FXML
     public void enterPressed() {
         //TODO comportamento
         commandLineController.sendCommand(commandLine.getText());
+
+        //empty the textbox
+        this.commandLine.setText("");
     }
+
     @Override
     public Node getNode() {
         return this.HBox_cli;

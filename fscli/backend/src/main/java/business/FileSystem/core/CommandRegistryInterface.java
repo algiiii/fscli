@@ -26,4 +26,7 @@ public interface CommandRegistryInterface {
     void mv(String source, String dest) throws FSException;
 
     void createSoftLink(String source, String dest) throws FSException;
+
+    String lsInode(String path) throws FSException;
+
 }

@@ -3,10 +3,7 @@ package business.FileSystem.commands;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
-import exceptions.FSException;
-import exceptions.FSExceptionWrapper;
-import exceptions.NotADirectoryException;
-import exceptions.PathNotFoundException;
+import exceptions.*;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -22,7 +19,11 @@ public class CreateDirectory extends AbstractCommand implements CreateDirectoryI
         } catch (FSException e) {
             throw FSExceptionWrapper.wrapFS("mkdir", path, e);
         }
+        Directory parentDirectory = (Directory) dataStore.get(parentDirInode.getId());
+        if (parentDirectory.getEntryByName(dirName) != null) {
 
+            throw new DirectoryAlreadyExist(dirName + " ERROR : Directory already exist");
+        }
 
         //L'inode della nuova directory
         Inode dirInode = new Inode(FSType.DIRECTORY);
@@ -33,7 +34,7 @@ public class CreateDirectory extends AbstractCommand implements CreateDirectoryI
         currentDir.addNewEntry("..", parentDirInode.getId());
         dataStore.add(dirInode.getId(), currentDir);
         //Aggiungo alla directory parent
-        Directory parentDirectory = (Directory) dataStore.get(parentDirInode.getId());
+
         parentDirectory.addNewEntry(dirName, dirInode.getId());
 
     }

@@ -15,11 +15,12 @@ public class CommandRegistry implements CommandRegistryInterface {
     private final RemoveFileInterface rm;
     private final CreateHardLinkInterface hardLink;
     private final ListContentInterface ls;
+    private final ListContentInodeInterface lsInode;
     private final MoveInterface mv;
     private final CreateSoftLinkInterface softLink;
 
     @Inject
-    public CommandRegistry(ChangeDirectoryInterface cd, CreateDirectoryInterface mkdir, CreateFileInterface touch, PWDInterface pwd, RemoveDirectoryInterface rmdir, RemoveFileInterface rm, CreateHardLinkInterface hardLink, ListContentInterface ls, MoveInterface mv, CreateSoftLinkInterface softLink) {
+    public CommandRegistry(ChangeDirectoryInterface cd, CreateDirectoryInterface mkdir, CreateFileInterface touch, PWDInterface pwd, RemoveDirectoryInterface rmdir, RemoveFileInterface rm, CreateHardLinkInterface hardLink, ListContentInterface ls, ListContentInodeInterface lsInode, MoveInterface mv, CreateSoftLinkInterface softLink) {
         this.cd = cd;
         this.mkdir = mkdir;
         this.touch = touch;
@@ -28,6 +29,7 @@ public class CommandRegistry implements CommandRegistryInterface {
         this.rm = rm;
         this.hardLink = hardLink;
         this.ls = ls;
+        this.lsInode = lsInode;
         this.mv = mv;
         this.softLink = softLink;
     }
@@ -81,5 +83,10 @@ public class CommandRegistry implements CommandRegistryInterface {
     @Override
     public void createSoftLink(String source, String dest) throws FSException {
         softLink.execute(source, dest);
+    }
+
+    @Override
+    public String lsInode(String path) throws FSException {
+        return lsInode.execute(path);
     }
 }

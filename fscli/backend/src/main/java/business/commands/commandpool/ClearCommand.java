@@ -7,6 +7,6 @@ public class ClearCommand extends ICommand {
 
     @Override
     public String execute(CommandArguments arguments) throws FSException {
-        return "";
+        return "clear";
     }
 }

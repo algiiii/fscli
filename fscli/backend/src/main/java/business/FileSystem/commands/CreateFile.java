@@ -6,7 +6,10 @@ import business.FileSystem.model.File;
 import business.FileSystem.model.Inode;
 import exceptions.FSException;
 import exceptions.FSExceptionWrapper;
+import exceptions.FileAlreadyExistsException;
 import jakarta.inject.Singleton;
+
+import javax.swing.*;
 
 @Singleton
 public class CreateFile extends AbstractCommand implements CreateFileInterface {
@@ -16,19 +19,29 @@ public class CreateFile extends AbstractCommand implements CreateFileInterface {
         String parentPath = pathResolver.getParentPath(path);
         String fileName = pathResolver.getFileName(path);
         Inode parentDir = null;
+
+
         try {
             parentDir = pathResolver.resolveOrThrow(parentPath, context.getCwd());
         } catch (FSException e) {
             throw FSExceptionWrapper.wrapFS("touch", path, e);
         }
-
+        Directory parentNode = (Directory) dataStore.get(parentDir.getId());
+        if (parentNode.getEntryByName(fileName) != null)
+            throw new FileAlreadyExistsException(fileName + " FIle already exist");
+        File currentFile;
         String[] split = pathResolver.splitFileName(fileName);
-        File currentFile = new File(split[0], split[1]);
+        if (split.length != 2)
+            currentFile = new File(split[0], null);
+        else
+            currentFile = new File(split[0], split[1]);
+
+
         Inode fileInode = new Inode(FSType.FILE);
         inodeRepo.add(fileInode);
         dataStore.add(fileInode.getId(), currentFile);
 
-        Directory parentNode = (Directory) dataStore.get(parentDir.getId());
+
         parentNode.addNewEntry(fileName, fileInode.getId());
     }
 }

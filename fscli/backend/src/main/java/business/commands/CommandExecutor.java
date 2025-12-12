@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import exceptions.CommandNotFoundException;
 import exceptions.FSException;
+import exceptions.FSExceptionWrapper;
 
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class CommandExecutor implements CommandExecutorInterface {
         CommandArguments commandArguments = new CommandArguments(args);
 
         if (!repository.hasCommand(commandName))
-            throw new RuntimeException("comando non esiste");
+            throw new CommandNotFoundException();
 
         command = repository.getCommand(commandName);
 

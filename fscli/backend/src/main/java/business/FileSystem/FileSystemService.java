@@ -30,4 +30,5 @@ public interface FileSystemService {
 
     void createSoftLink(String sourcePath, String destPath) throws FSException;
 
+    String lsInode(String path) throws FSException;
 }

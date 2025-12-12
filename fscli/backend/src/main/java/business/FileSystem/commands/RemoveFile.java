@@ -3,9 +3,7 @@ package business.FileSystem.commands;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
-import exceptions.FSException;
-import exceptions.FSExceptionWrapper;
-import exceptions.InvalidCommandArgumentException;
+import exceptions.*;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -21,7 +19,13 @@ public class RemoveFile extends AbstractCommand implements RemoveFileInterface {
             fileInode = pathResolver.resolveOrThrow(path, context.getCwd());
         } catch (FSException e) {
             throw FSExceptionWrapper.wrapFS("rm", path, e);
+
         }
+        if (fileInode.getType() == FSType.DIRECTORY) {
+
+            throw new NotAFileException("rm:" + fileToRemove + " is not a file");
+        }
+
         inodeRepo.remove(fileInode.getId());
         dataStore.remove(fileInode.getId());
 

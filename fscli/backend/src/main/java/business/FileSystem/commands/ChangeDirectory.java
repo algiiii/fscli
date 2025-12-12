@@ -14,6 +14,8 @@ public class ChangeDirectory extends AbstractCommand implements ChangeDirectoryI
         Inode targetInode = null;
         try {
             targetInode = pathResolver.resolveOrThrow(path, context.getCwd());
+            if (targetInode.getType() != FSType.DIRECTORY)
+                throw new NotADirectoryException("path is not a directory");
         } catch (FSException e) {
             throw FSExceptionWrapper.wrapFS("cd", path, e);
         }

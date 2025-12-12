@@ -6,6 +6,8 @@ import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import exceptions.FSException;
 import exceptions.FSExceptionWrapper;
+import exceptions.NoSuchFileOrDirectory;
+import exceptions.NotADirectoryException;
 import jakarta.inject.Singleton;
 
 @Singleton
@@ -20,10 +22,16 @@ public class RemoveDirectory extends AbstractCommand implements RemoveDirectoryI
             Directory parentDirectory = (Directory) dataStore.get(parentInode.getId());
 
             DirectoryEntry entryToRemove = parentDirectory.getEntryByName(dirToRemoveName);
+            if (entryToRemove == null)
+                throw new NoSuchFileOrDirectory("entry not foud");
+
 
             Inode inodeToRemove = inodeRepo.get(entryToRemove.inodeId());
 
-
+            if (inodeToRemove.getType() != FSType.DIRECTORY) {
+                
+                throw new NotADirectoryException("not a directory");
+            }
             dataStore.remove(inodeToRemove.getId());
             inodeRepo.remove(inodeToRemove.getId());
 

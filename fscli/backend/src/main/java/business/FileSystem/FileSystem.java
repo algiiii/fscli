@@ -94,5 +94,10 @@ public class FileSystem implements FileSystemService {
         commands.createSoftLink(sourcePath, destPath);
     }
 
+    @Override
+    public String lsInode(String path) throws FSException {
+        return commands.lsInode(path);
+    }
+
 
 }
