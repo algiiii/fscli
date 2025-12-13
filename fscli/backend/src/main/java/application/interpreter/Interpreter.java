@@ -18,20 +18,17 @@ public class Interpreter implements InterpreterInterface {
     private final WildCardExpanderInterface wildCard;
     private final CommandExecutorInterface executor;
 
-    private final List<ErrorObserver> observers = new ArrayList<>();
-
     @Inject
-    public Interpreter(CommandParserInterface parser, WildCardExpanderInterface wildCard, CommandExecutorInterface excutor) {
+    public Interpreter(CommandParserInterface parser, WildCardExpanderInterface wildCard, CommandExecutorInterface executor) {
         this.parser = parser;
         this.wildCard = wildCard;
-        this.executor = excutor;
+        this.executor = executor;
     }
 
     @Override
-    public String exectuteRequest(String rawCommand) {
-        List<String> rawTokens = parser.parse(rawCommand);
-        //TODO capire come gestire se vuoto
+    public String executeRequest(String rawCommand) {
         try {
+            List<String> rawTokens = parser.parse(rawCommand);
             List<String> readyTokens = new ArrayList<>(wildCard.expand(rawTokens));
 
 
@@ -43,14 +40,4 @@ public class Interpreter implements InterpreterInterface {
 
     }
 
-    @Override
-    public void addErrorObserver(ErrorObserver observer) {
-        this.observers.add(observer);
-
-    }
-
-    private void notifyObserver(String message) {
-        for (ErrorObserver e : observers)
-            e.onError(message);
-    }
 }

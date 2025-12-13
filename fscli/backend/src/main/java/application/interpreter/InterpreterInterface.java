@@ -5,8 +5,7 @@ import com.google.inject.ImplementedBy;
 @ImplementedBy(Interpreter.class)
 public interface InterpreterInterface {
 
-    String exectuteRequest(String rawCommand);
+    String executeRequest(String rawCommand);
 
-    void addErrorObserver(ErrorObserver observer);
 
 }

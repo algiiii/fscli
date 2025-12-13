@@ -1,5 +1,7 @@
 package application.parser;
 
+import exceptions.FSException;
+import exceptions.InvalidCommandArgumentException;
 import exceptions.ShellSyntaxException;
 
 import java.util.ArrayList;
@@ -9,36 +11,34 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CommandParser implements CommandParserInterface {
+    /*
+     * Non uso split perchè se avessi mkdir tesi di lurea me le crea tutte e 3, con viroglette ne crea 1 , questo lo gestisce.
+     *
+     * */
 
-    //non posso usare split(" \\s+") perchè se  la directory si chiama tesi di bho mkdir creerebbe 3 cartelle non entrebbe li dentro
-
-    //quindi uso le regex
     private static final Pattern TOKEN_PATTERN = Pattern.compile("\"([^\"]*)\"|'([^']*)'|[^\\s\"']+");
 
     @Override
-    public List<String> parse(String rawInput) {
+    public List<String> parse(String rawInput) throws FSException {
 
         if (rawInput == null || rawInput.isBlank())
-            //TODO capire come integreare eccezione
-            return null;
+            throw new InvalidCommandArgumentException("you have to insert  the command ");
 
-        try {
-            validateQuotes(rawInput);
-        } catch (ShellSyntaxException e) {
-            return null;
-        }
+
+        validateQuotes(rawInput);
+
         List<String> tokens = new ArrayList<>();
 
         Matcher matcher = TOKEN_PATTERN.matcher(rawInput);
         while (matcher.find()) {
             if (matcher.group(1) != null) {
-                // Trovato testo tra doppi apici (es: "file name") -> Aggiunge: file name
+                //prendo il testo tra i doppi apici, il contenuto viene aggiunto senza virgolett
                 tokens.add(matcher.group(1));
             } else if (matcher.group(2) != null) {
-                // Trovato testo tra singoli apici (es: 'file name') -> Aggiunge: file name
+                //prendo il testo tra i singoli apici
                 tokens.add(matcher.group(2));
             } else {
-                // Trovata parola normale (es: ls, -l, /asd/)
+                //parole normali
                 tokens.add(matcher.group());
             }
         }
@@ -46,8 +46,7 @@ public class CommandParser implements CommandParserInterface {
 
     }
 
-
-    //funzione che serve per verificare già dall'inizio che le virgolette siano corrette, cosa che fa unix, se no da eccezione
+    // verifico le virgolette siano pari
     private void validateQuotes(String command) throws ShellSyntaxException {
         long doubleQuotes = command.chars().filter(ch -> ch == '"').count();
         long singleQuotes = command.chars().filter(ch -> ch == '\'').count();

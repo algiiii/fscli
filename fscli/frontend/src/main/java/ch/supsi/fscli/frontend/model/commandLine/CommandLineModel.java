@@ -22,7 +22,7 @@ public class CommandLineModel implements ICommandLineModel {
     public void sendCommand(String entireCommand) {
 
 
-        String result = commandLineApplication.exectuteRequest(entireCommand);
+        String result = commandLineApplication.executeRequest(entireCommand);
         if (result != null && !result.isEmpty())
             outputModel.printResult(result);
         if (result.equals("__CLEAR__"))

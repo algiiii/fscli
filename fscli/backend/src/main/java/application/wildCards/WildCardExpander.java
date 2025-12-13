@@ -1,5 +1,7 @@
 package application.wildCards;
 
+import business.FileSystem.DirectoryInspector;
+import business.FileSystem.DirectoryInspectorInterface;
 import business.FileSystem.PathResolverService;
 import business.FileSystem.core.FileSystemContext;
 import business.FileSystem.core.FileSystemContextInterface;
@@ -23,13 +25,13 @@ public class WildCardExpander implements WildCardExpanderInterface {
 
     private final PathResolverService pathResolver;
     private final FileSystemContextInterface context;
-    private final DataStoreInterface dataStore;
+    private final DirectoryInspectorInterface directoryInspector;
 
     @Inject
-    public WildCardExpander(PathResolverService pathResolver, FileSystemContextInterface context, DataStoreInterface datastore) {
+    public WildCardExpander(PathResolverService pathResolver, FileSystemContextInterface context, DirectoryInspectorInterface directoryInspector) {
         this.pathResolver = pathResolver;
         this.context = context;
-        this.dataStore = datastore;
+        this.directoryInspector = directoryInspector;
 
     }
 
@@ -53,37 +55,26 @@ public class WildCardExpander implements WildCardExpanderInterface {
 
 
     private boolean containsWildcard(String s) {
-        return s.contains("*") || s.contains("?");
+        return s.contains("*");
     }
 
     private List<String> expandGlob(String rawPath) throws FSException {
 
-        // 1. separazione parent e pattern
         String parent = pathResolver.getParentPath(rawPath);
         String pattern = pathResolver.getFileName(rawPath);
 
-        // 2. risolvo la directory padre
         Inode parentInode = pathResolver.resolvePath(parent, context.getCwd());
 
         if (parentInode == null || parentInode.getType() != FSType.DIRECTORY) {
             return List.of(rawPath);
         }
 
-        Directory dir = (Directory) dataStore.get(parentInode.getId());
-        if (dir == null) {
-            return List.of(rawPath);
-        }
 
-        // 3. ottengo i nomi dei figli
-        List<String> names = new ArrayList<>();
-        for (DirectoryEntry e : dir.getEntries()) {
-            names.add(e.name());
-        }
+        List<String> names = directoryInspector.getFileName(parent);
 
-        // 4. creo regex dal pattern glob
+
         Pattern regex = Pattern.compile(globToRegex(pattern));
 
-        // 5. filtro
         List<String> results = new ArrayList<>();
         for (String name : names) {
             if (name.equals(".") || name.equals("..")) {
@@ -104,6 +95,8 @@ public class WildCardExpander implements WildCardExpanderInterface {
         return results.isEmpty() ? List.of(rawPath) : results;
     }
 
+    //data in input una stringa, controlla carattere per carattere e la gestice in base alla regex.
+    //
     private String globToRegex(String glob) {
         StringBuilder sb = new StringBuilder("^");
 
@@ -112,9 +105,6 @@ public class WildCardExpander implements WildCardExpanderInterface {
                 case '*':
                     sb.append(".*");
                     break;
-                case '?':
-                    sb.append(".");
-                    break;
                 case '.':
                     sb.append("\\.");
                     break;
@@ -122,7 +112,7 @@ public class WildCardExpander implements WildCardExpanderInterface {
                     sb.append("\\\\");
                     break;
                 default:
-                    if ("+()^${}|[]".indexOf(c) != -1) {
+                    if ("+()^${}|[]?".indexOf(c) != -1) {
                         sb.append("\\").append(c);
                     } else {
                         sb.append(c);

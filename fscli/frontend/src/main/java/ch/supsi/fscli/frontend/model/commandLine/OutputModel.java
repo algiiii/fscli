@@ -8,7 +8,9 @@ import javafx.beans.property.StringProperty;
 
 @Singleton
 public class OutputModel implements IOutputModel {
+    //Property implementano il path observer, avvisano chiunque ascolti che il loro valore sta cambiando
     private final SimpleStringProperty lastOutput = new SimpleStringProperty("");
+    //il cambio di questo trigger fa scattare .clear e pulisce.
     private final BooleanProperty clearTrigger = new SimpleBooleanProperty(false);
 
     @Override
