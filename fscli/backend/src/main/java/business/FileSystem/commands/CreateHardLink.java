@@ -15,7 +15,7 @@ public class CreateHardLink extends AbstractCommand implements CreateHardLinkInt
         try {
             sourceInode = pathResolver.resolveOrThrow(sourcePath, context.getCwd());
         } catch (FSException e) {
-            throw new PathNotFoundException("Source directory not found");
+            throw new NoSuchFileOrDirectory("no such file or directory");
         }
 
         if (sourceInode.getType() == FSType.DIRECTORY) {
@@ -31,18 +31,18 @@ public class CreateHardLink extends AbstractCommand implements CreateHardLinkInt
             targetDirInode = pathResolver.resolveOrThrow(targetDirPath, context.getCwd());
         } catch (FSException e) {
 
-            throw new NoSuchFileOrDirectory("no directory");
+            throw new NoSuchFileOrDirectory("no such file or directory");
         }
 
         if (targetDirInode.getType() != FSType.DIRECTORY) {
-            throw new NoSuchFileOrDirectory("it's not a directory");
+            throw new NotADirectoryException(targetDirPath);
         }
 
         Directory targetDir = (Directory) dataStore.get(targetDirInode.getId());
 
         if (targetDir.getEntryByName(targetFileName) != null) {
 
-            throw new FileAlreadyExistsException("file already exist");
+            throw new FileAlreadyExistsException(destPath);
         }
 
         targetDir.addNewEntry(targetFileName, sourceInode.getId());

@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+//classe che implementa la logica di persistenza vera e propria
 @Singleton
 public class FileSystemMapper implements FileSystemMapperInterface, FsVisitor<FSObjectDTO>, FSDTOVisitor<FSObject> {
 
