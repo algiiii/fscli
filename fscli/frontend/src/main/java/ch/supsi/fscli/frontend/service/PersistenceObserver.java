@@ -1,8 +1,6 @@
 package ch.supsi.fscli.frontend.service;
 
-/**
- * Implements the Observer Pattern to notify views when filesystem modification state changes.
- */
+
 public interface PersistenceObserver {
     
     /**
