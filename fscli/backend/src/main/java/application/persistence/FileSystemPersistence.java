@@ -42,6 +42,13 @@ public class FileSystemPersistence implements FileSystemPersistenceInterface {
     }
 
     @Override
+    public void createNew() {
+        snapshot.resetToEmpty();
+        this.currentFile = null;
+        this.hasUnsavedChanges = false;
+    }
+
+    @Override
     public File getCurrentFile() {
         return currentFile;
     }

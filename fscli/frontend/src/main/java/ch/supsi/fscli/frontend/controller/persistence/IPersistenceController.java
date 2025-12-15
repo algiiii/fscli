@@ -1,5 +1,7 @@
 package ch.supsi.fscli.frontend.controller.persistence;
 
+import ch.supsi.fscli.frontend.service.PersistenceObserver;
+
 import java.io.File;
 
 public interface IPersistenceController {
@@ -10,6 +12,8 @@ public interface IPersistenceController {
 
     boolean loadFromFile(File file);
 
+    void createNew();
+
     File getCurrentFile();
 
     boolean hasFileSystem();
@@ -19,5 +23,10 @@ public interface IPersistenceController {
     boolean hasUnsavedChanges();
 
     void markAsModified();
+
+    // Observer pattern methods
+    void addObserver(PersistenceObserver observer);
+
+    void removeObserver(PersistenceObserver observer);
 }
 

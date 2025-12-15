@@ -13,6 +13,8 @@ public interface IPersistenceModel {
 
     void loadFromFile(File file) throws IOException, FSException;
 
+    void createNew();
+
     File getCurrentFile();
 
     boolean hasFileSystem();

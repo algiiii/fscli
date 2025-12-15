@@ -12,6 +12,8 @@ public interface FileSystemPersistenceInterface {
 
     void loadFromFile(File file) throws IOException;
 
+    void createNew();
+
     File getCurrentFile();
 
     boolean hasUnsavedChanges();

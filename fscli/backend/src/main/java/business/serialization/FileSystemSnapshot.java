@@ -2,6 +2,8 @@ package business.serialization;
 
 import business.FileSystem.core.FileSystemContextInterface;
 import business.FileSystem.dto.FileSystemDTO;
+import business.FileSystem.model.Directory;
+import business.FileSystem.model.FSType;
 import business.FileSystem.model.Inode;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -44,5 +46,23 @@ public class FileSystemSnapshot implements FileSystemSnapshotInterface {
         context.setRootInode(dto.getRootInodeId());
         context.setCwd(dto.getCurrentWorkingDirectory());
         Inode.setGeneralId(dto.getNextInodeId());
+    }
+
+    @Override
+    public void resetToEmpty() {
+        // Clear all existing data
+        inodeRepo.clear();
+        dataStore.clear();
+        Inode.setGeneralId(0);
+
+        // Create fresh root filesystem
+        Inode rootInode = new Inode(FSType.DIRECTORY);
+        context.setRootInode(rootInode.getId());
+        Directory root = new Directory("/");
+        root.addNewEntry(".", rootInode.getId());
+        root.addNewEntry("..", rootInode.getId());
+        inodeRepo.add(rootInode);
+        dataStore.add(context.getRootInode(), root);
+        context.setCwd(context.getRootInode());
     }
 }

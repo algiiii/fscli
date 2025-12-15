@@ -38,6 +38,11 @@ public class PersistenceModel implements IPersistenceModel {
     }
 
     @Override
+    public void createNew() {
+        persistence.createNew();
+    }
+
+    @Override
     public File getCurrentFile() {
         return persistence.getCurrentFile();
     }
