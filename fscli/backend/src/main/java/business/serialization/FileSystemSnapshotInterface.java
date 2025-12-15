@@ -8,4 +8,6 @@ public interface FileSystemSnapshotInterface {
     FileSystemDTO createSnapshot();
 
     void restoreSnapshot(FileSystemDTO dto);
+
+    void resetToEmpty();
 }

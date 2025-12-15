@@ -29,7 +29,7 @@
                 
                 <!-- Application Overview -->
                 <VBox spacing="12">
-                    <Label text="📖 Application Overview" 
+                    <Label text="Application Overview" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <TextArea text="This desktop GUI application simulates a UNIX-like filesystem, allowing you to interact with it through textual commands.&#10;&#10;Key Features:&#10;• Command-line interface for filesystem operations&#10;• Output area displaying command results&#10;• Log area showing command history and system messages&#10;• Ability to save and load filesystem states&#10;&#10;You can create directories, files, navigate the filesystem, and execute various UNIX commands in a safe, simulated environment."
@@ -39,7 +39,7 @@
                 
                 <!-- Getting Started -->
                 <VBox spacing="12">
-                    <Label text="🚀 Getting Started" 
+                    <Label text="Getting Started" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
@@ -55,7 +55,7 @@
                 
                 <!-- Available Commands -->
                 <VBox spacing="12">
-                    <Label text="⌨️ Available Commands" 
+                    <Label text="Available Commands" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     
@@ -135,7 +135,7 @@
                 
                 <!-- Path Specifications -->
                 <VBox spacing="12">
-                    <Label text="📁 Path Specifications" 
+                    <Label text="Path Specifications" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
@@ -169,7 +169,7 @@
                 
                 <!-- Command Feedback -->
                 <VBox spacing="12">
-                    <Label text="💬 Command Feedback" 
+                    <Label text="Command Feedback" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
@@ -198,7 +198,7 @@
                 
                 <!-- Additional Features -->
                 <VBox spacing="12">
-                    <Label text="⚙️ Additional Features" 
+                    <Label text="Additional Features" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
@@ -215,7 +215,7 @@
                 
                 <!-- Tips -->
                 <VBox spacing="12">
-                    <Label text="💡 Tips" 
+                    <Label text="Tips" 
                            style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
                     <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
                     <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #fff3cd; -fx-border-radius: 5; -fx-background-radius: 5;">
