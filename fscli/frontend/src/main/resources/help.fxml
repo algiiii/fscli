@@ -3,248 +3,40 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.supsi.fscli.frontend.view.HelpViewFxml"
-            minWidth="700" minHeight="600" prefWidth="850" prefHeight="700">
+            minWidth="600" minHeight="500" prefWidth="700" prefHeight="550">
     
     <!-- Top: Title -->
     <top>
-        <VBox alignment="CENTER" spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
-            <Label text="Help - Filesystem Command Interpreter Simulator" 
-                   style="-fx-font-weight: bold; -fx-font-size: 20px; -fx-text-fill: white;"/>
-            <Label text="User Guide and Command Reference" 
-                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 13px;"/>
+        <VBox alignment="CENTER" spacing="5">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label fx:id="titleLabel" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
         </VBox>
     </top>
     
-    <!-- Center: Scrollable Help Content -->
+    <!-- Center: Help Content -->
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: white;">
-            <VBox spacing="25" style="-fx-background-color: white;">
-                <padding>
-                    <Insets top="25" right="35" bottom="25" left="35"/>
-                </padding>
-                
-                <!-- Application Overview -->
-                <VBox spacing="12">
-                    <Label text="Application Overview" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <TextArea text="This desktop GUI application simulates a UNIX-like filesystem, allowing you to interact with it through textual commands.&#10;&#10;Key Features:&#10;• Command-line interface for filesystem operations&#10;• Output area displaying command results&#10;• Log area showing command history and system messages&#10;• Ability to save and load filesystem states&#10;&#10;You can create directories, files, navigate the filesystem, and execute various UNIX commands in a safe, simulated environment."
-                              wrapText="true" editable="false" prefHeight="180"
-                              style="-fx-background-color: #ecf0f1; -fx-border-color: #95a5a6; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 13px;"/>
-                </VBox>
-                
-                <!-- Getting Started -->
-                <VBox spacing="12">
-                    <Label text="Getting Started" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <Label text="1. Create a new filesystem: File → New" style="-fx-font-size: 13px;"/>
-                        <Label text="2. Type commands in the command line at the top of the window" style="-fx-font-size: 13px;"/>
-                        <Label text="3. Press Enter or click the 'enter' button to execute" style="-fx-font-size: 13px;"/>
-                        <Label text="4. View command results in the output area (middle section)" style="-fx-font-size: 13px;"/>
-                        <Label text="5. Check the log area (bottom) for command history" style="-fx-font-size: 13px;"/>
-                        <Label text="6. Save your work: File → Save or Save as..." style="-fx-font-size: 13px;"/>
-                        <Label text="7. Load a saved filesystem: File → Open..." style="-fx-font-size: 13px;"/>
-                    </VBox>
-                </VBox>
-                
-                <!-- Available Commands -->
-                <VBox spacing="12">
-                    <Label text="Available Commands" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    
-                    <GridPane hgap="20" vgap="15" style="-fx-padding: 10; -fx-background-color: #f8f9fa; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <columnConstraints>
-                            <ColumnConstraints minWidth="220" prefWidth="220"/>
-                            <ColumnConstraints minWidth="450"/>
-                        </columnConstraints>
-                        
-                        <!-- pwd -->
-                        <Label text="pwd" GridPane.columnIndex="0" GridPane.rowIndex="0" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Print the current working directory path" GridPane.columnIndex="1" GridPane.rowIndex="0" 
-                               wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- touch -->
-                        <Label text="touch FILE..." GridPane.columnIndex="0" GridPane.rowIndex="1" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Create one or more empty text files. Multiple files can be specified separated by spaces." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="1" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- mkdir -->
-                        <Label text="mkdir DIRECTORY..." GridPane.columnIndex="0" GridPane.rowIndex="2" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Create one or more directories. Parent directories must exist." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="2" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- cd -->
-                        <Label text="cd [DIRECTORY]" GridPane.columnIndex="0" GridPane.rowIndex="3" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Change the current working directory. If no directory specified, changes to root (/)." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="3" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- rm -->
-                        <Label text="rm FILE..." GridPane.columnIndex="0" GridPane.rowIndex="4" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Remove (delete) one or more files. Cannot remove directories." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="4" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- rmdir -->
-                        <Label text="rmdir DIRECTORY..." GridPane.columnIndex="0" GridPane.rowIndex="5" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Remove one or more empty directories. Directory must be empty to be removed." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="5" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- mv -->
-                        <Label text="mv SOURCE DESTINATION" GridPane.columnIndex="0" GridPane.rowIndex="6" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Move or rename a file or directory. Can move to a different location or simply rename." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="6" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- ln -->
-                        <Label text="ln [-s] TARGET LINK_NAME" GridPane.columnIndex="0" GridPane.rowIndex="7" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Create links: hard links (default) or symbolic/soft links (with -s option). Note: Cannot create hard links to directories." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="7" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- ls -->
-                        <Label text="ls [-i] [FILE...]" GridPane.columnIndex="0" GridPane.rowIndex="8" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="List directory contents. Use -i to show inode numbers. Without arguments, lists current directory." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="8" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- clear -->
-                        <Label text="clear" GridPane.columnIndex="0" GridPane.rowIndex="9" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Clear the output area, removing all previous command output." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="9" wrapText="true" style="-fx-font-size: 13px;"/>
-                        
-                        <!-- help -->
-                        <Label text="help" GridPane.columnIndex="0" GridPane.rowIndex="10" 
-                               style="-fx-font-family: 'Courier New', monospace; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
-                        <Label text="Display a list of all available commands with their synopsis in the output area." 
-                               GridPane.columnIndex="1" GridPane.rowIndex="10" wrapText="true" style="-fx-font-size: 13px;"/>
-                    </GridPane>
-                </VBox>
-                
-                <!-- Path Specifications -->
-                <VBox spacing="12">
-                    <Label text="Path Specifications" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <HBox spacing="10">
-                            <Label text="•" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-                            <Label text="Absolute paths: Start with / (e.g., /home/user/document.txt)" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="•" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-                            <Label text="Relative paths: Relative to current directory (e.g., ../parent/file.txt)" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="•" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-                            <Label text="Current directory: . (single dot) refers to the current working directory" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="•" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-                            <Label text="Parent directory: .. (double dot) refers to the parent directory" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="•" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-                            <Label text="Wildcard: * (asterisk) matches any characters in file/directory names (e.g., *.txt)" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                    </VBox>
-                </VBox>
-                
-                <!-- Command Feedback -->
-                <VBox spacing="12">
-                    <Label text="Command Feedback" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <HBox spacing="10">
-                            <Label text="✓" style="-fx-font-size: 13px; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
-                            <Label text="Successful commands: No output (silent success)" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="✗" style="-fx-font-size: 13px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
-                            <Label text="Command not found: &lt;command&gt;: command not found" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="⚠" style="-fx-font-size: 13px; -fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
-                            <Label text="Wrong syntax: usage: &lt;command synopsis&gt;" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                        <HBox spacing="10">
-                            <Label text="ℹ" style="-fx-font-size: 13px; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
-                            <Label text="Other errors: Appropriate error messages will be displayed" 
-                                   style="-fx-font-size: 13px;" wrapText="true"/>
-                        </HBox>
-                    </VBox>
-                </VBox>
-                
-                <!-- Additional Features -->
-                <VBox spacing="12">
-                    <Label text="Additional Features" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <Label text="• Preferences (Edit → Preferences): Customize fonts, columns, and rows for different areas" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• File Operations: Save and load filesystem states as JSON files for later use" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• Log Area: View command execution history and system messages" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• Output Area: See results of your commands and any output they produce" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                    </VBox>
-                </VBox>
-                
-                <!-- Tips -->
-                <VBox spacing="12">
-                    <Label text="Tips" 
-                           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #2c3e50;"/>
-                    <Separator style="-fx-background-color: #3498db; -fx-pref-height: 2;"/>
-                    <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #fff3cd; -fx-border-radius: 5; -fx-background-radius: 5;">
-                        <Label text="• Use 'pwd' frequently to know your current location in the filesystem" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• Use 'ls' to see what files and directories exist before operating on them" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• Save your filesystem regularly to avoid losing work" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                        <Label text="• Type 'help' in the command line for a quick command reference" 
-                               style="-fx-font-size: 13px;" wrapText="true"/>
-                    </VBox>
-                </VBox>
-                
-            </VBox>
-        </ScrollPane>
+        <VBox>
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <TextArea fx:id="helpContent" wrapText="true" editable="false" 
+                      VBox.vgrow="ALWAYS" style="-fx-font-family: monospace; -fx-font-size: 12px;"/>
+        </VBox>
     </center>
     
     <!-- Bottom: Close Button -->
     <bottom>
-        <HBox alignment="CENTER" spacing="10" style="-fx-background-color: #ecf0f1; -fx-border-color: #95a5a6; -fx-border-width: 1 0 0 0;">
+        <HBox alignment="CENTER">
             <padding>
-                <Insets top="15" right="20" bottom="15" left="20"/>
+                <Insets top="10" right="15" bottom="15" left="15"/>
             </padding>
-            <Button fx:id="closeButton" text="Close" onAction="#handleClose" 
-                    prefWidth="120" prefHeight="40"
-                    style="-fx-font-size: 14px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            <Button fx:id="closeButton" text="Close" onAction="#handleClose" prefWidth="100"/>
         </HBox>
     </bottom>
     
 </BorderPane>
-
