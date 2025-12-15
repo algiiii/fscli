@@ -109,7 +109,10 @@ public class PreferencesTest extends AbstractMainGUITest {
             Button saveButton = lookup("#saveButton").query();
             Assertions.assertNotNull(saveButton);
             Assertions.assertFalse(saveButton.isDisabled());
-            Assertions.assertTrue(saveButton.getText().toLowerCase().contains("save"));
+            // Button text can be "Save" (English) or "Salva" (Italian)
+            String buttonText = saveButton.getText().toLowerCase();
+            Assertions.assertTrue(buttonText.contains("save") || buttonText.contains("salva"),
+                    "Save button should have save/salva text");
         });
     }
 

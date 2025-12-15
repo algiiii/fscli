@@ -32,14 +32,15 @@ class HelpCommandTest {
     class ExecuteTests {
 
         @Test
-        @DisplayName("returns empty string")
-        void returnsEmptyString() {
+        @DisplayName("returns help content with available commands")
+        void returnsHelpContent() {
             try {
                 CommandArguments args = new CommandArguments(Collections.emptyList());
 
                 String result = helpCommand.execute(args);
 
-                assertEquals("", result);
+                assertNotNull(result);
+                assertFalse(result.isEmpty(), "Help command should return non-empty content");
             } catch (FSException e) {
                 fail("Should not throw: " + e.getMessage());
             }

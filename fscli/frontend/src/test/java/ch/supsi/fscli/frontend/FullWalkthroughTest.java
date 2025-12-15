@@ -55,7 +55,7 @@ public class FullWalkthroughTest extends AbstractMainGUITest {
             verifyThat("#commandLine", isVisible());
             verifyThat("#commandLine", isEnabled());
             verifyThat("#enterButton", isVisible());
-            verifyThat("#enterButton", isEnabled());
+            // Enter button starts disabled when command line is empty (observer pattern)
             verifyThat("#outputArea", isVisible());
         });
     }

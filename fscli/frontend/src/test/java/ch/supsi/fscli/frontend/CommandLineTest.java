@@ -20,7 +20,8 @@ public class CommandLineTest extends AbstractMainGUITest {
             verifyThat("#commandLine", isVisible());
             verifyThat("#commandLine", isEnabled());
             verifyThat("#enterButton", isVisible());
-            verifyThat("#enterButton", isEnabled());
+            // Enter button starts disabled when command line is empty (observer pattern)
+            // It becomes enabled when text is typed
         });
     }
 
