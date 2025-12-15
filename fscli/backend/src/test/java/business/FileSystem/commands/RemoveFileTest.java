@@ -76,7 +76,6 @@ public class RemoveFileTest {
         String parentPath = "/home";
         String name = "cartella";
         int cwdId = 10;
-        int dirId = 50;
 
         when(pathResolver.getParentPath(path)).thenReturn(parentPath);
         when(pathResolver.getFileName(path)).thenReturn(name);
@@ -84,7 +83,6 @@ public class RemoveFileTest {
 
 
         Inode dirInode = mock(Inode.class);
-        when(dirInode.getId()).thenReturn(dirId);
         when(dirInode.getType()).thenReturn(FSType.DIRECTORY);
 
         when(pathResolver.resolveOrThrow(path, cwdId)).thenReturn(dirInode);
