@@ -8,7 +8,23 @@ public class HelpCommand extends ICommand {
 
     @Override
     public String execute(CommandArguments arguments) throws FSException {
-        return "";
+        String helpMsg = """
+                Comandi Disponibili:
+                
+                - pwd               : Mostra il percorso corrente
+                - cd <path>         : Cambia directory
+                - ls                : Lista contenuto
+                - ls -i             : Lista contenuto (inode)
+                - mkdir <nome>      : Crea directory
+                - touch <nome>      : Crea file
+                - mv <src> <dst>    : Sposta file/dir
+                - rm <nome>         : Rimuove file
+                - rmdir <nome>      : Rimuove directory
+                - ln <src> <dst>    : Crea hard link
+                - ln -s <src> <dst> : Crea soft link
+                """;
+
+        return helpMsg;
     }
 
     @Override
@@ -21,8 +37,6 @@ public class HelpCommand extends ICommand {
         if (arguments.operandSize() != 0) {
             throw new InvalidCommandArgumentException("help:  has no options ");
         }
-//        if (arguments.getOperands().size() > 1) {
-//            throw new InvalidCommandArgumentException("help: troppi argomenti. Uso: help [comando]");
-//        }
+
     }
 }
