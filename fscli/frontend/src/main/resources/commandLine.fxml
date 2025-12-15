@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<HBox fx:id="HBox_cli" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+
+    <Label fx:id="commandLineLabel" text="Command:"/>
+
+    <Region fx:id="spacer1"/>
+
+    <TextField fx:id="commandLine"/>
+
+    <Region fx:id="spacer2"/>
+
+    <Button fx:id="enterButton" contentDisplay="CENTER" onAction="#enterPressed" text="Enter"/>
+</HBox>

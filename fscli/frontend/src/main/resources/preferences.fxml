@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" minHeight="500" minWidth="450" spacing="10" 
+      style="-fx-background-color: #f5f5f5;"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="ch.supsi.fscli.frontend.view.PreferencesViewFxml">
+    
+    <padding>
+        <Insets top="15" right="20" bottom="15" left="20"/>
+    </padding>
+
+    <!-- Language Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        <Label fx:id="languageSectionLabel" text="Language" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="languageLabel" text="Language:" prefWidth="120"/>
+            <ComboBox fx:id="languageCombobox" prefWidth="200"/>
+        </HBox>
+    </VBox>
+
+    <!-- Command Line Settings Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        <Label fx:id="cmdLineSectionLabel" text="Command Line Settings" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="cmdFontLabel" text="Font:" prefWidth="120"/>
+            <ComboBox fx:id="cmdFontCombobox" prefWidth="200"/>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="cmdColumnsLabel" text="Columns:" prefWidth="120"/>
+            <Spinner fx:id="cmdColumnsSpinner" editable="true" prefWidth="200"/>
+        </HBox>
+    </VBox>
+
+    <!-- Output Area Settings Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        <Label fx:id="outAreaSectionLabel" text="Output Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="outputFontLabel" text="Font:" prefWidth="120"/>
+            <ComboBox fx:id="outputFontCombobox" prefWidth="200"/>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="outAreaRowsLabel" text="Visible Rows:" prefWidth="120"/>
+            <Spinner fx:id="outAreaRowsSpinner" editable="true" prefWidth="200"/>
+        </HBox>
+    </VBox>
+
+    <!-- Log Area Settings Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        <Label fx:id="logAreaSectionLabel" text="Log Area Settings" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="logFontLabel" text="Font:" prefWidth="120"/>
+            <ComboBox fx:id="logFontCombobox" prefWidth="200"/>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="logAreaRowsLabel" text="Visible Rows:" prefWidth="120"/>
+            <Spinner fx:id="logAreaRowsSpinner" editable="true" prefWidth="200"/>
+        </HBox>
+    </VBox>
+
+    <!-- Save Button -->
+    <HBox alignment="CENTER">
+        <padding>
+            <Insets top="10"/>
+        </padding>
+        <Button fx:id="saveButton" onAction="#handleSave" text="Save" 
+                prefWidth="120" prefHeight="35"
+                style="-fx-background-color: #4a90d9; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+</VBox>
