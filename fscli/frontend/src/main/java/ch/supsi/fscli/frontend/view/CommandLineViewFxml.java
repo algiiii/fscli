@@ -1,8 +1,8 @@
 package ch.supsi.fscli.frontend.view;
 
-import ch.supsi.fscli.frontend.controller.commandLine.CommandLineController;
 import ch.supsi.fscli.frontend.controller.commandLine.ICommandLineController;
 import ch.supsi.fscli.frontend.controller.preferences.IPreferencesController;
+import ch.supsi.fscli.frontend.service.CommandInputObserver;
 import ch.supsi.fscli.frontend.service.II18nService;
 import ch.supsi.fscli.frontend.util.PreferenceParser;
 import com.google.inject.Inject;
@@ -22,7 +22,7 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 
 @Singleton
-public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
+public class CommandLineViewFxml implements ControlledFxView, PreferenceParser, CommandInputObserver {
 
     private static final int PREF_COMMAND_SPACER_WIDTH = 11;
     private static final int COMMAND_LINE_PREF_COLUMN_COUNT = 72;
@@ -81,6 +81,15 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
 
         this.commandLine.setPrefColumnCount(parseInt(preferencesController.getPreference("cmdLine-columns-num"), COMMAND_LINE_PREF_COLUMN_COUNT));
         this.commandLine.setOnAction(event -> enterPressed());
+
+        // Observer pattern: Initially disable enter button since text field is empty
+        this.enterButton.setDisable(true);
+        
+        // Add text change listener to observe input changes
+        this.commandLine.textProperty().addListener((observable, oldValue, newValue) -> {
+            boolean hasText = newValue != null && !newValue.trim().isEmpty();
+            onCommandInputChanged(hasText);
+        });
     }
 
     @FXML
@@ -95,5 +104,11 @@ public class CommandLineViewFxml implements ControlledFxView, PreferenceParser {
     @Override
     public Node getNode() {
         return this.HBox_cli;
+    }
+
+    @Override
+    public void onCommandInputChanged(boolean hasText) {
+        // Observer pattern callback: enable/disable Enter button based on text presence
+        this.enterButton.setDisable(!hasText);
     }
 }
