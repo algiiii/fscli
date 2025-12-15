@@ -3,12 +3,12 @@ package business.FileSystem.commands;
 import business.FileSystem.model.Directory;
 import business.FileSystem.model.DirectoryEntry;
 import exceptions.FSException;
+import exceptions.NoSuchFileOrDirectory;
+import exceptions.NotADirectoryException;
 import jakarta.inject.Singleton;
 
 @Singleton
 public class PWD extends AbstractCommand implements PWDInterface {
-
-    //IN THIS CLASS, THE EXCEPTIONS ARE WAY MORE "SERIOUS", SO WE DO NOT WANT TO CATCH THEM
     @Override
     public String execute() throws FSException {
         if (context.getRootInode() == context.getCwd()) {
@@ -20,15 +20,14 @@ public class PWD extends AbstractCommand implements PWDInterface {
 
         while (currentId != context.getRootInode()) {
             Directory currentDir = (Directory) dataStore.get(currentId);
-            if (currentDir == null) throw new RuntimeException("Errore critico: Inode orfano " + currentId);
+            if (currentDir == null) throw new NoSuchFileOrDirectory("No parent directory");
             DirectoryEntry parentEntry = currentDir.getEntryByName("..");
-            if (parentEntry == null) throw new RuntimeException("Corruzione FS: Manca entry '..' in " + currentId);
+            if (parentEntry == null) throw new NotADirectoryException("FATAL: entry is empty");
             int parentId = parentEntry.inodeId();
-            //TODO da vedere  è giusto cosi o bisogna cambiare, potrebbe essere necessario guardare nelle entity del padre e non in tutto il datastore
             String directoryName = dataStore.getNameByInodeId(currentId);
 
             if (directoryName == null) {
-                throw new RuntimeException("Errore: Impossibile trovare il nome della directory nell'inode padre");
+                throw new NoSuchFileOrDirectory("Error: directory parent doesn't exist");
             }
 
 

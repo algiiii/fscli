@@ -36,7 +36,7 @@ public class ListContentTest {
     private ListContent listContent;
 
     @Test
-    void ls_ShouldReturnContent_WhenPathIsDirectory() throws FSException {
+    void returnContent_PathIsDirectory() throws FSException {
         String path = "/home/docs";
         int cwdId = 10;
         int dirInodeId = 20;
@@ -73,7 +73,7 @@ public class ListContentTest {
     }
 
     @Test
-    void ls_ShouldReturnName_WhenPathIsFile() throws FSException {
+    void returnName_PathIsFile() throws FSException {
         String path = "/home/file.txt";
         String fileName = "file.txt";
         int cwdId = 10;
@@ -92,7 +92,7 @@ public class ListContentTest {
     }
 
     @Test
-    void ls_ShouldThrowException_WhenPathNotFound() throws FSException {
+    void ThrowException_PathNotFound() throws FSException {
         String path = "/invalid";
         int cwdId = 1;
 
